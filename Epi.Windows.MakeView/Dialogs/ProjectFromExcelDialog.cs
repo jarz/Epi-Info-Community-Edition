@@ -9,7 +9,6 @@ using System.Windows.Forms;
 using System.Xml;
 using System.Xml.Linq;
 using System.IO;
-using System.Runtime.InteropServices;
 using Epi.Windows.MakeView.Excel;
 using Epi.Data;
 using Epi.Data.Services;
@@ -21,6 +20,7 @@ namespace Epi.Windows.MakeView.Dialogs
         #region Private Data Members
         private bool projectLocationChanged;
         private DataTable projectTable;
+        private readonly IFormTemplateWorkbookReader workbookReader;
         #endregion
 
         #region Public Properties
@@ -127,14 +127,20 @@ namespace Epi.Windows.MakeView.Dialogs
         {
             get { return cbxCollectedDataDriver.SelectedValue.ToString(); }
         }
-        public ProjectFromExcelDialog()
+        public ProjectFromExcelDialog() : this(new ExcelInteropWorkbookReader())
         {
+        }
+        private ProjectFromExcelDialog(IFormTemplateWorkbookReader workbookReader)
+        {
+            if (workbookReader == null) throw new ArgumentNullException("workbookReader");
+            this.workbookReader = workbookReader;
             InitializeComponent();
         }
-        public ProjectFromExcelDialog(string selectedExcel)
+        public ProjectFromExcelDialog(string selectedExcel) : this(selectedExcel, new ExcelInteropWorkbookReader())
         {
-            InitializeComponent();
-
+        }
+        public ProjectFromExcelDialog(string selectedExcel, IFormTemplateWorkbookReader workbookReader) : this(workbookReader)
+        {
             SelectedExcelPath = selectedExcel;
 
             project = new Project();
@@ -193,53 +199,39 @@ namespace Epi.Windows.MakeView.Dialogs
 
         private void Start()
         {
-            Microsoft.Office.Interop.Excel.Application xlApp;
-            Microsoft.Office.Interop.Excel.Workbook xlWorkbook;
+            IFormTemplateWorkbook workbook;
 
             try
             {
-                xlApp = new Microsoft.Office.Interop.Excel.Application();
-                xlWorkbook = xlApp.Workbooks.Open(dExcelPath.Text);
+                workbook = workbookReader.Open(dExcelPath.Text);
             }
-            catch
+            catch (Exception ex)
             {
-                MessageBox.Show(SharedStrings.MISSING_MS_EXCEL_COMPONENTS + "\n\r\n\rhttps://www.microsoft.com/en-us/download/details.aspx?id=3508", SharedStrings.MISSING_COMPONENTS, MessageBoxButtons.OK, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button1, 0, "https://www.microsoft.com/en-us/download/details.aspx?id=3508", "");
+                Logger.Log(ex.ToString());
+                MsgBox.ShowException(ex);
                 return;
             }
 
             try
             {
-                BuildXml BuildXml = new BuildXml();
-                XmlDocument RootXml = new XmlDocument();
-                string currentPath = Environment.CurrentDirectory;
-                RootXml.Load("./Excel/RootTemplate.xml");
-                XDocument XRoot = BuildXml.ToXDocument(RootXml);
-                XDocument NewXmlDoc = new XDocument(XRoot);
+                using (workbook)
+                {
+                    BuildXml BuildXml = new BuildXml();
+                    XmlDocument RootXml = new XmlDocument();
+                    RootXml.Load("./Excel/RootTemplate.xml");
+                    XDocument XRoot = BuildXml.ToXDocument(RootXml);
+                    XDocument NewXmlDoc = new XDocument(XRoot);
 
-                List<Card> PageList = SetCardValues(xlWorkbook);
-
-                string filename = Path.GetFileNameWithoutExtension(dExcelPath.Text);
-                _template = BuildXml.BuildNewXml(PageList, NewXmlDoc, FormName);
+                    List<Card> PageList = FormTemplateReader.Read(workbook);
+                    _template = BuildXml.BuildNewXml(PageList, NewXmlDoc, FormName);
+                }
                 this.DialogResult = DialogResult.OK;
             }
-            catch
+            catch (Exception ex)
             {
+                Logger.Log(ex.ToString());
                 MessageBox.Show(SharedStrings.INVALID_INPUT);
                 this.DialogResult = DialogResult.Abort;
-            }
-            finally
-            {
-                // Close the Workbook.
-                xlWorkbook.Close(false);
-
-                // Relase COM Object by decrementing the reference count.
-                Marshal.ReleaseComObject(xlWorkbook);
-
-                // Close Excel application.
-                xlApp.Quit();
-
-                // Release COM object.
-                Marshal.FinalReleaseComObject(xlApp);
             }
 
             if (this.DialogResult == DialogResult.OK)
@@ -247,175 +239,6 @@ namespace Epi.Windows.MakeView.Dialogs
                 this.Close();
             }
         }
-
-        private static List<Card> SetCardValues(Microsoft.Office.Interop.Excel.Workbook xlWorkbook)
-        {
-            List<Card> cardList = new List<Card>();
-            Microsoft.Office.Interop.Excel.Worksheet xlWorksheet = (Microsoft.Office.Interop.Excel.Worksheet)xlWorkbook.Sheets.get_Item(1);
-
-            // Get the range of cells which has data.
-            Microsoft.Office.Interop.Excel.Range xlRange = xlWorksheet.UsedRange;
-
-            // Get an object array of all of the cells in the worksheet with their values.
-            object[,] valueArray = (object[,])xlRange.get_Value(Microsoft.Office.Interop.Excel.XlRangeValueDataType.xlRangeValueDefault);
-            for (int row = 2; row <= xlWorksheet.UsedRange.Rows.Count; ++row)
-            {
-
-                Card Page = new Card();
-                //if (valueArray[row, 1] != null && valueArray[row, 1].ToString() != "")
-                //{
-                //    Page.Question = valueArray[row, 1].ToString();
-                //}
-                //if (valueArray[row, 2] != null && valueArray[row, 2].ToString() != "")
-                //{
-                //    Page.Variable_Name = valueArray[row, 2].ToString();
-                //}
-                //if (valueArray[row, 3] != null && valueArray[row, 3].ToString() != "")
-                //{
-                //    Page.Question_Type = GetFieldType(valueArray[row, 3].ToString());
-                //}
-                //if (valueArray[row, 4] != null && valueArray[row, 4].ToString() != "")
-                //{
-                //    Page.Required = bool.Parse(valueArray[row, 4].ToString());
-                //}
-                //if (valueArray[row, 5] != null && valueArray[row, 5].ToString() != "")
-                //{
-                //    Page.List_Values = GetDropDownList(valueArray[row, 5].ToString(), xlWorkbook);
-                //}
-                //if (valueArray[row, 6] != null && valueArray[row, 6].ToString() != "")
-                //{
-                //    Page.If_Condition = valueArray[row, 6].ToString();
-                //}
-                //if (valueArray[row, 7] != null && valueArray[row, 7].ToString() != "")
-                //{
-                //    Page.Then_Question = valueArray[row, 7].ToString();
-                //}
-                //if (valueArray[row, 8] != null && valueArray[row, 8].ToString() != "")
-                //{
-                //    Page.Else_Question = valueArray[row, 8].ToString();
-                //}
-                //Page.PageName = "Page " + (row - 1).ToString();
-                //Page.PageId = row - 1;
-                //cardList.Add(Page);
-                if (xlWorksheet.Cells[row, 1] != null && xlWorksheet.Cells[row, 1].Text != "")
-                {
-                    Page.Question = xlWorksheet.Cells[row, 1].Text;
-                }
-                //
-                if (xlWorksheet.Cells[row, 2] != null && xlWorksheet.Cells[row, 2].Text != "")
-                {
-                    Page.Title = xlWorksheet.Cells[row, 2].Text;
-                }
-                if (xlWorksheet.Cells[row, 3] != null && xlWorksheet.Cells[row, 3].Text != "")
-                {
-                    Page.Description = xlWorksheet.Cells[row, 3].Text;
-                }
-                //
-                if (xlWorksheet.Cells[row, 4] != null && xlWorksheet.Cells[row, 4].Text != "")
-                {
-                    string Text = xlWorksheet.Cells[row, 4].Text;
-                    Page.Variable_Name = Text.Replace(" ", "_");
-                }
-                if (xlWorksheet.Cells[row, 5] != null && xlWorksheet.Cells[row, 5].Text != "")
-                {
-                    Page.Question_Type = GetFieldType(xlWorksheet.Cells[row, 5].Text);
-                }
-                if (xlWorksheet.Cells[row, 6] != null && xlWorksheet.Cells[row, 6].Text != "")
-                {
-                    Page.Required = bool.Parse(xlWorksheet.Cells[row, 6].Text);
-                }
-                if (xlWorksheet.Cells[row, 7] != null && xlWorksheet.Cells[row, 7].Text != "")
-                {
-                    Page.List_Values = GetDropDownList(xlWorksheet.Cells[row, 7].Text, xlWorkbook);
-                }
-                if (xlWorksheet.Cells[row, 8] != null && xlWorksheet.Cells[row, 8].Text != "")
-                {
-                    Page.If_Condition = xlWorksheet.Cells[row, 8].Text;
-                }
-                if (xlWorksheet.Cells[row, 9] != null && xlWorksheet.Cells[row, 9].Text != "")
-                {
-                    Page.Then_Question = xlWorksheet.Cells[row, 9].Text;
-                }
-                if (xlWorksheet.Cells[row, 10] != null && xlWorksheet.Cells[row, 10].Text != "")
-                {
-                    Page.Else_Question = xlWorksheet.Cells[row, 10].Text;
-                }
-                Page.PageName = "Page " + (row - 1).ToString();
-                Page.PageId = row - 1;
-                if (xlWorksheet.Cells[row, 11] != null && xlWorksheet.Cells[row, 11].Text != "")
-                {
-                    int pageidtmp = Page.PageId;
-                    bool pageidsuccess = Int32.TryParse(xlWorksheet.Cells[row, 11].Text, out pageidtmp);
-                    Page.PageId = pageidtmp;
-                    Page.PageName = "Page " + Page.PageId;
-                }
-                cardList.Add(Page);
-
-            }
-            return cardList;
-        }
-
-        private static int GetFieldType(string fieldType)
-        {
-            int type = 0;
-
-            switch (fieldType)
-            {
-                case "Checkbox":
-                    type = (int)FieldType.Types.Checkbox;
-                    break;
-                case "Text":
-                    type = (int)FieldType.Types.Text;
-                    break;
-                case "Numeric":
-                    type = (int)FieldType.Types.Numeric;
-                    break;
-                case "Yes/No":
-                    type = (int)FieldType.Types.YesNo;
-                    break;
-                case "Options":
-                    type = (int)FieldType.Types.Options;
-                    break;
-                case "Dropdown":
-                    type = (int)FieldType.Types.Dropdown;
-                    break;
-                case "Date":
-                    type = (int)FieldType.Types.Date;
-                    break;
-                case "Time":
-                    type = (int)FieldType.Types.Time;
-                    break;
-                case "GPS":
-                    type = (int)FieldType.Types.GPS;
-                    break;
-                case "Label":
-                    type = (int)FieldType.Types.Label;
-                    break;
-                default:
-                    type = 0;
-                    break;
-            }
-
-            return type;
-        }
-
-        private static List<string> GetDropDownList(string DropDownValue, Microsoft.Office.Interop.Excel.Workbook xlWorkbook)
-        {
-            List<string> ValueList = new List<string>();
-
-            Microsoft.Office.Interop.Excel.Worksheet xlWorksheet = (Microsoft.Office.Interop.Excel.Worksheet)xlWorkbook.Sheets.get_Item(DropDownValue);
-            Microsoft.Office.Interop.Excel.Range xlRange = xlWorksheet.UsedRange;
-            object[,] valueArray = (object[,])xlRange.get_Value(Microsoft.Office.Interop.Excel.XlRangeValueDataType.xlRangeValueDefault);
-            for (int row = 1; row <= xlWorksheet.UsedRange.Rows.Count; ++row)
-            {
-                if (valueArray[row, 1] != null && valueArray[row, 1].ToString() != "")
-                {
-                    ValueList.Add(valueArray[row, 1].ToString());
-                }
-            }
-            return ValueList;
-        }
-
 
         private MetadataSource GetSelectedMetadataSource()
         {

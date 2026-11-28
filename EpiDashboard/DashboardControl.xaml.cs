@@ -21,6 +21,8 @@ using Epi.Data;
 using EpiDashboard;
 using EpiDashboard.NutStat;
 using EpiDashboard.Controls;
+using EpiDashboard.Controls.Charting;
+using EpiDashboard.Gadgets.Charting;
 using EpiDashboard.Gadgets.Reporting;
 using System.Text.RegularExpressions;
 
@@ -104,7 +106,29 @@ namespace EpiDashboard
         private const double DEFAULT_CHART_WIDTH = 800;
         private const double DEFAULT_CHART_HEIGHT = 500;
         private XmlElement gadgetXmlElement = null;
+        private IColumnChartRenderer columnChartRenderer = new ComponentArtColumnChartRenderer();
+        private ILineChartRenderer lineChartRenderer = new ComponentArtLineChartRenderer();
         #endregion // Private Members
+
+        public IColumnChartRenderer ColumnChartRenderer
+        {
+            get { return columnChartRenderer; }
+            set
+            {
+                if (value == null) throw new ArgumentNullException("value");
+                columnChartRenderer = value;
+            }
+        }
+
+        public ILineChartRenderer LineChartRenderer
+        {
+            get { return lineChartRenderer; }
+            set
+            {
+                if (value == null) throw new ArgumentNullException("value");
+                lineChartRenderer = value;
+            }
+        }
 
         #region Constructors
         /// <summary>
@@ -2286,16 +2310,7 @@ namespace EpiDashboard
                 typeFactory = GetGadgetType(gadget.GetType().ToString());
             }
 
-            UserControl newgadget = null;
-            // If StatCalc, create without Dashboard Helper since data source is not needed for calculators
-            if (typeFactory.ToString().Contains("Gadgets.StatCalc"))
-            {
-                newgadget = Activator.CreateInstance(typeFactory) as UserControl;
-            }
-            else
-            {
-                newgadget = Activator.CreateInstance(typeFactory, DashboardHelper) as UserControl;
-            }
+            UserControl newgadget = CreateGadgetInstance(typeFactory, true) as UserControl;
 
             ((GadgetBase)newgadget).CopyGadgetParameters(gadget);
 
@@ -2316,16 +2331,7 @@ namespace EpiDashboard
 
             try
             {
-                UserControl gadget = null;
-                // If StatCalc, create without Dashboard Helper since data source is not needed for calculators
-                if (typeFactory.ToString().Contains("Gadgets.StatCalc"))
-                {
-                    gadget = Activator.CreateInstance(typeFactory) as UserControl;
-                }
-                else
-                {
-                    gadget = Activator.CreateInstance(typeFactory, DashboardHelper) as UserControl;
-                }
+                UserControl gadget = CreateGadgetInstance(typeFactory, true) as UserControl;
 
                 if (gadget != null)
                 {
@@ -2341,6 +2347,23 @@ namespace EpiDashboard
             {
                 throw new ApplicationException("Cannot create instance of dbFactory" + ex.StackTrace);
             }
+        }
+
+        private object CreateGadgetInstance(Type type, bool statCalcWithoutHelper)
+        {
+            if (type == typeof(ColumnChartGadget))
+            {
+                return new ColumnChartGadget(DashboardHelper, ColumnChartRenderer);
+            }
+            if (type == typeof(LineChartGadget))
+            {
+                return new LineChartGadget(DashboardHelper, LineChartRenderer);
+            }
+            if (statCalcWithoutHelper && type.ToString().Contains("Gadgets.StatCalc"))
+            {
+                return Activator.CreateInstance(type);
+            }
+            return Activator.CreateInstance(type, new object[] { DashboardHelper });
         }
 
         void mnuSaveOutput_Click(object sender, RoutedEventArgs e)
@@ -3467,7 +3490,7 @@ namespace EpiDashboard
                             gadgetType = GetGadgetType(child.Attributes["gadgetType"].Value);
                         }
 
-                        IGadget gadget = (IGadget)Activator.CreateInstance(gadgetType, new object[] { DashboardHelper });
+                        IGadget gadget = (IGadget)CreateGadgetInstance(gadgetType, false);
                         gadget.GadgetAnchorSetFromXml += new GadgetAnchorSetEventHandler(gadget_GadgetAnchorSetFromXml);
                         gadget.CreateFromXml(child);
                         AddGadgetToCanvasFromFile(gadget);

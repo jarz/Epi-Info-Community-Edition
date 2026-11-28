@@ -193,6 +193,15 @@
       <DependentUpon>HistogramChart.xaml</DependentUpon>
     </Compile>
     <Compile Include="Controls\Charting\IChart.cs" />
+    <Compile Include="Controls\Charting\IRenderedChart.cs" />
+    <Compile Include="Controls\Charting\ChartRenderOptions.cs" />
+    <Compile Include="Controls\Charting\ColumnChartRenderOptions.cs" />
+    <Compile Include="Controls\Charting\IColumnChartRenderer.cs" />
+    <Compile Include="Controls\Charting\ComponentArtColumnChartRenderer.cs" />
+    <Compile Include="Controls\Charting\LineChartRenderOptions.cs" />
+    <Compile Include="Controls\Charting\ILineChartRenderer.cs" />
+    <Compile Include="Controls\Charting\ComponentArtLineChartRenderer.cs" />
+    <Compile Include="Controls\Charting\ComponentArtChartOptions.cs" />
     <Compile Include="Controls\Charting\LineChart.xaml.cs">
       <DependentUpon>LineChart.xaml</DependentUpon>
     </Compile>

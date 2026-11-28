@@ -16,7 +16,7 @@ namespace EpiDashboard.Gadgets.Charting
 {
     public class ChartGadgetBase : GadgetBase, IChartGadget
     {
-        public Controls.Charting.IChart SelectedChart { get; set; }
+        public Controls.Charting.IRenderedChart SelectedChart { get; set; }
 
         protected object syncLockData = new object();
 
@@ -133,9 +133,9 @@ namespace EpiDashboard.Gadgets.Charting
 
                 foreach(UIElement element in (el as StackPanel).Children) 
                 {
-                    if (element is Controls.Charting.IChart)
+                    if (element is Controls.Charting.IRenderedChart)
                     {
-                        sb.AppendLine((element as Controls.Charting.IChart).SendDataToString());
+                        sb.AppendLine((element as Controls.Charting.IRenderedChart).SendDataToString());
                     }
                 }
 
@@ -257,9 +257,9 @@ namespace EpiDashboard.Gadgets.Charting
 
             foreach (UIElement element in panelMain.Children)
             {
-                if (element is EpiDashboard.Controls.Charting.IChart)
+                if (element is EpiDashboard.Controls.Charting.IRenderedChart)
                 {
-                    sb.AppendLine(((EpiDashboard.Controls.Charting.IChart)element).ToHTML(htmlFileName, count, true, false));
+                    sb.AppendLine(((EpiDashboard.Controls.Charting.IRenderedChart)element).ToHTML(htmlFileName, count, true, false));
                 }
             }
 
@@ -394,7 +394,7 @@ namespace EpiDashboard.Gadgets.Charting
                 {
                     if (element.IsMouseOver)
                     {
-                        SelectedChart = element as Controls.Charting.IChart;
+                        SelectedChart = element as Controls.Charting.IRenderedChart;
                         break;
                     }
                 }

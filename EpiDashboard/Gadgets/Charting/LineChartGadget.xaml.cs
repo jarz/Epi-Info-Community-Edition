@@ -32,6 +32,7 @@ namespace EpiDashboard.Gadgets.Charting
     /// </summary>
     public partial class LineChartGadget : ChartGadgetBase
     {
+        private readonly EpiDashboard.Controls.Charting.ILineChartRenderer lineChartRenderer;
         #region Constructors
 
         private bool IsDropDownList { get; set; }
@@ -48,14 +49,26 @@ namespace EpiDashboard.Gadgets.Charting
         /// </summary>
         private string customOutputDescription;
 
-        public LineChartGadget()
+        public LineChartGadget() : this(new EpiDashboard.Controls.Charting.ComponentArtLineChartRenderer())
         {
+        }
+
+        private LineChartGadget(EpiDashboard.Controls.Charting.ILineChartRenderer renderer)
+        {
+            if (renderer == null) throw new ArgumentNullException("renderer");
+            lineChartRenderer = renderer;
             InitializeComponent();
             Construct();
         }
 
-        public LineChartGadget(DashboardHelper dashboardHelper)
+        public LineChartGadget(DashboardHelper dashboardHelper) : this(dashboardHelper, new EpiDashboard.Controls.Charting.ComponentArtLineChartRenderer())
         {
+        }
+
+        public LineChartGadget(DashboardHelper dashboardHelper, EpiDashboard.Controls.Charting.ILineChartRenderer renderer)
+        {
+            if (renderer == null) throw new ArgumentNullException("renderer");
+            lineChartRenderer = renderer;
             InitializeComponent();
             this.DashboardHelper = dashboardHelper;
             Construct();
@@ -137,7 +150,12 @@ namespace EpiDashboard.Gadgets.Charting
                 {
                     LCParameters.ChartStrataTitle = String.Empty;
                 }
-                EpiDashboard.Controls.Charting.LineChart lineChart = new EpiDashboard.Controls.Charting.LineChart(DashboardHelper, LCParameters, dataList);
+                var options = EpiDashboard.Controls.Charting.ComponentArtLineChartRenderer.FromParameters(LCParameters);
+                FrameworkElement lineChart = lineChartRenderer.Render(DashboardHelper, options, dataList);
+                if (!(lineChart is EpiDashboard.Controls.Charting.IRenderedChart))
+                {
+                    throw new InvalidOperationException("The line chart renderer must return an element implementing IRenderedChart.");
+                }
                 lineChart.Margin = new Thickness(0, 0, 0, 16);
                 lineChart.MouseEnter += new MouseEventHandler(chart_MouseEnter);
                 lineChart.MouseLeave += new MouseEventHandler(chart_MouseLeave);

@@ -327,6 +327,9 @@
     <Compile Include="Excel\BuildXml.cs" />
     <Compile Include="Excel\FieldType.cs" />
     <Compile Include="Excel\Card.cs" />
+    <Compile Include="Excel\ExcelInteropWorkbookReader.cs" />
+    <Compile Include="Excel\FormTemplateReader.cs" />
+    <Compile Include="Excel\IFormTemplateWorkbookReader.cs" />
     <Compile Include="Forms\MakeViewMainForm.cs">
       <SubType>Form</SubType>
     </Compile>

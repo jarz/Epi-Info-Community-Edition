@@ -23,3 +23,40 @@ Epi Info™ covers the four major functions needed to mitigate a disease outbrea
 There are two analytical modules in Epi Info™, Classic Analysis and the Visual Dashboard. These offer similar tools but differ in how they are configured and how results are presented. Visual Dashboard is the newest analysis module and has the most up-to-date and user-friendly interface. It allows the user to select standard statistical tests and specialized epidemiological tools from a menu and configure them using a graphical interface. Once the input data are defined, the tool's output, typically in the form of a graph or chart, is dropped onto a canvas. This process can be repeated with as many analyses as needed, turning the canvas into an analytical "dashboard" that is updated every time new data are entered into the system. 
 
 The Map module complements the data collection and analytical modules by allowing the user to plot location data on geographic information system (GIS) base maps or shape files. The locations of individuals can be colored or filtered based on other data such as clinical presentation or risk factors.  Maps can be zoomed in and out and overlaid with demographic data and other reference content. The ability to rapidly create views on the distribution of cases in relation to other factors allows an intuitive exploration of data that can then be used to propose testable hypotheses, shaving weeks or months off the hunt for the source of the outbreak.  This savings of time and effort can not only reduce the financial cost of mitigation efforts, but it can also reduce morbidity and mortality. 
+
+## Replacing the form-import workbook provider
+
+Excel form import uses `IFormTemplateWorkbookReader` and `IFormTemplateWorkbook`
+in `Epi.Windows.MakeView/Excel`. The default `ExcelInteropWorkbookReader` still
+requires Windows and Microsoft Excel; it owns and releases the Excel COM objects.
+An alternative provider can be supplied to
+`ProjectFromExcelDialog(string selectedExcel, IFormTemplateWorkbookReader workbookReader)`
+without changing form parsing or XML generation.
+
+Providers expose one-based cells from the first sheet as **displayed text** (so
+formatted values such as `00123` survive). `RowCount` includes the header row;
+the existing format assumes that the form starts at A1. Named dropdown sheets
+return nonempty, unformatted values from their first used column in row order.
+Missing sheets and unreadable workbooks must throw rather than return empty data.
+Open failures are reported through the standard exception dialog, rather than
+assuming every provider error means Microsoft Excel is missing.
+The dialog disposes the opened workbook on success or failure.
+`FormTemplateReader` converts this contract to the existing `Card` model without
+referencing Excel or UI types; its focused tests are in
+`Epi.UnitTests/FormMetadata/FormTemplateReaderTests.cs`.
+
+This is an incremental dependency boundary, not an OSS provider replacement.
+
+## Chart rendering boundaries
+
+The column and line chart gadgets accept `IColumnChartRenderer` and
+`ILineChartRenderer`, respectively, through constructor injection. Set the
+corresponding `DashboardControl.ColumnChartRenderer` and `LineChartRenderer`
+properties before creating, cloning, or loading gadgets to use alternatives
+in the dashboard. Renderers receive vendor-neutral options and computed data
+points, and return a WPF element
+implementing `IRenderedChart` for exports and clipboard actions. The default
+adapters remain ComponentArt and map legacy parameters by enum name; existing
+canvas serialization stays unchanged. Alternative renderers must report
+unsupported settings rather than silently dropping them. Other chart types and
+mapping are not yet migrated.

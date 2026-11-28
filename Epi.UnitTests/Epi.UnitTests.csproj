@@ -49,6 +49,13 @@
     <Reference Include="GoldParserEngine">
       <HintPath>..\Epi.Core\GoldParserEngine.dll</HintPath>
     </Reference>
+    <Reference Include="ComponentArt.Win.DataVisualization.Charting">
+      <HintPath>..\EpiDashboard\ComponentArt.Win.DataVisualization.Charting.dll</HintPath>
+    </Reference>
+    <Reference Include="ComponentArt.Win.DataVisualization.Common">
+      <HintPath>..\EpiDashboard\ComponentArt.Win.DataVisualization.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="PresentationFramework" />
     <Reference Include="MongoDB.Bson, Version=3.14.1.0, Culture=neutral, PublicKeyToken=94992a530f44e321, processorArchitecture=MSIL">
       <HintPath>..\packages\MongoDB.Bson.3.14.1\lib\net472\MongoDB.Bson.dll</HintPath>
     </Reference>
@@ -91,6 +98,10 @@
       <Project>{D120296B-493B-46AC-8657-4D32A9604231}</Project>
       <Name>Epi.Windows</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Epi.Windows.MakeView\Epi.Windows.MakeView.csproj">
+      <Project>{C646CC38-C861-4E7C-8158-B2AAA0D90E01}</Project>
+      <Name>Epi.Windows.MakeView</Name>
+    </ProjectReference>
     <ProjectReference Include="..\EpiDashboard\EpiDashboard.csproj">
       <Project>{3DE9D74E-BF08-4101-AC21-96D250A177D4}</Project>
       <Name>EpiDashboard</Name>
@@ -111,6 +122,9 @@
     <Compile Include="CheckCode\CheckCodeGrammarTests.cs" />
     <Compile Include="CheckCode\CheckCodeTestSupport.cs" />
     <Compile Include="FormMetadata\FormMetadataTests.cs" />
+    <Compile Include="FormMetadata\FormTemplateReaderTests.cs" />
+    <Compile Include="Charting\ColumnChartAdapterTests.cs" />
+    <Compile Include="Charting\LineChartAdapterTests.cs" />
     <Compile Include="MongoDBAdapter\MongoDBDateTimeTests.cs" />
     <Compile Include="StatCalcTests.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

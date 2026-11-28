@@ -32,16 +32,29 @@ namespace EpiDashboard.Gadgets.Charting
     /// </summary>
     public partial class ColumnChartGadget : ColumnChartGadgetBase
     {
+        private readonly EpiDashboard.Controls.Charting.IColumnChartRenderer columnChartRenderer;
         #region Constructors
 
-            public ColumnChartGadget()
+            public ColumnChartGadget() : this(new EpiDashboard.Controls.Charting.ComponentArtColumnChartRenderer())
             {
+            }
+
+            private ColumnChartGadget(EpiDashboard.Controls.Charting.IColumnChartRenderer renderer)
+            {
+                if (renderer == null) throw new ArgumentNullException("renderer");
+                columnChartRenderer = renderer;
                 InitializeComponent();
                 Construct();
             }
 
-            public ColumnChartGadget(DashboardHelper dashboardHelper)
+            public ColumnChartGadget(DashboardHelper dashboardHelper) : this(dashboardHelper, new EpiDashboard.Controls.Charting.ComponentArtColumnChartRenderer())
             {
+            }
+
+            public ColumnChartGadget(DashboardHelper dashboardHelper, EpiDashboard.Controls.Charting.IColumnChartRenderer renderer)
+            {
+                if (renderer == null) throw new ArgumentNullException("renderer");
+                columnChartRenderer = renderer;
                 InitializeComponent();
                 this.DashboardHelper = dashboardHelper;
                 Construct();
@@ -240,7 +253,17 @@ namespace EpiDashboard.Gadgets.Charting
                         chtParameters.ChartStrataTitle = String.Empty;
                     }
 
-                    EpiDashboard.Controls.Charting.ColumnChart columnChart = new EpiDashboard.Controls.Charting.ColumnChart(DashboardHelper, chtParameters, dataList);
+                    // The legacy renderer normalizes this combination while constructing the chart.
+                    if (chtParameters.BarSpace == BarSpacing.None && chtParameters.Composition == CompositionKind.SideBySide)
+                    {
+                        chtParameters.Composition = CompositionKind.Stacked;
+                    }
+                    var options = EpiDashboard.Controls.Charting.ComponentArtColumnChartRenderer.FromParameters(chtParameters);
+                    FrameworkElement columnChart = columnChartRenderer.Render(DashboardHelper, options, dataList);
+                    if (!(columnChart is EpiDashboard.Controls.Charting.IRenderedChart))
+                    {
+                        throw new InvalidOperationException("The column chart renderer must return an element implementing IRenderedChart.");
+                    }
 
                     columnChart.Margin = new Thickness(0, 0, 0, 16);
                     columnChart.MouseEnter += new MouseEventHandler(chart_MouseEnter);
