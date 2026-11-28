@@ -34,9 +34,8 @@ namespace Epi.Windows.MakeView.Excel
                 string pageId = ReadOptionalText(workbook, row, 11);
                 if (pageId != null)
                 {
-                    int parsedPageId = card.PageId;
-                    Int32.TryParse(pageId, out parsedPageId);
-                    card.PageId = parsedPageId;
+                    int parsedPageId;
+                    if (Int32.TryParse(pageId, out parsedPageId)) card.PageId = parsedPageId;
                 }
                 card.PageName = "Page " + card.PageId;
                 cards.Add(card);
