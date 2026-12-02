@@ -42,8 +42,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     {
         bool HasRun = false;
 
-        string[] IdentifierList = null;
-        string[] IdentifierList2 = null;
         Dictionary<string, string> inputVariableList;
         string[] Stratvar = null;
         string Exposure = null;
@@ -52,7 +50,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
         string WeightVar = null;
         string PSUVar = null;
         //bool isExceptionList = false;
-        string[] FrequencyOptions = null;
         string commandText = string.Empty;
 
         public bool tablesShowStatistics = true;
