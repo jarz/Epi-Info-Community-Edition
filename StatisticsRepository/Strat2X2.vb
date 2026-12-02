@@ -126,7 +126,7 @@
             'ReDim Preserve Cs(0 To Tables, 0 To maxuldiff) As Double
             ReDim Preserve Cs(Tables, CInt(maxuldiff))
             For s = ls(i) To us(i)
-                Cs(i, CInt(CDbl(s) - ls(i))) = choosey(M1(i), CDbl(s)) * choosey(M0(i), N1(i) - CDbl(s))
+                Cs(i, CInt(CDbl(s) - ls(i))) = CDbl(choosey(M1(i), CDbl(s))) * CDbl(choosey(M0(i), N1(i) - CDbl(s)))
             Next s
         Next i
 
@@ -389,45 +389,45 @@
         Dim Cs(,) As Double
         Dim dimC2 As Integer
         For i = 0 To aas.Length - 1
-            dimC2 = dimC2 + (us(i) - ls(i))
+            dimC2 = CInt(dimC2 + (us(i) - ls(i)))
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
-        ReDim Cs(Tables, maxuldiff)
+        ReDim Cs(Tables, CInt(maxuldiff))
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
             'ReDim Preserve Cs(0 To Tables, 0 To maxuldiff) As Double
-            ReDim Preserve Cs(Tables, maxuldiff)
+            ReDim Preserve Cs(Tables, CInt(maxuldiff))
             For s = ls(i) To us(i)
-                Cs(i, s - ls(i)) = choosey(M1(i), s) * choosey(M0(i), (N1(i) - s))
+                Cs(i, CInt(CDbl(s) - ls(i))) = CDbl(choosey(M1(i), CDbl(s))) * CDbl(choosey(M0(i), N1(i) - CDbl(s)))
             Next s
         Next i
 
         'ReDim C(0 To u - l) As Double
 
-        Dim Y(u - l) As Double
+        Dim Y(CInt(u - l)) As Double
         'ReDim Y(0 To u - l) As Double
         'ReDim Z(0 To u - l) As Double
 
-        For j = 0 To us(0) - ls(0)
-            For k = 0 To us(1) - ls(1)
-                C2(j + k) = C2(j + k) + Cs(0, j) * Cs(1, k)
+        For j = 0 To CInt(us(0) - ls(0))
+            For k = 0 To CInt(us(1) - ls(1))
+                C2(CInt(j + k)) = C2(CInt(j + k)) + Cs(0, CInt(j)) * Cs(1, CInt(k))
             Next k
         Next j
         Dim bound As Integer
         For i = 2 To Tables
-            For j = 0 To u - l
-                Y(j) = C2(j)
-                C2(j) = CDbl(0)
+            For j = 0 To CInt(u - l)
+                Y(CInt(j)) = C2(CInt(j))
+                C2(CInt(j)) = CDbl(0)
             Next j
             bound = 0
             For j = 0 To i - 1
-                bound = bound + (us(i) - ls(i))
+                bound = CInt(bound + (us(i) - ls(i)))
             Next j
-            For j = 0 To u - l
-                For k = 0 To us(i) - ls(i)
-                    If j + k <= u - l Then C2(j + k) = C2(j + k) + Y(j) * Cs(i, k)
+            For j = 0 To CInt(u - l)
+                For k = 0 To CInt(us(i) - ls(i))
+                    If j + k <= u - l Then C2(CInt(j + k)) = C2(CInt(j + k)) + Y(CInt(j)) * Cs(i, CInt(k))
                 Next k
             Next j
         Next i
@@ -454,12 +454,12 @@
             FR = CDbl(0)
             R = R + 1
             For j = 0 To Tables
-                For i = 0 To us(j) - ls(j)
+                For i = 0 To CInt(us(j) - ls(j))
                     Ds(j) = Ds(j) + Cs(j, i) * R ^ (ls(j) + i)
                 Next i
                 d2 = d2 * Ds(j)
             Next j
-            For i = 0 To ((x - 1) - l)
+            For i = 0 To CInt((x - 1) - l)
                 adder = C2(i)
                 For j = 0 To Ds.Length - 1
                     adder /= Ds(j)
@@ -485,12 +485,12 @@
             FR = CDbl(0)
             R = (bb + aa) / 2.0
             For j = 0 To Tables
-                For i = 0 To us(j) - ls(j)
+                For i = 0 To CInt(us(j) - ls(j))
                     Ds(j) = Ds(j) + Cs(j, i) * R ^ (ls(j) + i)
                 Next i
                 d2 = d2 * Ds(j)
             Next j
-            For i = 0 To ((x - 1) - l)
+            For i = 0 To CInt((x - 1) - l)
                 adder = C2(i)
                 For j = 0 To Ds.Length - 1
                     adder /= Ds(j)
@@ -556,30 +556,30 @@
         Dim Cs(,) As Double
         Dim dimC2 As Integer
         For i = 0 To aas.Length - 1
-            dimC2 = dimC2 + (us(i) - ls(i))
+            dimC2 = CInt(dimC2 + (us(i) - ls(i)))
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
-        ReDim Cs(Tables, maxuldiff)
+        ReDim Cs(Tables, CInt(maxuldiff))
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
             '      ReDim Preserve Cs(0 To Tables, 0 To maxuldiff) As Double
-            ReDim Preserve Cs(Tables, maxuldiff)
+            ReDim Preserve Cs(Tables, CInt(maxuldiff))
             For s = ls(i) To us(i)
-                Cs(i, s - ls(i)) = choosey(M1(i), s) * choosey(M0(i), (N1(i) - s))
+                Cs(i, CInt(CDbl(s) - ls(i))) = CDbl(choosey(M1(i), CDbl(s))) * CDbl(choosey(M0(i), N1(i) - CDbl(s)))
             Next s
         Next i
 
         '    ReDim C(0 To u - l) As Double
 
-        Dim Y(u - l) As Double
+        Dim Y(CInt(u - l)) As Double
         '    ReDim Y(0 To u - l) As Double
         '    ReDim Z(0 To u - l) As Double
 
-        For j = 0 To us(0) - ls(0)
-            For k = 0 To us(1) - ls(1)
-                C2(j + k) = C2(j + k) + Cs(0, j) * Cs(1, k)
+        For j = 0 To CInt(us(0) - ls(0))
+            For k = 0 To CInt(us(1) - ls(1))
+                C2(CInt(j + k)) = C2(CInt(j + k)) + Cs(0, CInt(j)) * Cs(1, CInt(k))
                 If Double.IsInfinity(C2(j + k)) Then
                     Return Double.NaN
                 End If
@@ -587,19 +587,19 @@
         Next j
         Dim bound As Integer
         For i = 2 To Tables
-            For j = 0 To u - l
-                Y(j) = C2(j)
-                C2(j) = CDbl(0)
+            For j = 0 To CInt(u - l)
+                Y(CInt(j)) = C2(CInt(j))
+                C2(CInt(j)) = CDbl(0)
             Next j
             bound = 0
             For j = 0 To i - 1
-                bound = bound + (us(i) - ls(i))
+                bound = CInt(bound + (us(i) - ls(i)))
             Next j
-            For j = 0 To u - l
-                For k = 0 To us(i) - ls(i)
-                    If j + k <= u - l Then C2(j + k) = C2(j + k) + Y(j) * Cs(i, k)
+            For j = 0 To CInt(u - l)
+                For k = 0 To CInt(us(i) - ls(i))
+                    If j + k <= u - l Then C2(CInt(j + k)) = C2(CInt(j + k)) + Y(CInt(j)) * Cs(i, CInt(k))
                     If j + k <= u - l Then
-                        If Double.IsInfinity(C2(j + k)) Then
+                        If Double.IsInfinity(C2(CInt(j + k))) Then
                             Return Double.NaN
                         End If
                     End If
@@ -629,7 +629,7 @@
             FR = CDbl(0)
             R = R + 0.1
             For j = 0 To Tables
-                For i = 0 To us(j) - ls(j)
+                For i = 0 To CInt(us(j) - ls(j))
                     Ds(j) = Ds(j) + Cs(j, i) * R ^ (ls(j) + i)
                 Next i
                 d2 = d2 * Ds(j)
@@ -639,11 +639,11 @@
                 End If
             Next j
             MiddlePart = 1 / Ds(0)
-            For i = 0 To (x - l)
+            For i = 0 To CInt(x - l)
                 If (i + l > 0) Then
                     MiddlePart = R / Ds(0)
                 End If
-                For j = 2 To (i + l)
+                For j = 2 To CInt(i + l)
                     MiddlePart = MiddlePart * R
                 Next
                 For j = 1 To Tables
@@ -668,17 +668,17 @@
             FR = CDbl(0)
             R = (bb + aa) / 2.0
             For j = 0 To Tables
-                For i = 0 To us(j) - ls(j)
+                For i = 0 To CInt(us(j) - ls(j))
                     Ds(j) = Ds(j) + Cs(j, i) * R ^ (ls(j) + i)
                 Next i
                 d2 = d2 * Ds(j)
             Next j
             MiddlePart = 1 / Ds(0)
-            For i = 0 To (x - l)
+            For i = 0 To CInt(x - l)
                 If (i + l > 0) Then
                     MiddlePart = R / Ds(0)
                 End If
-                For j = 2 To (i + l)
+                For j = 2 To CInt(i + l)
                     MiddlePart = MiddlePart * R
                 Next
                 For j = 1 To Tables
