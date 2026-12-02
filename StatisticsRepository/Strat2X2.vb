@@ -344,7 +344,7 @@
     End Function
 
     Function exactorln(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double)
-        Dim Tables As Double
+        Dim Tables As Integer
         Tables = UBound(aas)
         Dim M1(Tables) As Double
         Dim M0(Tables) As Double
@@ -511,7 +511,7 @@
     End Function
 
     Function exactorun(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double, ByRef minimum As Double)
-        Dim Tables As Double
+        Dim Tables As Integer
         Tables = UBound(aas)
         Dim M1(Tables) As Double
         Dim M0(Tables) As Double
