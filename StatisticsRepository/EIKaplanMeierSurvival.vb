@@ -49,7 +49,7 @@ Public Class EIKaplanMeierSurvival
 
     Public ReadOnly Property ResultArray() As Object
         Get
-            ResultArray = VB6.CopyArray(StatisticsRepository.Results)
+            ResultArray = ArrayUtilities.CloneArray(StatisticsRepository.Results)
         End Get
     End Property
 
@@ -61,16 +61,16 @@ Public Class EIKaplanMeierSurvival
 
         Dim strKaplanResults As String
 
-        Dim ldblaSProb() As Double
-        Dim lintaRisk() As Integer
-        Dim lintaFailed() As Integer
-        Dim lintaCensored() As Integer
-        Dim ldblaSTimes() As Double
+        Dim ldblaSProb() As Double = Nothing
+        Dim lintaRisk() As Integer = Nothing
+        Dim lintaFailed() As Integer = Nothing
+        Dim lintaCensored() As Integer = Nothing
+        Dim ldblaSTimes() As Double = Nothing
         Dim k, i, j, f As Integer
-        Dim lSVarArray() As StrataVariable
-        Dim lStrataA() As Strata
+        Dim lSVarArray() As StrataVariable = Nothing
+        Dim lStrataA() As Strata = Nothing
         Dim lS2() As Strata
-        Dim lvaraOutTable(,) As Object
+        Dim lvaraOutTable(,) As Object = Nothing
         Dim lvaraStringTable() As Object
         Dim lintrows As Integer
         Dim lintcols As Integer
@@ -81,7 +81,7 @@ Public Class EIKaplanMeierSurvival
         Dim lstrdebug As String
         Dim lintTotalRisk As Integer
         Dim ldblpeto, ldbllogrank As Double
-        Dim ldblSI() As Double
+        Dim ldblSI() As Double = Nothing
 
         Dim d As Date
 
@@ -112,7 +112,7 @@ Public Class EIKaplanMeierSurvival
             lintcols = 1 + UBound(mstraStrataVar) + 1 + 3 + 2
             lintrows = 0
             'For Kaplan, the Covariates are the strata vars
-            mstraStrataVar = VB6.CopyArray(mstraCovariates)
+            mstraStrataVar = ArrayUtilities.CloneArray(mstraCovariates)
             'Load covariates into array
             SetStratified(mstraStrataVar, lSVarArray)
             LoadPlotTable(mstraStrataVar, lSVarArray, lStrataA)
@@ -164,13 +164,13 @@ Public Class EIKaplanMeierSurvival
             Next k
             ldblSI(UBound(ldblSI)) = lintrows + 1
 
-            Dim lvarastat(,) As Object
+            Dim lvarastat(,) As Object = Nothing
             strKaplanResults = logrank2(lS2, lStrataA, ldblpeto, ldbllogrank, lvaraOutTable, ldblSI, lvarastat)
             ReDim Results(1, 1)
             Results(0, 0) = "outtable"
-            Results(1, 0) = VB6.CopyArray(lvaraOutTable)
+            Results(1, 0) = ArrayUtilities.CloneArray(lvaraOutTable)
             Results(0, 1) = "tests"
-            Results(1, 1) = VB6.CopyArray(lvarastat)
+            Results(1, 1) = ArrayUtilities.CloneArray(lvarastat)
             Debug.Print("RESULT TABLE")
 
             Debug.Print("STime" & Chr(9) & "PVars" & Chr(9) & "Died " & Chr(9) & "Censor" & Chr(9) & "Riskset" & Chr(9) & "ActualS" & Chr(9) & "ExpectS" & Chr(9) & "Hazard")
@@ -180,7 +180,7 @@ Public Class EIKaplanMeierSurvival
                     If VarType(lvaraOutTable(j, i)) = VariantType.Null Then
                         lstrdebug = lstrdebug & Chr(9) & Chr(9)
                     Else
-                        lstrdebug = lstrdebug & VB6.Format(lvaraOutTable(j, i), "0.0000") & Chr(9)
+                        lstrdebug = lstrdebug & Microsoft.VisualBasic.Strings.Format(lvaraOutTable(j, i), "0.0000") & Chr(9)
                     End If
                 Next j
                 Debug.Print(lstrdebug)

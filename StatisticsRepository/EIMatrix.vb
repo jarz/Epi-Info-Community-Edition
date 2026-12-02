@@ -21,6 +21,7 @@ Option Explicit On
 
 	'Get the inverse of matrix A. The code is converted from "numerical recipes in C".
 	Public Function inv(ByRef a(,) As Double, ByRef invA(,) As Double) As Object
+        inv = Nothing
         Dim indx() As Integer
         Dim n As Integer
         Dim col() As Double
@@ -68,6 +69,7 @@ Option Explicit On
         Dim dum, big, sum As Double
         Dim vv() As Double
 
+        ludcmp = 0
         'UPGRADE_WARNING: Lower bound of array vv was changed from 1 to 0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
         ReDim vv(n + 1)
 
@@ -251,6 +253,7 @@ Option Explicit On
         Dim j, i, k As Integer
         Dim rowB, rowA, colA, colB As Integer
 
+        mul = 0
         rowA = UBound(A, 1)
         colA = UBound(A, 2)
         rowB = UBound(B, 1)
@@ -701,10 +704,10 @@ ERROR_Renamed:
 	End Sub
 
 	Public Function GetCoefficients() As Double()
-        GetCoefficients = VB6.CopyArray(mdblaB)
+        GetCoefficients = ArrayUtilities.CloneArray(mdblaB)
     End Function
     Public Function GetInverseMatrix() As Double(,)
-        GetInverseMatrix = VB6.CopyArray(mdblaInv)
+        GetInverseMatrix = ArrayUtilities.CloneArray(mdblaInv)
     End Function
     Public Function GetConvergence() As Boolean
         GetConvergence = mboolConverge

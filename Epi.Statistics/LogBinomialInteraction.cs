@@ -78,7 +78,7 @@ namespace Epi.Statistics
                     else if (!oneIsDummy && !twoIsDummy)
                         iorOut = iorOut + NoDummyVariables(cm, bLabels, B, lastVar1, lastVar2, interactions, iaTerms, DataArray);
                 }
-                catch (Exception e)
+                catch (Exception)
                 {
                 }
             }

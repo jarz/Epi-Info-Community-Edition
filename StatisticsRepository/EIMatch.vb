@@ -110,7 +110,7 @@ Option Compare Text
 			'UPGRADE_WARNING: Couldn't resolve default property of object mvaResult(1, 1). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 			s = mvaResult(1, 1)
 			'UPGRADE_WARNING: Couldn't resolve default property of object IEpi_ResultArray. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-			IEpi_ResultArray = VB6.CopyArray(mvaResult)
+			IEpi_ResultArray = ArrayUtilities.CloneArray(mvaResult)
 			Exit Property
 probIEpi_ResultArray:
 			'UPGRADE_WARNING: Lower bound of array mvaResult was changed from 1,1 to 0,0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
@@ -124,6 +124,7 @@ probIEpi_ResultArray:
 	End Property
 
 	Public Function IEpi_DoFunction(ByRef FunctionName As String) As String	'Implements IEpiFace.IEpi.DoFunction
+		IEpi_DoFunction = Nothing
 		Select Case FunctionName
 			Case "Table"
 				'IEpi_DoFunction = Table()

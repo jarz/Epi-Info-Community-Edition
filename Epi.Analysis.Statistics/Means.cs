@@ -31,10 +31,6 @@ namespace Epi.Analysis.Statistics
 
         IAnalysisStatisticContext Context;
 
-        static private System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<object>> PermutationList;
-        static private System.Collections.Generic.List<string> SelectClauses;
-
-
         public Means(IAnalysisStatisticContext AnalysisStatisticContext) 
         {
             this.Construct(AnalysisStatisticContext);
@@ -415,7 +411,6 @@ namespace Epi.Analysis.Statistics
 
             double AccumulatedTotal = 0;
 
-            int i = 0;
             foreach (System.Data.DataRow R in ROWS)
             {
 
@@ -575,7 +570,6 @@ namespace Epi.Analysis.Statistics
 
             double AccumulatedTotal = 0;
 
-            int i = 0;
             foreach (System.Data.DataRow R in ROWS)
             {
 
@@ -1045,8 +1039,6 @@ namespace Epi.Analysis.Statistics
                 double std_dev = 0;
 
 
-                double AccumulatedTotal = 0;
-
                 DataRow[] ROWS = pWorkingTable.Select(string.Format("[{0}] > 0 ", pColumnName));
                 double i = 0;
                 foreach (System.Data.DataRow R in ROWS)
@@ -1095,7 +1087,7 @@ namespace Epi.Analysis.Statistics
 
                 std_dev = Math.Sqrt(variance);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -1171,8 +1163,6 @@ namespace Epi.Analysis.Statistics
                 double std_dev = 0;
 
 
-                double AccumulatedTotal = 0;
-
                 DataRow[] ROWS = pWorkingTable.Select(string.Format("[{0}] > 0 ", pColumnName));
                 double i = 0;
                 foreach (System.Data.DataRow R in ROWS)
@@ -1229,7 +1219,7 @@ namespace Epi.Analysis.Statistics
 
                 std_dev = Math.Sqrt(variance);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

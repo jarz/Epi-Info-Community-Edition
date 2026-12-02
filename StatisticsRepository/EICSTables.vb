@@ -1694,13 +1694,13 @@ ErrorHandler:
         vntResultsArray(1, 0) = String.Empty 'goLogFile.ErrorMessages ' TODO: Resolve
 
         vntResultsArray(0, 1) = "VarNames"
-        vntResultsArray(1, 1) = VB6.CopyArray(vntVarNames)
+        vntResultsArray(1, 1) = ArrayUtilities.CloneArray(vntVarNames)
 
         vntResultsArray(0, 2) = "VarPrompts"
-        vntResultsArray(1, 2) = VB6.CopyArray(vntVarPrompts)
+        vntResultsArray(1, 2) = ArrayUtilities.CloneArray(vntVarPrompts)
 
         vntResultsArray(0, 3) = "OutTable"
-        vntResultsArray(1, 3) = VB6.CopyArray(vntOutTable)
+        vntResultsArray(1, 3) = ArrayUtilities.CloneArray(vntOutTable)
 
         vntResultsArray(0, 4) = "Excluded"
         vntResultsArray(1, 4) = Mis
@@ -1726,7 +1726,7 @@ ErrorHandler:
             vntResultsArray(1, 7) = "None"
         End If
 
-        ResultsArray = VB6.CopyArray(vntResultsArray)
+        ResultsArray = ArrayUtilities.CloneArray(vntResultsArray)
 
         Exit Function
 
@@ -1939,12 +1939,12 @@ ErrorHandler:
             Pc = Pd.FirstCat
             While (Not Pc Is Nothing)
                 AddToOutput("<TD ALIGN=""right"">")
-                AddToOutput(VB6.Format(Pc.N, "0"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(Pc.N, "0"))
                 AddToOutput("</TD>")
                 Pc = Pc.NextCat
             End While
             AddToOutput("<TD ALIGN=""right"">")
-            AddToOutput(VB6.Format(Pd.N, "0"))
+            AddToOutput(Microsoft.VisualBasic.Strings.Format(Pd.N, "0"))
             AddToOutput("</TD>")
 
         Else
@@ -1975,10 +1975,10 @@ ErrorHandler:
 
             If (Not Pc Is Nothing) Then
                 AddToOutput("<TD ALIGN=""right"">")
-                AddToOutput(VB6.Format(Pc.N, "0"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(Pc.N, "0"))
                 If Pc.N <> Pc.YE Then
                     AddToOutput(" (")
-                    AddToOutput(VB6.Format(Pc.YE, "0"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Pc.YE, "0"))
                     AddToOutput(")")
                 End If
                 AddToOutput("</TD>")
@@ -1986,20 +1986,20 @@ ErrorHandler:
                 Pc = Pd.FirstCat
                 While (Not Pc Is Nothing)
                     AddToOutput("<TD ALIGN=""right"">")
-                    AddToOutput(VB6.Format(Pc.N, "0"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Pc.N, "0"))
                     AddToOutput("</TD>")
                     If Pc.N <> Pc.YE Then
                         AddToOutput(" (")
-                        AddToOutput(VB6.Format(Pc.YE, "0"))
+                        AddToOutput(Microsoft.VisualBasic.Strings.Format(Pc.YE, "0"))
                         AddToOutput(")")
                     End If
                     Pc = Pc.NextCat
                 End While
                 AddToOutput("<TD ALIGN=""right"">")
-                AddToOutput(VB6.Format(Pd.N, "0"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(Pd.N, "0"))
                 If Pd.N <> Pd.SumW Then
                     AddToOutput(" (")
-                    AddToOutput(VB6.Format(Pd.SumW, "0"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Pd.SumW, "0"))
                     AddToOutput(")")
                 End If
                 AddToOutput("</TD>")
@@ -2044,7 +2044,7 @@ ErrorHandler:
             If (P.YE > 0.0#) And (Total.YE > 0.0#) Then
                 'UPGRADE_WARNING: Couldn't resolve default property of object Total.YE. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
                 'UPGRADE_WARNING: Couldn't resolve default property of object P.YE. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                AddToOutput(VB6.Format(100 * (P.YE / Total.YE), "0.000"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Total.YE), "0.000"))
             Else
                 AddToOutput(UNAVAILABLE)
             End If
@@ -2056,13 +2056,13 @@ ErrorHandler:
         AddToOutput("<TD ALIGN=""right"">")
         If (Not Pd Is TotalDom) Then
             If (Pd.SumW > 0.0#) Then
-                AddToOutput(VB6.Format(100 * (Pd.SumW / TotalDom.SumW), "0.000"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * (Pd.SumW / TotalDom.SumW), "0.000"))
                 columnPercents.Add(100 * (Pd.SumW / TotalDom.SumW))
             Else
                 AddToOutput(UNAVAILABLE)
             End If
         Else
-            AddToOutput(VB6.Format(100 * (Pd.SumW / TotalDom.SumW), "0.000"))
+            AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * (Pd.SumW / TotalDom.SumW), "0.000"))
             'AddToOutput "&nbsp;"
         End If
         AddToOutput("</TD>")
@@ -2089,19 +2089,19 @@ ErrorHandler:
                 Total = Total.NextDom
             End While
             If (P.YE > 0.0#) And (Total.YE > 0.0#) Then
-                dr("ColPct") = VB6.Format(100 * (P.YE / Total.YE), "0.0000000000000")
+                dr("ColPct") = Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Total.YE), "0.0000000000000")
             Else
             End If
             P = P.NextCat
         End While
         If (Not Pd Is TotalDom) Then
             If (Pd.SumW > 0.0#) Then
-                dr("ColPct") = VB6.Format(100 * (Pd.SumW / TotalDom.SumW), "0.0000000000000")
+                dr("ColPct") = Microsoft.VisualBasic.Strings.Format(100 * (Pd.SumW / TotalDom.SumW), "0.0000000000000")
                 columnPercents.Add(100 * (Pd.SumW / TotalDom.SumW))
             Else
             End If
         Else
-            dr("ColPct") = VB6.Format(100 * (Pd.SumW / TotalDom.SumW), "0.0000000000000")
+            dr("ColPct") = Microsoft.VisualBasic.Strings.Format(100 * (Pd.SumW / TotalDom.SumW), "0.0000000000000")
         End If
         Exit Sub
 
@@ -2119,7 +2119,7 @@ ErrorHandler:
                 Total = Total.NextDom
             End While
             If (P.YE > 0.0#) And (Total.YE > 0.0#) Then
-                dr("ColPct") = VB6.Format(100 * (P.YE / Total.YE), "0.0000000000000")
+                dr("ColPct") = Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Total.YE), "0.0000000000000")
             Else
             End If
         End If
@@ -2150,7 +2150,7 @@ ErrorHandler:
                 AddToOutput("<TD ALIGN=""right"">")
                 If (P.YE > 0.0#) And (Pd.SumW > 0.0#) Then
                     'UPGRADE_WARNING: Couldn't resolve default property of object P.YE. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * (P.YE / Pd.SumW), "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Pd.SumW), "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2158,7 +2158,7 @@ ErrorHandler:
                 P = P.NextCat
             End While
 
-            AddToOutput("<TD ALIGN=""right"">" & VB6.Format(100.0#, "0.000") & "</TD>")
+            AddToOutput("<TD ALIGN=""right"">" & Microsoft.VisualBasic.Strings.Format(100.0#, "0.000") & "</TD>")
 
         Else
 
@@ -2179,7 +2179,7 @@ ErrorHandler:
                 AddToOutput("<TD ALIGN=""right"">")
                 If (P.YE > 0.0#) And (Pd.SumW > 0.0#) Then
                     'UPGRADE_WARNING: Couldn't resolve default property of object P.YE. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * (P.YE / Pd.SumW), "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Pd.SumW), "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2195,7 +2195,7 @@ ErrorHandler:
             End While
 
             If (Pc Is Nothing) Then
-                AddToOutput("<TD ALIGN=""right"">" & VB6.Format(100.0#, "0.000") & "</TD>")
+                AddToOutput("<TD ALIGN=""right"">" & Microsoft.VisualBasic.Strings.Format(100.0#, "0.000") & "</TD>")
             End If
 
         End If
@@ -2221,12 +2221,12 @@ ErrorHandler:
             P = Pd.FirstCat
             While (Not P Is Nothing)
                 If (P.YE > 0.0#) And (Pd.SumW > 0.0#) Then
-                    datarow("RowPct") = VB6.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
+                    datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
                 Else
                 End If
                 P = P.NextCat
             End While
-            datarow("RowPct") = VB6.Format(100.0#, "0.0000000000000")
+            datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100.0#, "0.0000000000000")
         Else
             Dim HVpercent As String
             If (Not Pc Is Nothing) Then
@@ -2239,7 +2239,7 @@ ErrorHandler:
 
             While (Not P Is Nothing)
                 If (P.YE > 0.0#) And (Pd.SumW > 0.0#) Then
-                    datarow(HVpercent) = VB6.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
+                    datarow(HVpercent) = Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
                 Else
                 End If
                 If (Not Pc Is Nothing) Then
@@ -2249,7 +2249,7 @@ ErrorHandler:
                 End If
             End While
             If (Pc Is Nothing) Then
-                datarow(HVpercent) = VB6.Format(100.0#, "0.000")
+                datarow(HVpercent) = Microsoft.VisualBasic.Strings.Format(100.0#, "0.000")
             End If
         End If
 
@@ -2264,12 +2264,12 @@ ErrorHandler:
         On Error GoTo ErrorHandler
         If Not P Is Nothing Then
             If (P.YE > 0.0#) And (Pd.SumW > 0.0#) Then
-                datarow("RowPct") = VB6.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
+                datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100 * (P.YE / Pd.SumW), "0.0000000000000")
             Else
             End If
         Else
             If (Pd.FirstCat.NextCat.YE > 0.0#) And (Pd.SumW > 0.0#) Then
-                datarow("RowPct") = VB6.Format(100 * (Pd.FirstCat.NextCat.YE / Pd.SumW), "0.0000000000000")
+                datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100 * (Pd.FirstCat.NextCat.YE / Pd.SumW), "0.0000000000000")
             Else
             End If
         End If
@@ -2305,7 +2305,7 @@ ErrorHandler:
                     'UPGRADE_WARNING: Couldn't resolve default property of object f. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
                     f = Math.Sqrt(P.VarT)
                     'UPGRADE_WARNING: Couldn't resolve default property of object f. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * f, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * f, "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2333,7 +2333,7 @@ ErrorHandler:
                     'UPGRADE_WARNING: Couldn't resolve default property of object f. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
                     f = Math.Sqrt(P.VarT)
                     'UPGRADE_WARNING: Couldn't resolve default property of object f. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * f, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * f, "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2374,7 +2374,7 @@ ErrorHandler:
             While (Not P Is Nothing)
                 If P.VarT >= 0.0# Then
                     f = Math.Sqrt(P.VarT)
-                    dr("StdErr") = VB6.Format(100 * f, "0.00000000000000")
+                    dr("StdErr") = Microsoft.VisualBasic.Strings.Format(100 * f, "0.00000000000000")
                 Else
                 End If
                 P = P.NextCat
@@ -2391,7 +2391,7 @@ ErrorHandler:
             While (Not P Is Nothing)
                 If P.VarT >= 0.0# Then
                     f = Math.Sqrt(P.VarT)
-                    dr("StdErr") = VB6.Format(100 * f, "0.00000000000000")
+                    dr("StdErr") = Microsoft.VisualBasic.Strings.Format(100 * f, "0.00000000000000")
                 Else
 
                 End If
@@ -2417,13 +2417,13 @@ ErrorHandler:
         If Not P Is Nothing Then
             If P.VarT >= 0.0# Then
                 f = Math.Sqrt(P.VarT)
-                dr("StdErr") = VB6.Format(100 * f, "0.00000000000000")
+                dr("StdErr") = Microsoft.VisualBasic.Strings.Format(100 * f, "0.00000000000000")
             Else
             End If
         Else
             If Pd.FirstCat.NextCat.VarT >= 0.0# Then
                 f = Math.Sqrt(Pd.FirstCat.NextCat.VarT)
-                dr("StdErr") = VB6.Format(100 * f, "0.00000000000000")
+                dr("StdErr") = Microsoft.VisualBasic.Strings.Format(100 * f, "0.00000000000000")
             Else
             End If
         End If
@@ -2474,7 +2474,7 @@ ErrorHandler:
                     'UPGRADE_WARNING: Couldn't resolve default property of object Cl. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
                     Cl = (P.YE / Pd.SumW) + (factor * Math.Sqrt(P.VarT))
                     'UPGRADE_WARNING: Couldn't resolve default property of object Cl. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * Cl, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2518,7 +2518,7 @@ ErrorHandler:
                     'UPGRADE_WARNING: Couldn't resolve default property of object Cl. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
                     Cl = (P.YE / Pd.SumW) + (factor * Math.Sqrt(P.VarT))
                     'UPGRADE_WARNING: Couldn't resolve default property of object Cl. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput(VB6.Format(100 * Cl, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.000"))
                 Else
                     AddToOutput(UNAVAILABLE)
                 End If
@@ -2566,7 +2566,7 @@ ErrorHandler:
             End If
             If (Pct > 0.0#) Then
                 Cl = (P.YE / Pd.SumW) + (factor * Math.Sqrt(P.VarT))
-                dr(LCLUCL) = VB6.Format(100 * Cl, "0.0000000000000")
+                dr(LCLUCL) = Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.0000000000000")
 
             Else
             End If
@@ -2577,7 +2577,7 @@ ErrorHandler:
             End If
             If (Pct > 0.0#) Then
                 Cl = (Pd.FirstCat.NextCat.YE / Pd.SumW) + (factor * Math.Sqrt(Pd.FirstCat.NextCat.VarT))
-                dr(LCLUCL) = VB6.Format(100 * Cl, "0.0000000000000")
+                dr(LCLUCL) = Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.0000000000000")
             Else
             End If
         End If
@@ -2607,7 +2607,7 @@ ErrorHandler:
                 End If
                 If (Pct > 0.0#) Then
                     Cl = (P.YE / Pd.SumW) + (factor * Math.Sqrt(P.VarT))
-                    dr(LCLUCL) = VB6.Format(100 * Cl, "0.0000000000000")
+                    dr(LCLUCL) = Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.0000000000000")
                 Else
                 End If
                 P = P.NextCat
@@ -2631,7 +2631,7 @@ ErrorHandler:
                 End If
                 If (Pct > 0.0#) Then
                     Cl = (P.YE / Pd.SumW) + (factor * Math.Sqrt(P.VarT))
-                    dr(LCLUCL) = VB6.Format(100 * Cl, "0.0000000000000")
+                    dr(LCLUCL) = Microsoft.VisualBasic.Strings.Format(100 * Cl, "0.0000000000000")
                 Else
                 End If
                 If (Not Pc Is Nothing) Then
@@ -2721,7 +2721,7 @@ ErrorHandler:
                 AddToOutput(UNAVAILABLE)
             Else
                 'UPGRADE_WARNING: Couldn't resolve default property of object deff. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                AddToOutput(VB6.Format(deff, "0.000"))
+                AddToOutput(Microsoft.VisualBasic.Strings.Format(deff, "0.000"))
             End If
             AddToOutput("</TD>")
             P = P.NextCat
@@ -2805,7 +2805,7 @@ ErrorHandler:
                     If cbIncludePercents Then
                         ' Display 100.00 since there is only 1 value on the row.
                         AddToOutput("<TR><TD ALIGN=""right"">" & HORIZONTALPERCENT & "</TD>")
-                        AddToOutput("<TD ALIGN=""right"">" & VB6.Format(100.0#, "0.000") & "</TD></TR>")
+                        AddToOutput("<TD ALIGN=""right"">" & Microsoft.VisualBasic.Strings.Format(100.0#, "0.000") & "</TD></TR>")
                         ShowHorizontalPercent(Pd, P) ' Displays the horizontal % for the column % (invert single tables).
                     End If
 
@@ -2823,10 +2823,10 @@ ErrorHandler:
 
                 AddToOutput("<TR>")
                 AddToOutput("<TD ALIGN=""left""><B><TLT>TOTAL</TLT></B></TD>")
-                AddToOutput("<TD ALIGN=""right"">" & VB6.Format(TotalDom.N, "0") & "")
+                AddToOutput("<TD ALIGN=""right"">" & Microsoft.VisualBasic.Strings.Format(TotalDom.N, "0") & "")
                 If TotalDom.N <> TotalDom.SumW Then
                     AddToOutput(" (")
-                    AddToOutput(VB6.Format(TotalDom.SumW, "0") & ")")
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(TotalDom.SumW, "0") & ")")
                 End If
                 AddToOutput("</TD></TR>")
 
@@ -2834,7 +2834,7 @@ ErrorHandler:
                     AddToOutput("<TR>")
                     AddToOutput("<TD ALIGN=""right"">&nbsp;<TLT>Design Effect</TLT></TD>")
                     'UPGRADE_WARNING: Couldn't resolve default property of object DesignEffect(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                    AddToOutput("<TD ALIGN=""right"">" & VB6.Format(DesignEffect(Pd), "0.00") & "</TD>")
+                    AddToOutput("<TD ALIGN=""right"">" & Microsoft.VisualBasic.Strings.Format(DesignEffect(Pd), "0.00") & "</TD>")
                     AddToOutput("</TR>")
                 End If
 
@@ -2898,10 +2898,10 @@ ErrorHandler:
                     datarow = Outputtable.NewRow
                     datarow(outcome.FieldLabel) = nCat + 1
                     datarow("VARNAME") = outcome.FieldLabel
-                    datarow("COUNT") = VB6.Format(P.N, "0")
+                    datarow("COUNT") = Microsoft.VisualBasic.Strings.Format(P.N, "0")
                     If cbIncludePercents Then
                         ' Display 100.00 since there is only 1 value on the row.
-                        datarow("RowPct") = VB6.Format(100.0#, "0.000")
+                        datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100.0#, "0.000")
                         '''''''''''''''' '''' ShowHorizontalPercent(Pd, P) ' Displays the horizontal % for the column % (invert single tables).
                         '  ShowHorizontalPercentforTable(Pd, P)
                         ShowHorizontalPercentforCSF(Pd, P, datarow)
@@ -2915,7 +2915,7 @@ ErrorHandler:
                             ShowCLPctforCSF(Pd, varianceMultiplier, P, datarow)
                         End If
                     End If
-                    datarow("DesignEff") = VB6.Format(DesignEffect(Pd), "0.00000000000000")
+                    datarow("DesignEff") = Microsoft.VisualBasic.Strings.Format(DesignEffect(Pd), "0.00000000000000")
                     Outputtable.Rows.Add(datarow)
                     P = P.NextCat
                     nCat = nCat + 1
@@ -2929,7 +2929,7 @@ ErrorHandler:
                     datarow(outcome.FieldLabel) = nCat + 1
                     datarow("VARNAME") = outcome.FieldLabel
                     If Not IsNothing(P) Then
-                        datarow("COUNT") = VB6.Format(P.N, "0")
+                        datarow("COUNT") = Microsoft.VisualBasic.Strings.Format(P.N, "0")
                         If cnIsBoolean > 0 And Pd.Domain.ToString() <> "TOTAL" Then
                             If cnIsBoolean <> 2 Then ' cnIsBoolean is a "1" or a "3" -- show the labels.
                                 If Pd.Domain = -1 Then
@@ -2948,7 +2948,7 @@ ErrorHandler:
                     End If
 
                     If cbIncludePercents Then
-                        datarow("RowPct") = VB6.Format(100.0#, "0.000")
+                        datarow("RowPct") = Microsoft.VisualBasic.Strings.Format(100.0#, "0.000")
                         ShowHorizontalPercentforCSF(Pd, Nothing, datarow)
                         ShowVerticalPercentforCSF(Pd, datarow)
                     End If
@@ -2959,7 +2959,7 @@ ErrorHandler:
                             ShowCLPctforCSF(Pd, -varianceMultiplier, Nothing, datarow)
                             ShowCLPctforCSF(Pd, varianceMultiplier, Nothing, datarow)
                         End If
-                        datarow("DesignEff") = VB6.Format(DesignEffect(Pd), "0.00000000000000")
+                        datarow("DesignEff") = Microsoft.VisualBasic.Strings.Format(DesignEffect(Pd), "0.00000000000000")
                     End If
                     Outputtable.Rows.Add(datarow)
                     Pd = Pd.NextDom
@@ -3006,7 +3006,7 @@ ErrorHandler:
                             End If
                         End If
 
-                        datarow("COUNT") = VB6.Format(P.N, "0")
+                        datarow("COUNT") = Microsoft.VisualBasic.Strings.Format(P.N, "0")
 
                         If cbIncludePercents Then
                             ShowHorizontalPercentforCST(Pd, P, datarow)
@@ -3019,7 +3019,7 @@ ErrorHandler:
                                 ShowCLPctforCST(Pd, -varianceMultiplier, P, datarow)
                                 ShowCLPctforCST(Pd, varianceMultiplier, P, datarow)
                             End If
-                            datarow("DesignEff") = VB6.Format(DesignEffect(Pd), "0.00000000000000")
+                            datarow("DesignEff") = Microsoft.VisualBasic.Strings.Format(DesignEffect(Pd), "0.00000000000000")
                         End If
 
                         Outputtable.Rows.Add(datarow)
@@ -3170,7 +3170,7 @@ ErrorHandler:
         On Error GoTo ErrorHandler
 
         'UPGRADE_WARNING: Couldn't resolve default property of object v. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        AddToOutput(s & VB6.Format(v, " 0.000") & "<BR>")
+        AddToOutput(s & Microsoft.VisualBasic.Strings.Format(v, " 0.000") & "<BR>")
 
         Exit Sub
 
@@ -3193,7 +3193,7 @@ ErrorHandler:
 
         'UPGRADE_WARNING: Couldn't resolve default property of object upper. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object lower. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        AddToOutput("  <TLT>95% Conf. Limits</TLT>          (" & VB6.Format(lower, "0.00") & ", " & VB6.Format(upper, "0.000") & " )<BR>")
+        AddToOutput("  <TLT>95% Conf. Limits</TLT>          (" & Microsoft.VisualBasic.Strings.Format(lower, "0.00") & ", " & Microsoft.VisualBasic.Strings.Format(upper, "0.000") & " )<BR>")
 
         Exit Sub
 
@@ -3451,9 +3451,9 @@ ErrorHandler:
 
         Const PROC_Name As String = "clsCTables::SecondPass"
 
-        Dim P As CSTotal
+        Dim P As CSTotal = Nothing
         Dim p2 As CSTotal
-        Dim Pd As CSDomain
+        Dim Pd As CSDomain = Nothing
         Dim Pc As CSCategory
         Dim Valid As Boolean
         Dim risk As Boolean
@@ -3466,20 +3466,20 @@ ErrorHandler:
         Dim NowPSU As Object
         Dim doma As Object
         Dim cate As Object
-        Dim RR As Object
+        Dim RR As Object = Nothing
         Dim qhaRR As Object
         Dim qha2RR As Object
         Dim SumqhaRR As Object
         Dim Sumqha2RR As Object
         Dim VarRR As Object
-        Dim ODD As Object
+        Dim ODD As Object = Nothing
         Dim qhaOD As Object
         Dim qha2OD As Object
         Dim SumqhaOD As Object
         Dim Sumqha2OD As Object
         Dim VarOD As Object
-        Dim R1 As Object
-        Dim R2 As Object
+        Dim R1 As Object = Nothing
+        Dim R2 As Object = Nothing
         Dim RD As Object
         Dim qhaRD As Object
         Dim qha2RD As Object
@@ -3494,10 +3494,10 @@ ErrorHandler:
         Dim SumqhaLnRR As Object
         Dim Sumqha2LnRR As Object
         Dim VarLnRR As Object
-        Dim a As Object
-        Dim b As Object
-        Dim c As Object
-        Dim d As Object
+        Dim a As Object = Nothing
+        Dim b As Object = Nothing
+        Dim c As Object = Nothing
+        Dim d As Object = Nothing
         Dim bContinue As Boolean
         Dim bHadValidPSU As Boolean
 
@@ -3519,6 +3519,8 @@ ErrorHandler:
                 If TotalDom Is FirstDom.NextDom.NextDom Then '{i.e. 2*2 Table}
 
                     T22 = True
+                    Pd = FirstDom
+                    P = FirstDom.FirstCat
                     a = FirstCat.FirstDom.YE
                     d = LastCat.FirstDom.NextDom.YE
                     b = LastCat.FirstDom.YE

@@ -148,7 +148,6 @@ namespace Epi.Statistics
             int iwkmax = 200000;
             int mult = 30;
             int ireal = 4;
-            double amiss = -12345.0;
             int iwkpt = 1;
             int ntot = 0;
 
@@ -289,9 +288,6 @@ namespace Epi.Statistics
             int i37 = i36 + k;
             int i38 = i37 + k;
             int i39 = i38 + 400;
-            int i310 = 1;
-            int i311 = 401;
-
             // Variables for f4xact
             k = nrow + ncol + 1;
             int i41 = 1;
@@ -301,8 +297,6 @@ namespace Epi.Statistics
             int i45 = i44 + k;
             int i46 = i45 + k;
             int i47 = i46 + k * ncol;
-            int i48 = 1;
-
             if (nrow > ldtabl)
             {
                 return;
@@ -767,10 +761,6 @@ namespace Epi.Statistics
             {
                 pre = pre + ifreq * Math.Exp(pastp + drn);
                 preops++;
-                if (preops == 106 || preops == 13)
-                {
-                    bool checkpoint = true;
-                }
             }
             else if (pastp < obs2)
             {
@@ -1614,7 +1604,6 @@ namespace Epi.Statistics
                 }
             }
 
-            goto20:
             if (idif[k] > 0 && k > ks)
             {
                 idif[k] = idif[k] - 1;

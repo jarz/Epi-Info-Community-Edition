@@ -136,7 +136,7 @@ Option Compare Text
 		regressionResults.variables = New List(Of VariableRow)
 
 		Dim lvarCoeff(8, UBound(mMatrixlikelihood.GetCoefficients)) As Object
-		lvarCoeff = VB6.CopyArray(Results(1, 0))
+		lvarCoeff = ArrayUtilities.CloneArray(Results(1, 0))
 
 		For i = 0 To UBound(mMatrixlikelihood.GetCoefficients)
 
@@ -161,7 +161,7 @@ Option Compare Text
 		Next
 
 		Dim lvarStats(2, 4) As Object
-		lvarStats = VB6.CopyArray(Results(1, 1))
+		lvarStats = ArrayUtilities.CloneArray(Results(1, 1))
 
 		regressionResults.iterations = lvarStats(1, 1)
 		regressionResults.convergence = lvarStats(0, 0)
@@ -169,7 +169,7 @@ Option Compare Text
 		regressionResults.casesIncluded = lvarStats(1, 3)
 
 		Dim lvarTests(3, 1) As Object
-		lvarTests = VB6.CopyArray(Results(1, 2))
+		lvarTests = ArrayUtilities.CloneArray(Results(1, 2))
 
         regressionResults.scoreStatistic = Double.NaN
         regressionResults.scoreDF = Double.NaN
@@ -292,7 +292,7 @@ Option Compare Text
 		regressionResults.variables = New List(Of VariableRow)
 
 		Dim lvarCoeff(8, UBound(mMatrixlikelihood.GetCoefficients)) As Object
-		lvarCoeff = VB6.CopyArray(Results(1, 0))
+		lvarCoeff = ArrayUtilities.CloneArray(Results(1, 0))
 
 		For i = 0 To UBound(mMatrixlikelihood.GetCoefficients)
 
@@ -317,7 +317,7 @@ Option Compare Text
 		Next
 
 		Dim lvarStats(2, 4) As Object
-		lvarStats = VB6.CopyArray(Results(1, 1))
+		lvarStats = ArrayUtilities.CloneArray(Results(1, 1))
 
 		regressionResults.iterations = lvarStats(1, 1)
 		regressionResults.convergence = lvarStats(0, 0)
@@ -325,7 +325,7 @@ Option Compare Text
 		regressionResults.casesIncluded = lvarStats(1, 3)
 
 		Dim lvarTests(3, 1) As Object
-		lvarTests = VB6.CopyArray(Results(1, 2))
+		lvarTests = ArrayUtilities.CloneArray(Results(1, 2))
 
 		regressionResults.scoreStatistic = lvarTests(1, 0)
 		regressionResults.scoreDF = lvarTests(2, 0)
@@ -684,7 +684,7 @@ Option Compare Text
 
     Public ReadOnly Property ResultArray() As Object
         Get
-            ResultArray = VB6.CopyArray(EIRegressGlobals.Results)
+            ResultArray = ArrayUtilities.CloneArray(EIRegressGlobals.Results)
         End Get
     End Property
 
@@ -996,7 +996,7 @@ Option Compare Text
         On Error GoTo ErrorhandlEr
         If NumRows = 0 Then Err.Raise(vbObjectError, , "<tlt>No Data available to load</tlt>")
         'Get the Individual Term names by parsing the terms
-        lStrAVarNames = VB6.CopyArray(GetStrNames)
+        lStrAVarNames = ArrayUtilities.CloneArray(GetStrNames)
         'Dummyfy
         'if there is a match, set up the match variable
         'if there is a weight, set it up too
@@ -1335,6 +1335,7 @@ ErrorhandlEr:
 
         Dim ldblweight As Integer
 
+        Conditional = 0.0#
         ldblweight = 1
         likelihood = 1
         'Looop

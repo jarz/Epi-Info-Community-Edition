@@ -778,7 +778,7 @@ Option Compare Text
 
     Private Function EvalPoly(ByRef c() As Object, ByVal degC As Short, ByVal r As Double) As Object
         Dim i As Short
-        Dim y As Object
+        Dim y As Object = Nothing
         If r = 0.0# Then
             'UPGRADE_WARNING: Couldn't resolve default property of object c(0). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             'UPGRADE_WARNING: Couldn't resolve default property of object y. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -1370,10 +1370,10 @@ Option Compare Text
             posn = DPlaces(x)
             If posn = -1 Then
                 'UPGRADE_WARNING: Couldn't resolve default property of object x. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                s = VB6.Format(x, "0.00E+00")
+                s = Microsoft.VisualBasic.Strings.Format(x, "0.00E+00")
             Else
                 'UPGRADE_WARNING: Couldn't resolve default property of object x. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-                s = VB6.Format(x, Right("######0." & Left("0000", posn), 9))
+                s = Microsoft.VisualBasic.Strings.Format(x, Right("######0." & Left("0000", posn), 9))
             End If
         End If ' { else }
         Reformat = " " & s & " " '
@@ -1400,10 +1400,10 @@ Option Compare Text
         Dim s As String
         If pVal > 0.0001 Then
             'UPGRADE_WARNING: Couldn't resolve default property of object pVal. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            s = VB6.Format(pVal, "0.0000")
+            s = Microsoft.VisualBasic.Strings.Format(pVal, "0.0000")
         ElseIf pVal >= 0.0000001 Then
             'UPGRADE_WARNING: Couldn't resolve default property of object pVal. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            s = VB6.Format(pVal, "0.0E+00")
+            s = Microsoft.VisualBasic.Strings.Format(pVal, "0.0E+00")
         Else
             s = "<1.0E-07"
         End If
@@ -1843,29 +1843,29 @@ Option Compare Text
             End Select
             AddToArray(ResultArr, "CMLE", cmle) '
             AddNewLine(ResultString) '
-            AddToString(ResultString, "Lower & Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Fisher Limits:" & Reformat(loFishLim) & Reformat(upFishLim))
+            AddToString(ResultString, "Lower & Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Fisher Limits:" & Reformat(loFishLim) & Reformat(upFishLim))
 
-            AddToArray(ResultArr, "Lower " & VB6.Format(pnConfLevel, "00%") & " Exact Fisher Limit", loFishLim) '
-            AddToArray(ResultArr, "Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Fisher Limit", upFishLim) '
+            AddToArray(ResultArr, "Lower " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Fisher Limit", loFishLim) '
+            AddToArray(ResultArr, "Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Fisher Limit", upFishLim) '
 
             AddNewLine(ResultString) '
 
-            AddToString(ResultString, "Lower & Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Mid-P Limits:" & Reformat(loMidPLim) & Reformat(upMidPLim)) '
+            AddToString(ResultString, "Lower & Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Mid-P Limits:" & Reformat(loMidPLim) & Reformat(upMidPLim)) '
 
-            AddToArray(ResultArr, "Lower " & VB6.Format(pnConfLevel, "00%") & " Exact Mid-P Limit", loMidPLim) '
-            AddToArray(ResultArr, "Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Mid-P Limit", upMidPLim) '
+            AddToArray(ResultArr, "Lower " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Mid-P Limit", loMidPLim) '
+            AddToArray(ResultArr, "Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Mid-P Limit", upMidPLim) '
 
             AddNewLine(ResultString) '
             AddToString(ResultString, "Lower & Upper Exact Fisher P-values:" & FormatP(loFishP) & FormatP(upFishP)) '
 
-            AddToArray(ResultArr, "Lower " & VB6.Format(pnConfLevel, "00%") & " Exact Fisher p-Value", loFishP) '
-            AddToArray(ResultArr, "Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Fisher p-Value", upFishP) '
+            AddToArray(ResultArr, "Lower " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Fisher p-Value", loFishP) '
+            AddToArray(ResultArr, "Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Fisher p-Value", upFishP) '
 
             AddNewLine(ResultString) '
             AddToString(ResultString, "Lower & Upper Exact Mid-P P-values:" & FormatP(loMidPP) & FormatP(upMidPP)) '
 
-            AddToArray(ResultArr, "Lower " & VB6.Format(pnConfLevel, "00%") & " Exact Mid-P p-Value", loMidPP) '
-            AddToArray(ResultArr, "Upper " & VB6.Format(pnConfLevel, "00%") & " Exact Mid-P p-Value", upMidPP) '
+            AddToArray(ResultArr, "Lower " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Mid-P p-Value", loMidPP) '
+            AddToArray(ResultArr, "Upper " & Microsoft.VisualBasic.Strings.Format(pnConfLevel, "00%") & " Exact Mid-P p-Value", upMidPP) '
 
             AddToArray(ResultArr, "Fisher Exact 2-Tailed p-Value", twoFishPVal) '
 
@@ -1874,7 +1874,7 @@ Option Compare Text
 Process_Exit:
         Process = ResultString '
         'UPGRADE_WARNING: Couldn't resolve default property of object pvaResultArray. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        pvaResultArray = VB6.CopyArray(ResultArr) '
+        pvaResultArray = ArrayUtilities.CloneArray(ResultArr) '
         Exit Function
 Process_Error:
         AddToString(ResultString, "PROBLEM: Overflow calculating Fisher and Exact.") '

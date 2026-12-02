@@ -19,7 +19,7 @@ Module EICoxTimeDep
         'Time Dependent Time Step Variable
         Dim l As Integer
         l = 1
-        ldblaTime = VB6.CopyArray(ldblaTimeT)
+        ldblaTime = ArrayUtilities.CloneArray(ldblaTimeT)
         lintTimeSteps = UBound(ldblaTime)
         'UPGRADE_WARNING: Lower bound of array ldblaRS was changed from 1,1 to 0,0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
         ReDim ldblaRS(lintrows - 1, lintTimeSteps) 'den4: lintTimeSteps is already adjusted for 0
@@ -171,7 +171,7 @@ Module EICoxTimeDep
             ldblaResult(0) = 1
         End If
 
-        BaseLineHazardT = VB6.CopyArray(ldblaResult)
+        BaseLineHazardT = ArrayUtilities.CloneArray(ldblaResult)
     End Function
 
     ''FIX THIS ONE
@@ -349,7 +349,7 @@ Module EICoxTimeDep
         'UPGRADE_WARNING: Lower bound of array lintaR was changed from 1 to 0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
         ReDim Preserve lintaR(k)
 
-        ExpectedForCovariatesT = VB6.CopyArray(ldblaResult)
+        ExpectedForCovariatesT = ArrayUtilities.CloneArray(ldblaResult)
     End Function
     'Time Dependent Versions of the hazard curves and stuff like that
 
@@ -397,7 +397,7 @@ Module EICoxTimeDep
             End If
             ldblaResult(i) = ldblaSurvival(i) ^ ldblScale
         Next i
-        SurvivalCurveT = VB6.CopyArray(ldblaResult)
+        SurvivalCurveT = ArrayUtilities.CloneArray(ldblaResult)
 
     End Function
     Public Function HazardCurveT(ByRef ldblaDataArray(,) As Double, ByRef ldblaHazard() As Double, ByRef ldblaTime() As Double, ByRef lintaTimeFuncPos() As Integer, ByRef lintaDataColumns() As Integer, ByRef ldblaSTimes() As Double, ByRef ldblaValues(,) As Double) As Double()
@@ -439,6 +439,6 @@ Module EICoxTimeDep
             End If
             ldblaResult(i) = ldblaHazard(i) * ldblScale
         Next i
-        HazardCurveT = VB6.CopyArray(ldblaResult)
+        HazardCurveT = ArrayUtilities.CloneArray(ldblaResult)
     End Function
 End Module

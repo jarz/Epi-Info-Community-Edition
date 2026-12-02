@@ -486,23 +486,6 @@ namespace Epi.UnitTests
 
                 StatisticsRepository.LogisticRegression logisticRegression = new StatisticsRepository.LogisticRegression();
                 results.regressionResults = logisticRegression.LogisticRegression(inputVariableList, mainTable);
-                if (false)
-                {
-                    System.Diagnostics.Trace.Write(results.regressionResults.variables[0].oddsRatio + "\t" +
-                        results.regressionResults.variables[0].ninetyFivePercent + "\t" +
-                        results.regressionResults.variables[0].ci + "\t" +
-                        results.regressionResults.variables[0].coefficient + "\t" +
-                        results.regressionResults.variables[0].se + "\t" +
-                        results.regressionResults.variables[0].Z + "\t" +
-                        results.regressionResults.variables[0].P + "\n");
-                    System.Diagnostics.Trace.Write(results.regressionResults.variables[1].oddsRatio + "\t" +
-                        results.regressionResults.variables[1].ninetyFivePercent + "\t" +
-                        results.regressionResults.variables[1].ci + "\t" +
-                        results.regressionResults.variables[1].coefficient + "\t" +
-                        results.regressionResults.variables[1].se + "\t" +
-                        results.regressionResults.variables[1].Z + "\t" +
-                        results.regressionResults.variables[1].P + "\n");
-                }
                 Assert.AreEqual(results.regressionResults.variables[0].oddsRatio, oddsratios[j * 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].ninetyFivePercent, lowercls[j * 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].ci, uppercls[j * 2], 0.01);

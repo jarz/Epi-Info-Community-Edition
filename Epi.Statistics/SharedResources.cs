@@ -64,7 +64,6 @@ namespace Epi.Statistics
         public static double PFromZ(double _z)
         {
             double PFZ = double.NaN;
-            int LTONE = 7;
             int UTZERO = 12;
             double CON = 1.28;
 

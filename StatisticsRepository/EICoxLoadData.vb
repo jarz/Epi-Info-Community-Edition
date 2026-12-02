@@ -437,7 +437,7 @@ DummyError:
         Next
 
         ReDim Preserve lStrAReturn(lIntNNames)
-        GetCoxStrNames = VB6.CopyArray(lStrAReturn)
+        GetCoxStrNames = ArrayUtilities.CloneArray(lStrAReturn)
     End Function
 
     Public Sub setCoxInteractionTerms(ByRef lstraTerms() As String, ByRef lIVarArray() As InteractionVariable)

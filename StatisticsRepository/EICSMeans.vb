@@ -389,7 +389,7 @@ ERROR_PROC:
         Dim Ptr As CSMeansTotal
         Dim Lo As Object
         Dim Up As Object
-        Dim Diff As Object
+        Dim Diff As Object = Nothing
         Dim i As Integer
         Dim sOutline As String
         Dim nOutfile As Integer
@@ -530,7 +530,7 @@ ERROR_PROC:
                 If cnOutputLevel > 0 Then
                     AddToOutput("<TD ALIGN=""right"">")
                     If Ptr.SumW > 0 Then
-                        AddToOutput(VB6.Format(Ptr.YE / Ptr.SumW, "0.000"))
+                        AddToOutput(Microsoft.VisualBasic.Strings.Format(Ptr.YE / Ptr.SumW, "0.000"))
                         mRow.Mean = Ptr.YE / Ptr.SumW
                     Else
                         AddToOutput("----")
@@ -547,7 +547,7 @@ ERROR_PROC:
                     AddToOutput("<TD ALIGN=""right"">")
                     If Ptr.VarT > 0 Then
                         'AddToOutput(VB6.Format(SquareRootOf((Ptr.VarT)), "0.000"))
-                        AddToOutput(VB6.Format(Math.Sqrt(Ptr.VarT), "0.000"))
+                        AddToOutput(Microsoft.VisualBasic.Strings.Format(Math.Sqrt(Ptr.VarT), "0.000"))
                         mRow.StdErr = Math.Sqrt(Ptr.VarT)
                     Else
                         AddToOutput("----")
@@ -567,13 +567,13 @@ ERROR_PROC:
                         AddToOutput("<TD ALIGN=""right"">")
                         Lo = (Ptr.YE / Ptr.SumW) - (varianceMultiplier * Math.Sqrt(Ptr.VarT))
                         mRow.LCL = Lo
-                        AddToOutput(VB6.Format(Lo, "0.000"))
+                        AddToOutput(Microsoft.VisualBasic.Strings.Format(Lo, "0.000"))
                         AddToOutput("</TD>")
 
                         AddToOutput("<TD ALIGN=""right"">")
                         Up = (Ptr.YE / Ptr.SumW) + (varianceMultiplier * Math.Sqrt(Ptr.VarT))
                         mRow.UCL = Up
-                        AddToOutput(VB6.Format(Up, "0.000"))
+                        AddToOutput(Microsoft.VisualBasic.Strings.Format(Up, "0.000"))
                         AddToOutput("</TD>")
 
                     Else
@@ -591,11 +591,11 @@ ERROR_PROC:
 
                 If cnOutputLevel > 1 Then
                     AddToOutput("<TD ALIGN=""right"">")
-                    AddToOutput(VB6.Format(Ptr.Min, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Ptr.Min, "0.000"))
                     mRow.Min = Ptr.Min
                     AddToOutput("</TD>")
                     AddToOutput("<TD ALIGN=""right"">")
-                    AddToOutput(VB6.Format(Ptr.Max, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Ptr.Max, "0.000"))
                     mRow.Max = Ptr.Max
                     AddToOutput("</TD>")
                 End If
@@ -634,7 +634,7 @@ ERROR_PROC:
                 AddToOutput("<TD ALIGN=""right"">")
                 If (first.NextTotal.SumW > 0) And (last.SumW > 0) Then
                     Diff = (first.NextTotal.YE / first.NextTotal.SumW) - (last.YE / last.SumW)
-                    AddToOutput(VB6.Format(Diff, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Diff, "0.000"))
                     dRow.Mean = Diff
                 Else
                     AddToOutput("----")
@@ -644,7 +644,7 @@ ERROR_PROC:
 
                 AddToOutput("<TD ALIGN=""right"">")
                 If (first.NextTotal.SumW > 0) And (last.SumW > 0) And (varT > 0) Then
-                    AddToOutput(VB6.Format(Math.Sqrt(varT), "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Math.Sqrt(varT), "0.000"))
                     dRow.StdErr = Math.Sqrt(varT)
                 Else
                     AddToOutput("----")
@@ -657,12 +657,12 @@ ERROR_PROC:
                     AddToOutput("<TD ALIGN=""right"">")
                     Lo = (Diff) - (varianceMultiplier * Math.Sqrt(varT))
                     dRow.LCL = (Diff) - (varianceMultiplier * Math.Sqrt(varT))
-                    AddToOutput(VB6.Format(Lo, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Lo, "0.000"))
                     AddToOutput("</TD>")
                     AddToOutput("<TD ALIGN=""right"">")
                     Up = (Diff) + (varianceMultiplier * Math.Sqrt(varT))
                     dRow.UCL = (Diff) + (varianceMultiplier * Math.Sqrt(varT))
-                    AddToOutput(VB6.Format(Up, "0.000"))
+                    AddToOutput(Microsoft.VisualBasic.Strings.Format(Up, "0.000"))
                     AddToOutput("</TD>")
 
                 Else
@@ -754,7 +754,7 @@ ErrorHandler:
 
     Public ReadOnly Property ResultArray() As Object
         Get
-            ResultArray = VB6.CopyArray(EIRegressGlobals.Results)
+            ResultArray = ArrayUtilities.CloneArray(EIRegressGlobals.Results)
         End Get
     End Property
 

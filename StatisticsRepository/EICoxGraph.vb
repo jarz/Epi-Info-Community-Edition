@@ -13,6 +13,7 @@ Module EICoxGraph
         Dim ldblaResult() As Double
         Dim lintTimeSteps As Integer
         Dim lintWeight As Integer
+        Dim GreatestRS As Double
         'There is one risk sum per row.
         ReDim ldblaRS(lintrows - 1)
 
@@ -110,9 +111,8 @@ Module EICoxGraph
             ldblaResult(0) = 0
             'ZFJ4 Added the below line
             ldblOldSTime = 0
+            GreatestRS = ldblaRS(0)
             For j = 0 To lintrows - 1
-                'ZFJ4 defined GreatestRS
-                Dim GreatestRS
                 ldblCurSTime = ldblaDataArray(j, 0)
                 lintWeight = 1
                 If mintWeight <> 0 Then
@@ -178,7 +178,7 @@ Module EICoxGraph
         End If
 
 cleanup:
-        BaseLineHazard = VB6.CopyArray(ldblaResult)
+        BaseLineHazard = CType(ldblaResult.Clone(), Double())
         Exit Function
 errBaseLineHazard:
         MsgBox(Err.Description, MsgBoxStyle.MsgBoxSetForeground, "BaseLineHazard")
@@ -193,7 +193,7 @@ errBaseLineHazard:
         For i = 0 To UBound(ldblaHazard)
             ldblaSurvival(i) = System.Math.Exp(-ldblaHazard(i))
         Next i
-        BaseLineSurvivalCurve = VB6.CopyArray(ldblaSurvival)
+        BaseLineSurvivalCurve = CType(ldblaSurvival.Clone(), Double())
     End Function
 
     Public Function SurvivalCurve(ByRef ldblaSurvival() As Double, ByVal ldblScale As Double) As Double()
@@ -206,7 +206,7 @@ errBaseLineHazard:
             '            ldblaResult(i) = ldblaSurvival(i) ^ ldblScale
             ldblaResult(i) = System.Math.Exp(System.Math.Log(ldblaSurvival(i)) * System.Math.Exp(ldblScale))
         Next i
-        SurvivalCurve = VB6.CopyArray(ldblaResult)
+        SurvivalCurve = CType(ldblaResult.Clone(), Double())
     End Function
 
     Public Function HazardCurve(ByRef ldblaHazard() As Double, ByVal ldblScale As Double) As Double()
@@ -217,7 +217,7 @@ errBaseLineHazard:
         For i = 0 To UBound(ldblaHazard)
             ldblaResult(i) = ldblaHazard(i) * ldblScale
         Next i
-        HazardCurve = VB6.CopyArray(ldblaResult)
+        HazardCurve = CType(ldblaResult.Clone(), Double())
     End Function
     'Assume ordered by survival time and censor status
     Public Function Expected(ByRef ldblaDataArray(,) As Double, ByRef lintrows As Integer, ByRef lintcols As Integer, ByRef lintOffset As Integer, ByRef ldblaSTimes() As Double, ByRef lintaR() As Integer, ByRef lintaF() As Integer, ByRef lintaC() As Integer) As Double()
@@ -329,7 +329,7 @@ errBaseLineHazard:
             Debug.Print(VB6.TabLayout(ldblaSTimes(j), lintaC(j), lintaF(j), lintaR(j), ldblaResult(j)))
         Next
 
-        Expected = VB6.CopyArray(ldblaResult)
+        Expected = CType(ldblaResult.Clone(), Double())
         Exit Function
         'errorpoo:
         'Resume
@@ -435,7 +435,7 @@ errBaseLineHazard:
         ReDim Preserve ldblaSTimes(k)
         ReDim Preserve ldblaResult(k)
 
-        ExpectedForCovariates = VB6.CopyArray(ldblaResult)
+        ExpectedForCovariates = CType(ldblaResult.Clone(), Double())
     End Function
 
     Public Function ExpectedForCovariates2(ByRef ldblaDataArray(,) As Double, ByRef lintrows As Integer, ByRef lintcols As Integer, ByRef lintColumn() As Integer, ByRef ldblValue() As Double, ByRef ldblaSTimes() As Double, ByRef lintaR() As Integer, ByRef lintaF() As Integer, ByRef lintaC() As Integer) As Double()
@@ -627,7 +627,7 @@ errBaseLineHazard:
         ReDim Preserve lintaC(k)
         ReDim Preserve lintaF(k)
         ReDim Preserve lintaR(k)
-        ExpectedForCovariates2 = VB6.CopyArray(ldblaResult)
+        ExpectedForCovariates2 = CType(ldblaResult.Clone(), Double())
         Exit Function
 errorTest:
         Resume
@@ -648,8 +648,8 @@ errorTest:
 
         Dim lstrdebug As String
 
-        Dim lsvar() As StrataVariable
-        Dim lStrataA() As Strata
+        Dim lsvar() As StrataVariable = Nothing
+        Dim lStrataA() As Strata = Nothing
 
         Dim ldblaExpected() As Double
         Dim ldblaHazard() As Double
@@ -657,15 +657,15 @@ errorTest:
         Dim ldblaBaselineSurvival() As Double
         Dim ldblaESurvival() As Double
         Dim ldblaExpected2() As Double
-        Dim ldblaSTE() As Double
+        Dim ldblaSTE() As Double = Nothing
 
-        Dim lintaRisk() As Integer
-        Dim lintaCensored() As Integer
-        Dim lintaFailed() As Integer
+        Dim lintaRisk() As Integer = Nothing
+        Dim lintaCensored() As Integer = Nothing
+        Dim lintaFailed() As Integer = Nothing
 
-        Dim ldblaSTimes() As Double
+        Dim ldblaSTimes() As Double = Nothing
 
-        Dim lvaraOutTable(,) As Object
+        Dim lvaraOutTable(,) As Object = Nothing
         Dim lvaraStringTable() As Object
 
         Dim lintcols As Integer
@@ -718,6 +718,7 @@ errorTest:
         ReDim ldblaValues(mintVirtualFields - mintOffset)
         ReDim lintaColumn(mintVirtualFields - mintOffset)
         ReDim lstraStrataPlots(0)
+        ReDim lstraCovariatePlots(0)
         'llstStrataPlots.Add(String.Empty)
         ReDim lstraCategoryPlots(0)
         ReDim lstraCategoryPlots(0)
@@ -1024,7 +1025,7 @@ NEXTO:
                                 If mVarArray(lintaVariableIndexArray(m)).iType <> 3 Then
                                     lvaraStringTable(lintaPlotVarIndex(m)) = mVarArray(lintaVariableIndexArray(m)).strName & " " & mVarArray(lintaVariableIndexArray(m)).strNames(lintaVariablePos(m))
                                 Else
-                                    lvaraStringTable(lintaPlotVarIndex(m)) = mVarArray(lintaVariableIndexArray(m)).strName & " " & VB6.Format(mdblaMeans(lintaVariableIndexArray(m)), "0.0000")
+                                    lvaraStringTable(lintaPlotVarIndex(m)) = mVarArray(lintaVariableIndexArray(m)).strName & " " & Microsoft.VisualBasic.Strings.Format(mdblaMeans(lintaVariableIndexArray(m)), "0.0000")
                                 End If
                             Else
                                 'ZFJ4 changed the If condition to keep array in bounds when graph variable has 4 levels
@@ -1165,8 +1166,8 @@ NEXTO:
 
                     'right here, must check to see if there are covariate plots...
                     If Len(lstraCovariatePlots(0)) = 0 Then
-                        ldblaExpected2 = VB6.CopyArray(ldblaExpected)
-                        ldblaSTE = VB6.CopyArray(ldblaSTimes)
+                        ldblaExpected2 = CType(ldblaExpected.Clone(), Double())
+                        ldblaSTE = CType(ldblaSTimes.Clone(), Double())
                     Else
                         'put another thingy here to protect from making duplicated expected curves
                         lintCount = 0
@@ -1339,7 +1340,7 @@ BREAKFOR:
                 If VarType(lvaraOutTable(j, i)) = VariantType.Null Then
                     System.Diagnostics.Debug.Write(VB6.TabLayout(TAB))
                 Else
-                    System.Diagnostics.Debug.Write(VB6.TabLayout(VB6.Format(lvaraOutTable(j, i), "0.0000"), TAB))
+                    System.Diagnostics.Debug.Write(VB6.TabLayout(Microsoft.VisualBasic.Strings.Format(lvaraOutTable(j, i), "0.0000"), TAB))
                 End If
             Next j
             Debug.Print("")
@@ -1360,7 +1361,7 @@ BREAKFOR:
 
 cleanup:
         Results(0, UBound(Results, 2)) = "outtable"
-        Results(1, UBound(Results, 2)) = VB6.CopyArray(lvaraOutTable)
+        Results(1, UBound(Results, 2)) = lvaraOutTable.Clone()
 
         Dim lstrGraphOut As String
         lstrGraphOut = String.Empty

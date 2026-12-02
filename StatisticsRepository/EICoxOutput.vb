@@ -102,22 +102,22 @@ Module EICoxOutput
         End If
         lstrResult = lstrResult & "</TABLE><BR CLEAR=ALL>"
 
-        lstrResult = lstrResult & "<BR CLEAR=ALL><TABLE><TR><TD class=""stats""><B><TLT>Convergence:</TLT></B></TD><TD class=""stats"" ALIGN=RIGHT>" & lstrConv & "</TLT></TD></TR>" & "<TR><TD class=""stats"" ><B><TLT>Iterations:</TLT></B></TD><TD class=""stats"" ALIGN=RIGHT>" & lIntIters & "</TD></TR>" & "<TR><TD class=""stats""><B><TLT>-2 * Log-Likelihood:</TLT> </B></TD><TD class=""stats"" ALIGN=RIGHT>" & VB6.Format(-2 * ldbllll, "0.0000") & "</TD></TR></TABLE><BR CLEAR=ALL>"
+        lstrResult = lstrResult & "<BR CLEAR=ALL><TABLE><TR><TD class=""stats""><B><TLT>Convergence:</TLT></B></TD><TD class=""stats"" ALIGN=RIGHT>" & lstrConv & "</TLT></TD></TR>" & "<TR><TD class=""stats"" ><B><TLT>Iterations:</TLT></B></TD><TD class=""stats"" ALIGN=RIGHT>" & lIntIters & "</TD></TR>" & "<TR><TD class=""stats""><B><TLT>-2 * Log-Likelihood:</TLT> </B></TD><TD class=""stats"" ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(-2 * ldbllll, "0.0000") & "</TD></TR></TABLE><BR CLEAR=ALL>"
 
         'lstrResult = lstrResult &"<TABLE ALIGN=LEFT CELLSPACING=8>" & "<TR><TD ALIGN=LEFT><B><TLT>Test</TLT></B></TD>" & "<TD ALIGN=LEFT><B><TLT>Statistic</TLT></B></TD>" & "<TD ALIGN=LEFT><B><TLT>D.F.</TLT></B></TD>" & "<TD ALIGN=LEFT><B><TLT>P-Value</TLT></B></TD></TR>" & "<TR><TD ALIGN=LEFT><B><TLT>Score</TLT></B></TD>" & "<TD ALIGN=RIGHT>" & OutClip(ldblScore) & "</TD>" & "<TD ALIGN=RIGHT>" & llngDegrees & "</TD>" & "<TD ALIGN=RIGHT>" & OutClip(lvarTest(4, 1)) & "</TD></TR>" & "<TR><TD ALIGN=LEFT><B><TLT>Likelihood Ratio</TLT></B></TD>" & "<TD ALIGN=RIGHT>" & OutClip(lvarTest(2, 2)) & "</TD>" & "<TD ALIGN=RIGHT>" & llngDegrees & "</TD>" & "<TD ALIGN=RIGHT>" & OutClip(lvarTest(3, 1)) & "</TD></TR>"    
         lstrResult = lstrResult & "<TABLE ALIGN=LEFT CELLSPACING=8>" & "<TR><TD class=""stats"" ALIGN=LEFT><B><TLT>Test</TLT></B></TD>" & "<TD class=""stats"" ALIGN=LEFT><B><TLT>Statistic</TLT></B></TD>" & "<TD class=""stats"" ALIGN=LEFT><B><TLT>D.F.</TLT></B></TD>" & "<TD class=""stats"" ALIGN=LEFT><B><TLT>P-Value</TLT></B></TD></TR>" & "<TR><TD class=""stats"" ALIGN=LEFT><B><TLT>Score</TLT></B></TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & OutClip(ldblScore) & "</TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & llngDegrees & "</TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & OutClip(lvarTest(3, 0)) & "</TD></TR>" & "<TR><TD class=""stats"" ALIGN=LEFT><B><TLT>Likelihood Ratio</TLT></B></TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & OutClip(lvarTest(1, 1)) & "</TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & llngDegrees & "</TD>" & "<TD class=""stats"" ALIGN=RIGHT>" & OutClip(lvarTest(3, 1)) & "</TD></TR>"
 
         Results(0, 0) = lstrTitle
-        Results(1, 0) = VB6.CopyArray(lvarCoeff)
+        Results(1, 0) = ArrayUtilities.CloneArray(lvarCoeff)
 
         Results(0, 1) = "Convergence"
         lvara(0) = lstrConv
         lvara(1) = lIntIters
         lvara(2) = ldbllll
-        Results(1, 1) = VB6.CopyArray(lvara)
+        Results(1, 1) = ArrayUtilities.CloneArray(lvara)
 
         Results(0, 2) = "Tests"
-        Results(1, 2) = VB6.CopyArray(lvarTest)
+        Results(1, 2) = ArrayUtilities.CloneArray(lvarTest)
         lstrResult = lstrResult & "</Table><BR CLEAR=ALL>"
         CreateCoxOutputString = lstrResult
     End Function

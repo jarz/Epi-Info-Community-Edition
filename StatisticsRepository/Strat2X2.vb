@@ -119,6 +119,7 @@
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
+        ReDim Cs(Tables, maxuldiff)
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
@@ -392,6 +393,7 @@
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
+        ReDim Cs(Tables, maxuldiff)
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
@@ -558,6 +560,7 @@
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
+        ReDim Cs(Tables, maxuldiff)
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
@@ -744,6 +747,7 @@
     End Function
 
     Function binpdf(ByVal n As Integer, ByVal x As Integer, ByVal p As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double, ByRef ptt As Double, ByRef lcl As Integer, ByRef ucl As Integer)
+        binpdf = Nothing
         ltp = 0.0
         lep = 0.0
         'eqp = choosey(n, x) * p ^ x * (1 - p) ^ (n - x)
@@ -820,6 +824,7 @@
     End Function
 
     Function poipdf(ByVal x As Integer, ByVal lambda As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double)
+        poipdf = Nothing
         Dim denominator As Double
         ltp = 0.0
         lep = 0.0

@@ -947,7 +947,7 @@ namespace Epi.Analysis.Statistics
 
             string filterSelect = string.Format("{0} = {1}", filter.independentVarName, filter.independentVarValue);
 
-            if (filter.crossTabValue is string || filter.crossTabValue is DateTime)
+            if (filter.crossTabValue is string)
             {
                 filter.crossTabValue = "'" + filter.crossTabValue + "'";
             }

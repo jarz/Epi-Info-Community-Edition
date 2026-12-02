@@ -20,9 +20,6 @@ namespace Epi.Analysis.Statistics
         IAnalysisStatisticContext Context;
         List<string> participatingVariableList = new List<string>();
 
-        static private System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<object>> PermutationList;
-        static private System.Collections.Generic.List<string> SelectClauses;
-
         public Summarize(IAnalysisStatisticContext AnalysisStatisticContext) 
         {
             Construct(AnalysisStatisticContext);

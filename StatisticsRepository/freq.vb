@@ -39,13 +39,13 @@ Option Explicit On
 	
     Private ReadOnly Property IEpi_Explanation() As String 'Implements IEpiFace.IEpi.Explanation
         Get
-
+            IEpi_Explanation = Nothing
         End Get
     End Property
 	
     Private ReadOnly Property IEpi_FunctionNames() As Object 'Implements IEpiFace.IEpi.FunctionNames
         Get
-
+            IEpi_FunctionNames = Nothing
         End Get
     End Property
 	
@@ -75,7 +75,7 @@ Option Explicit On
     Public ReadOnly Property IEpi_ResultArray() As Object 'Implements IEpiFace.IEpi.ResultArray
         Get
             'UPGRADE_WARNING: Couldn't resolve default property of object IEpi_ResultArray. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            IEpi_ResultArray = VB6.CopyArray(outdat)
+            IEpi_ResultArray = ArrayUtilities.CloneArray(outdat)
         End Get
     End Property
 	
@@ -88,6 +88,7 @@ Option Explicit On
     End Property
 	
     Public Function IEpi_DoFunction(ByRef FunctionName As String) As String 'Implements IEpiFace.IEpi.DoFunction
+        IEpi_DoFunction = Nothing
         Select Case FunctionName
             Case "freq"
                 IEpi_DoFunction = Freq()
@@ -128,7 +129,7 @@ Option Explicit On
 					outdat(j + colcum, 2) = out(j, 2)
 					'UPGRADE_WARNING: Couldn't resolve default property of object j. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 					'UPGRADE_WARNING: Couldn't resolve default property of object DataArray()(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-					sAdvanced = sAdvanced & "<TR><TD>" & DataArray(i)(j, 1) & "<TD>" & VB6.Format(out(j, 1), "##0.0%") & "<TD>" & VB6.Format(out(j, 2), "##0.0%") & vbCrLf
+					sAdvanced = sAdvanced & "<TR><TD>" & DataArray(i)(j, 1) & "<TD>" & Microsoft.VisualBasic.Strings.Format(out(j, 1), "##0.0%") & "<TD>" & Microsoft.VisualBasic.Strings.Format(out(j, 2), "##0.0%") & vbCrLf
 				Next 
 				sAdvanced = sAdvanced & "</TABLE>"
 				sInter = sAdvanced
@@ -171,7 +172,7 @@ Option Explicit On
             'result = result & Format(pct, "##0.0%") & "   "
             ' result = result & Format(cum, "##0.0%") & "   "
             'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            Result = Result & VB6.Format(LOWER, "##0.0%") & " " & VB6.Format(Upper, "##0.0%") & vbNewLine
+            Result = Result & Microsoft.VisualBasic.Strings.Format(LOWER, "##0.0%") & " " & Microsoft.VisualBasic.Strings.Format(Upper, "##0.0%") & vbNewLine
             'UPGRADE_WARNING: Couldn't resolve default property of object i. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             out(i, 1) = LOWER
             'UPGRADE_WARNING: Couldn't resolve default property of object i. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -280,7 +281,7 @@ Option Explicit On
 		'UPGRADE_WARNING: Couldn't resolve default property of object m. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		'UPGRADE_WARNING: Couldn't resolve default property of object n. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-		Result = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD> <tlt>Total</tlt> " & "<TD> <tlt>Sum</tlt> " & "<TD ALIGN=CENTER> <tlt>Mean</tlt> " & "<TD ALIGN=CENTER> <tlt>Variance</tlt> " & "<TD ALIGN=CENTER> <tlt>Std Dev</tlt> " & "<TD ALIGN=CENTER> <tlt>Std Err</tlt> " & vbCrLf & "<TR><TD ALIGN=RIGHT> " & n & "<TD ALIGN=RIGHT>" & m & "<TD ALIGN=RIGHT>" & VB6.Format(meanV, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(s, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(System.Math.Sqrt(s), "0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(std_err, "0.0000") & vbCrLf & "</TABLE>" & vbCrLf
+		Result = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD> <tlt>Total</tlt> " & "<TD> <tlt>Sum</tlt> " & "<TD ALIGN=CENTER> <tlt>Mean</tlt> " & "<TD ALIGN=CENTER> <tlt>Variance</tlt> " & "<TD ALIGN=CENTER> <tlt>Std Dev</tlt> " & "<TD ALIGN=CENTER> <tlt>Std Err</tlt> " & vbCrLf & "<TR><TD ALIGN=RIGHT> " & n & "<TD ALIGN=RIGHT>" & m & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(meanV, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(s, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(System.Math.Sqrt(s), "0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(std_err, "0.0000") & vbCrLf & "</TABLE>" & vbCrLf
 		'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		sMinimal = Result
 		'Inserted by AD, Dec 2, 99
@@ -292,7 +293,7 @@ Option Explicit On
 		'UPGRADE_WARNING: Couldn't resolve default property of object DF. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		'UPGRADE_WARNING: Couldn't resolve default property of object T. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-		Result = Result & "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD> <tlt>T statistic=</tlt>" & VB6.Format(T, "#0.0000") & "<TD><tlt>df</tlt>=" & DF & "<TD><tlt>p-value=</tlt>" & VB6.Format(outdat(2, 7), "##0.0000") & "</TABLE>"
+		Result = Result & "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD> <tlt>T statistic=</tlt>" & Microsoft.VisualBasic.Strings.Format(T, "#0.0000") & "<TD><tlt>df</tlt>=" & DF & "<TD><tlt>p-value=</tlt>" & Microsoft.VisualBasic.Strings.Format(outdat(2, 7), "##0.0000") & "</TABLE>"
 		'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		sInter = Result
 		'UPGRADE_WARNING: Couldn't resolve default property of object Result. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'

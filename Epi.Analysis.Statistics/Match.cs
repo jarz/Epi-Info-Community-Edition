@@ -23,9 +23,6 @@ namespace Epi.Analysis.Statistics
         IAnalysisStatisticContext Context;
 
 
-        static private System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<object>> PermutationList;
-        static private System.Collections.Generic.List<string> SelectClauses;
-
         public Match(IAnalysisStatisticContext AnalysisStatisticContext) 
         {
             this.Construct(AnalysisStatisticContext);

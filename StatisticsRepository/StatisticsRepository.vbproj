@@ -121,6 +121,7 @@
     <Import Include="System.Xml.Linq" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="ArrayUtilities.vb" />
     <Compile Include="EIMatch.vb" />
     <Compile Include="EICSCategory.vb" />
     <Compile Include="EICSDomain.vb" />

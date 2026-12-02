@@ -4,7 +4,7 @@ Module EILogisticOutput
     Public Function CreateOutputString(ByRef ldblll1 As Double, ByRef ldbllll As Double, ByRef lIntIters As Integer, ByRef ldblaB() As Double, ByRef ldblaCo(,) As Double, ByRef lboolConv As Boolean, ByRef ldblScore As Double) As String
         Dim i As Integer
         Dim lstrResult As String
-        Dim lstrError As String
+        Dim lstrError As String = Nothing
         Dim p As Integer
         Dim llngDegrees As Integer
         Dim ldblConf As Double
@@ -106,14 +106,14 @@ Module EILogisticOutput
             lvara(1, 0) = 0
         End If
         lstrResult = lstrResult & "</table><br clear=""all"" />"
-        lstrResult = lstrResult & "<br clear=""all"" /><table><tr><td class=""stats""><strong><tlt>Convergence:</tlt></strong></td><td class=""stats"" align=""right"">" & lstrConv & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Iterations:</tlt> </strong></td><td class=""stats"" align=""right"">" & lIntIters & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Final -2*Log-Likelihood:</tlt> </strong></td><td class=""stats"" align=""right"">" & VB6.Format(-2 * ldbllll, "0.0000") & "<tr><td class=""stats""><strong><tlt>Cases included:</tlt> </strong></td><td class=""stats"" align=""right"">" & VB6.Format(NumRows) & "</td></tr></table><br clear=""all"" />"
+        lstrResult = lstrResult & "<br clear=""all"" /><table><tr><td class=""stats""><strong><tlt>Convergence:</tlt></strong></td><td class=""stats"" align=""right"">" & lstrConv & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Iterations:</tlt> </strong></td><td class=""stats"" align=""right"">" & lIntIters & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Final -2*Log-Likelihood:</tlt> </strong></td><td class=""stats"" align=""right"">" & Microsoft.VisualBasic.Strings.Format(-2 * ldbllll, "0.0000") & "<tr><td class=""stats""><strong><tlt>Cases included:</tlt> </strong></td><td class=""stats"" align=""right"">" & Microsoft.VisualBasic.Strings.Format(NumRows) & "</td></tr></table><br clear=""all"" />"
 
 
         lstrResult = lstrResult & "<table align=""left"" cellspacing=""8"">" & "<tr><td class=""stats"" align=""left""><strong><tlt>Test</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>Statistic</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>D.F.</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>P-Value</tlt></strong></td></tr>" & "<tr><td class=""stats"" align=""left""><strong><tlt>Score</tlt></strong></td>" & "<td class=""stats"" align=""right"">" & OutClip(ldblScore) & "</td>" & "<td class=""stats"" align=""right"">" & llngDegrees & "</td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(3, 0)) & "</td></tr>" & "<tr><td class=""stats"" align=""left""><strong><tlt>Likelihood Ratio</tlt></strong></td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(1, 1)) & "</td>" & "<td class=""stats"" align=""right"">" & llngDegrees & "</td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(3, 1)) & "</td></tr>"
 
 
         Results(0, 0) = Mid(lstrTitle, 6, Len(lstrTitle) - 11)
-        Results(1, 0) = VB6.CopyArray(lvarCoeff)
+        Results(1, 0) = ArrayUtilities.CloneArray(lvarCoeff)
         Results(0, 1) = "Convergence"
 
         lvara(0, 0) = "Converged"
@@ -125,9 +125,9 @@ Module EILogisticOutput
         lvara(0, 3) = "Cases"
         lvara(1, 3) = NumRows
 
-        Results(1, 1) = VB6.CopyArray(lvara)
+        Results(1, 1) = ArrayUtilities.CloneArray(lvara)
         Results(0, 2) = "Tests"
-        Results(1, 2) = VB6.CopyArray(lvarTest)
+        Results(1, 2) = ArrayUtilities.CloneArray(lvarTest)
         lstrResult = lstrResult & "</table><br clear=""all"" />"
         lstrResult = lstrResult & Epi.Statistics.LogisticInteraction.IOR(ldblaCo, mStrAMatrixLabels, ldblaB, DataArray)
         CreateOutputString = lstrResult & lstrError
@@ -145,7 +145,7 @@ errorOutput:
     Public Function CreateOutputStringLB(ByRef ldblll1 As Double, ByRef ldbllll As Double, ByRef lIntIters As Integer, ByRef ldblaB() As Double, ByRef ldblaCo(,) As Double, ByRef lboolConv As Boolean, ByRef ldblScore As Double) As String
         Dim i As Integer
         Dim lstrResult As String
-        Dim lstrError As String
+        Dim lstrError As String = Nothing
         Dim p As Integer
         Dim llngDegrees As Integer
         Dim ldblConf As Double
@@ -237,14 +237,14 @@ errorOutput:
             lvara(1, 0) = 0
         End If
         lstrResult = lstrResult & "</table><br clear=""all"" />"
-        lstrResult = lstrResult & "<br clear=""all"" /><table><tr><td class=""stats""><strong><tlt>Convergence:</tlt></strong></td><td class=""stats"" align=""right"">" & lstrConv & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Iterations:</tlt> </strong></td><td class=""stats"" align=""right"">" & lIntIters & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Final Log-Likelihood:</tlt> </strong></td><td class=""stats"" align=""right"">" & VB6.Format(ldbllll, "0.0000") & "<tr><td class=""stats""><strong><tlt>Cases included:</tlt> </strong></td><td class=""stats"" align=""right"">" & VB6.Format(NumRows) & "</td></tr></table><br clear=""all"" />"
+        lstrResult = lstrResult & "<br clear=""all"" /><table><tr><td class=""stats""><strong><tlt>Convergence:</tlt></strong></td><td class=""stats"" align=""right"">" & lstrConv & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Iterations:</tlt> </strong></td><td class=""stats"" align=""right"">" & lIntIters & "</td></tr>" & "<tr><td class=""stats""><strong><tlt>Final Log-Likelihood:</tlt> </strong></td><td class=""stats"" align=""right"">" & Microsoft.VisualBasic.Strings.Format(ldbllll, "0.0000") & "<tr><td class=""stats""><strong><tlt>Cases included:</tlt> </strong></td><td class=""stats"" align=""right"">" & Microsoft.VisualBasic.Strings.Format(NumRows) & "</td></tr></table><br clear=""all"" />"
 
 
         'lstrResult = lstrResult & "<table align=""left"" cellspacing=""8"">" & "<tr><td class=""stats"" align=""left""><strong><tlt>Test</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>Statistic</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>D.F.</tlt></strong></td>" & "<td class=""stats"" align=""left""><strong><tlt>P-Value</tlt></strong></td></tr>" & "<tr><td class=""stats"" align=""left""><strong><tlt>Score</tlt></strong></td>" & "<td class=""stats"" align=""right"">" & OutClip(ldblScore) & "</td>" & "<td class=""stats"" align=""right"">" & llngDegrees & "</td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(3, 0)) & "</td></tr>" & "<tr><td class=""stats"" align=""left""><strong><tlt>Likelihood Ratio</tlt></strong></td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(1, 1)) & "</td>" & "<td class=""stats"" align=""right"">" & llngDegrees & "</td>" & "<td class=""stats"" align=""right"">" & OutClip(lvarTest(3, 1)) & "</td></tr>"
 
 
         Results(0, 0) = Mid(lstrTitle, 6, Len(lstrTitle) - 11)
-        Results(1, 0) = VB6.CopyArray(lvarCoeff)
+        Results(1, 0) = ArrayUtilities.CloneArray(lvarCoeff)
         Results(0, 1) = "Convergence"
 
         lvara(0, 0) = "Converged"
@@ -256,7 +256,7 @@ errorOutput:
         lvara(0, 3) = "Cases"
         lvara(1, 3) = NumRows
 
-        Results(1, 1) = VB6.CopyArray(lvara)
+        Results(1, 1) = ArrayUtilities.CloneArray(lvara)
         lstrResult = lstrResult & "</table><br clear=""all"" />"
         lstrResult = lstrResult & Epi.Statistics.LogBinomialInteraction.IOR(ldblaCo, mStrAMatrixLabels, ldblaB, DataArray)
         CreateOutputStringLB = lstrResult & lstrError
@@ -272,6 +272,7 @@ errorOutput:
 
     End Function
     Public Function Residuals(ByRef lintOffset As Integer, ByRef ldblaB() As Double) As Object
+        Residuals = Nothing
         'Dim lintweight As Integer
         'Dim lintMatch As Integer
 
@@ -392,7 +393,7 @@ cleanup:
 		If ldblData > 1000000000000# Then
 			OutClip = "&gt;1.0E12"
 		Else
-			OutClip = VB6.Format(ldblData, "0.0000")
+			OutClip = Microsoft.VisualBasic.Strings.Format(ldblData, "0.0000")
 		End If
 	End Function
 End Module

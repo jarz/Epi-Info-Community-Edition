@@ -101,17 +101,13 @@
 
 
     Function GetEpiYearWeek(InputDate As Nullable(Of Date))
-        Dim strAnswer
-        Dim dteStart
-        Dim lngYear
-        Dim strYear
-        Dim dteQDate
-        Dim dteQAccept
-        Dim dteWkStart
-        Dim dteWkEnd
-        Dim intMmwrWk
-        Dim intMmwrNow
-        Dim intMmwrMax
+        Dim strAnswer As String
+        Dim dteStart As Date
+        Dim lngYear As Long
+        Dim strYear As String
+        Dim dteQDate As Date
+        Dim dteQAccept As Date
+        Dim intMmwrWk As Integer
 
         ' The following lines of code make sure that if a NULL (blank) date is passed into this function
         ' from Epi Info, that we don't cause an error to appear in Epi Info. Instead, we return a null

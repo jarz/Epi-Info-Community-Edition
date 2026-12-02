@@ -27,7 +27,6 @@ Option Explicit On
 		Dim P As Object
 		Dim y As Object
 		Dim x As Object
-		Const LTONE As Short = 7
 		Const UTZERO As Short = 12
 		Const CON As Double = 1.28
 		
@@ -269,7 +268,11 @@ Option Explicit On
         Dim rx, ns, x As Double
         Dim index As Boolean
         Const ACU As Double = 0.000000001
-        If F = 0 Then Exit Function
+        PfromF = 0.0#
+        If F = 0 Then
+            PfromF = 1.0#
+            Exit Function
+        End If
         If F < 0 Or df1 < 1 Or df2 < 1 Then
             'UPGRADE_WARNING: Couldn't resolve default property of object Error.Raise. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             'MessageBox.Show("<tlt>F distribution function error</tlt>")
@@ -337,7 +340,7 @@ Option Explicit On
     End Function
 	
 	Public Function ZFROMP(ByRef P As Double) As Double
-		Dim LIMIT As Object
+		Const LIMIT As Double = 0.0#
 		
 		'Provides Z value from right-tail P
 		'pfromz(.025)=1.96

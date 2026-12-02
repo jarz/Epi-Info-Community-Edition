@@ -68,7 +68,7 @@ Module EIDummyVariables
 
         Dim tempTable As DataTable
         Dim nullFreeTable As DataTable
-        Dim lVarTemp As Variable
+        Dim lVarTemp As New Variable
         Dim i As Integer
         Dim j As Integer
         Dim lintnull As Integer
@@ -87,7 +87,7 @@ Module EIDummyVariables
         canBeDiscrete = 1
         lintTwoNulls = 0
 
-        lStrAVarNames = VB6.CopyArray(GetStrNames)
+        lStrAVarNames = ArrayUtilities.CloneArray(GetStrNames)
 
         selectQuery = ""
 
@@ -287,7 +287,7 @@ cleanup:
     Public Function DummyfyLogistic(ByRef lStrName As String, ByRef currentTable As DataTable) As Variable
 
         Dim tempTable As DataTable
-        Dim lVarTemp As Variable
+        Dim lVarTemp As New Variable
         Dim i As Integer
         Dim j As Integer
         Dim lintnull As Integer
@@ -556,7 +556,7 @@ cleanup:
 
         'UPGRADE_WARNING: Lower bound of array lStrAReturn was changed from 1 to 0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
         ReDim Preserve lStrAReturn(mIntNNames)
-        GetStrNames = VB6.CopyArray(lStrAReturn)
+        GetStrNames = ArrayUtilities.CloneArray(lStrAReturn)
     End Function
 
     Public Sub setInteractionTerms()

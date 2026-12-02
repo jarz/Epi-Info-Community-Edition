@@ -123,13 +123,6 @@ namespace Epi.UnitTests
                     }
                     #endregion // Data Prep for values with trailing spaces
                 }
-                else
-                {
-                    if (inputs != null)
-                    {
-                        inputs.UpdateGadgetStatus(SharedStrings.DASHBOARD_GADGET_STATUS_PROCESSING);
-                    }
-                }
             }
 
             if (inputs != null)

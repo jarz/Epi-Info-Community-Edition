@@ -97,7 +97,7 @@ Option Compare Text
             'UPGRADE_WARNING: Couldn't resolve default property of object mvaResult(1, 1). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             s = mvaResult(1, 1)
             'UPGRADE_WARNING: Couldn't resolve default property of object IEpi_ResultArray. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            IEpi_ResultArray = VB6.CopyArray(mvaResult)
+            IEpi_ResultArray = ArrayUtilities.CloneArray(mvaResult)
             Exit Property
 probIEpi_ResultArray:
             'UPGRADE_WARNING: Lower bound of array mvaResult was changed from 1,1 to 0,0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
@@ -111,6 +111,7 @@ probIEpi_ResultArray:
     End Property
 
     Public Function IEpi_DoFunction(ByRef FunctionName As String) As String 'Implements IEpiFace.IEpi.DoFunction
+        IEpi_DoFunction = Nothing
         Select Case FunctionName
             Case "Table"
                 IEpi_DoFunction = Table()
@@ -134,7 +135,7 @@ probIEpi_ResultArray:
         Dim m1, n1, n0, m0 As Double
         Dim n, x As Double
         Dim lbWarnings As Boolean
-        Dim lstrTable As String
+        Dim lstrTable As String = Nothing
 
         liStatType = -1
         sMinimal = ""
@@ -209,6 +210,7 @@ probIEpi_ResultArray:
 
     Private Function GetRawData(ByRef errorMessage As String) As Boolean
 
+        GetRawData = False
     End Function
 
     Public Sub Construct(ByVal AnalysisStatisticContext As EpiInfo.Plugin.IAnalysisStatisticContext) Implements EpiInfo.Plugin.IAnalysisStatistic.Construct
@@ -340,7 +342,7 @@ Errorhandler:
         Dim m1, n1, n0, m0 As Double
         Dim n, x As Double
         Dim lbWarnings As Boolean
-        Dim lstrTable As String
+        Dim lstrTable As String = Nothing
 
         liStatType = -1
         sMinimal = ""
@@ -443,7 +445,7 @@ Errorhandler:
         Dim data(2, 2, 1) As Object
         Dim z As Double
         Dim x As Double
-        Dim sBChi As String
+        Dim sBChi As String = Nothing
 
         If P < 0.95 + 0.00001 And P > 0.95 - 0.00001 Then
             z = 1.96
@@ -568,7 +570,7 @@ Errorhandler:
         'UPGRADE_WARNING: Couldn't resolve default property of object rd2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         rd2 = (re - ru + 1.96 * (re * (1 - re) / n1 + ru * (1 - ru) / n0) ^ 0.5) * 100
 
-        Dim errorMessage As String
+        Dim errorMessage As String = Nothing
 
         On Error GoTo Main_error
         bError = False
@@ -616,12 +618,12 @@ Errorhandler:
         'UPGRADE_WARNING: Couldn't resolve default property of object odr2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        sAdvanced = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER>Point " & vbCrLf & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "% <tlt>Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD><tlt>PARAMETERS: Odds-based </tlt><TD><TD><TD>" & vbCrLf & "<TR><TD><tlt>Odds Ratio (cross product)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, VB6.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, VB6.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, VB6.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
+        sAdvanced = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER>Point " & vbCrLf & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "% <tlt>Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD><tlt>PARAMETERS: Odds-based </tlt><TD><TD><TD>" & vbCrLf & "<TR><TD><tlt>Odds Ratio (cross product)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, Microsoft.VisualBasic.Strings.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, Microsoft.VisualBasic.Strings.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, Microsoft.VisualBasic.Strings.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
         If bError Then
             sAdvanced = sAdvanced & "<TR><TD COLSPAN=4 ALIGN=CENTER>" & errmsg & "</TD></TR>"
         Else
             'UPGRADE_WARNING: Couldn't resolve default property of object results(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            sAdvanced = sAdvanced & "<TR><TD><tlt>Odds Ratio (MLE)</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(results(1, 0), "#0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(results(1, 3), "#0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(results(1, 4), "#0.0000") & "<TT> <tlt>(M)</tlt></TT>" & vbCrLf & "<TR><TD><TD><TD ALIGN=RIGHT>" & VB6.Format(results(1, 1), "#0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(results(1, 2), "#0.0000") & "<TT> <tlt>(F)</tlt></TT>" & vbCrLf
+            sAdvanced = sAdvanced & "<TR><TD><tlt>Odds Ratio (MLE)</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(results(1, 0), "#0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(results(1, 3), "#0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(results(1, 4), "#0.0000") & "<TT> <tlt>(M)</tlt></TT>" & vbCrLf & "<TR><TD><TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(results(1, 1), "#0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(results(1, 2), "#0.0000") & "<TT> <tlt>(F)</tlt></TT>" & vbCrLf
         End If
         'UPGRADE_WARNING: Couldn't resolve default property of object rd2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object rd1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -629,7 +631,7 @@ Errorhandler:
         'UPGRADE_WARNING: Couldn't resolve default property of object rr2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object rr1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object rr. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        sAdvanced = sAdvanced & "<TR><TD><tlt>PARAMETERS: Risk-based</tlt><TD><TD><TD>" & vbCrLf & "<TR><TD><tlt>Risk Ratio (RR)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, VB6.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, VB6.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, VB6.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf & "<TR><TD><tlt>Risk Difference (RD%)</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(rd, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(rd1, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(rd2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
+        sAdvanced = sAdvanced & "<TR><TD><tlt>PARAMETERS: Risk-based</tlt><TD><TD><TD>" & vbCrLf & "<TR><TD><tlt>Risk Ratio (RR)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, Microsoft.VisualBasic.Strings.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, Microsoft.VisualBasic.Strings.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, Microsoft.VisualBasic.Strings.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf & "<TR><TD><tlt>Risk Difference (RD%)</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd1, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
         sAdvanced = sAdvanced & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR> <TD COLSPAN=4><P ALIGN=CENTER><TT> <tlt>(T=Taylor series; C=Cornfield; M=Mid-P; F=Fisher Exact)</tlt></TT></P>" & vbCrLf
         'Intermediate Statistics
         'UPGRADE_WARNING: Couldn't resolve default property of object rd2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -641,7 +643,7 @@ Errorhandler:
         'UPGRADE_WARNING: Couldn't resolve default property of object odr2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        sInter = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Point</tlt> " & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "<tlt>% Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD>Odds Ratio (cross product)" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, VB6.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, VB6.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, VB6.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf & "<TR><TD><tlt>Risk Ratio (RR)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, VB6.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, VB6.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, VB6.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf & "<TR><TD><tlt>Risk Difference (RD%)</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(rd, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(rd1, "##0.0000") & "<TD ALIGN=RIGHT>" & VB6.Format(rd2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
+        sInter = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Point</tlt> " & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "<tlt>% Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD>Odds Ratio (cross product)" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, Microsoft.VisualBasic.Strings.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, Microsoft.VisualBasic.Strings.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, Microsoft.VisualBasic.Strings.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf & "<TR><TD><tlt>Risk Ratio (RR)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, Microsoft.VisualBasic.Strings.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, Microsoft.VisualBasic.Strings.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, Microsoft.VisualBasic.Strings.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf & "<TR><TD><tlt>Risk Difference (RD%)</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd1, "##0.0000") & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rd2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>" & vbCrLf
         'Minimal Statistics
         'UPGRADE_WARNING: Couldn't resolve default property of object rr2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object rr1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -649,7 +651,7 @@ Errorhandler:
         'UPGRADE_WARNING: Couldn't resolve default property of object odr2. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr1. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object odr. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        sMinimal = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Point</tlt> " & vbCrLf & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "<tlt>% Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD><tlt>Odds Ratio (cross product)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, VB6.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, VB6.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, VB6.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf & "<TR><TD>Risk Ratio (RR)" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, VB6.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, VB6.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, VB6.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf
+        sMinimal = "<TABLE ALIGN=CENTER>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Point</tlt> " & vbCrLf & "<TD COLSPAN=2 ALIGN=CENTER>" & Int(P * 100 + 1) & "<tlt>% Confidence Interval</tlt>" & vbCrLf & "<TR><TD><TD ALIGN=CENTER><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>" & vbCrLf & "<TR><TD><tlt>Odds Ratio (cross product)</tlt>" & "<TD ALIGN=RIGHT>" & IIf(odr >= 0, Microsoft.VisualBasic.Strings.Format(odr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr1 >= 0, Microsoft.VisualBasic.Strings.Format(odr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(odr2 >= 0, Microsoft.VisualBasic.Strings.Format(odr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf & "<TR><TD>Risk Ratio (RR)" & "<TD ALIGN=RIGHT>" & IIf(rr >= 0, Microsoft.VisualBasic.Strings.Format(rr, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr1 >= 0, Microsoft.VisualBasic.Strings.Format(rr1, "##0.0000"), "<tlt>Undefined</tlt>") & "<TD ALIGN=RIGHT>" & IIf(rr2 >= 0, Microsoft.VisualBasic.Strings.Format(rr2, "##0.0000"), "<tlt>Undefined</tlt>") & "<TT> (T)</TT>" & vbCrLf
 
         'for ChiSquare
         'UPGRADE_WARNING: Lower bound of array mvaResult was changed from 1,1 to 0,0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
@@ -857,7 +859,7 @@ Main_error:
         Dim pearson As Object
         Dim phi As Object
         Dim likelihood_ratio As Object
-        Dim q3 As Object
+        Dim q3 As Object = 0
         Dim h3 As Object
         Dim n As Object
         Dim m0 As Object
@@ -1022,26 +1024,26 @@ Main_error:
         End If
 
         'Advanced Statistics
-        sAdvanced = sAdvanced & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><tlt>STATISTICAL TESTS</tlt><TD><tlt>Chi-square</tlt><TD><tlt>1-tailed p</tlt><TD><tlt>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - uncorrected</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(1), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & VB6.Format(P(1), "  ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & VB6.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - corrected (Yates)</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(3), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & VB6.Format(P(3), " ##0.0000000000") & vbCrLf
+        sAdvanced = sAdvanced & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><tlt>STATISTICAL TESTS</tlt><TD><tlt>Chi-square</tlt><TD><tlt>1-tailed p</tlt><TD><tlt>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - uncorrected</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(1), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(P(1), "  ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - corrected (Yates)</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(3), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(P(3), " ##0.0000000000") & vbCrLf
         'UPGRADE_WARNING: IsEmpty was upgraded to IsNothing and has a new behavior. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="9B7D5ADD-D8FE-4819-A36C-6DEDAF088CC7"'
         If Not IsNothing(results) Then
             'UPGRADE_WARNING: Couldn't resolve default property of object results(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            sAdvanced = sAdvanced & "<TR><TD><tlt>Mid-p exact</tlt> <TD> " & "<TD ALIGN=RIGHT>" & VB6.Format(IIf(results(1, 7) < results(1, 8), results(1, 7), results(1, 8)), "#0.0000000000") & "<TD>" & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> " & "<TD ALIGN=RIGHT>" & VB6.Format(IIf(results(1, 5) < results(1, 6), results(1, 5), results(1, 6)), "#0.0000000000") & "<TD>" & vbCrLf
+            sAdvanced = sAdvanced & "<TR><TD><tlt>Mid-p exact</tlt> <TD> " & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(results(1, 7) < results(1, 8), results(1, 7), results(1, 8)), "#0.0000000000") & "<TD>" & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> " & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(results(1, 5) < results(1, 6), results(1, 5), results(1, 6)), "#0.0000000000") & "<TD>" & vbCrLf
         End If
         sAdvanced = sAdvanced & "</TABLE>" & vbCrLf
 
         'Intermediate Statistics
-        sInter = sInter & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><TD><TD><tlt>1-tailed p<TD>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - uncorrected</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(1), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & VB6.Format(P(1), "  ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & VB6.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - corrected (Yates)</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(3), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & VB6.Format(P(3), " ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> "
+        sInter = sInter & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><TD><TD><tlt>1-tailed p<TD>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - uncorrected</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(1), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(P(1), "  ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Chi-square - corrected (Yates)</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(3), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(P(3), " ##0.0000000000") & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> "
         'UPGRADE_WARNING: IsEmpty was upgraded to IsNothing and has a new behavior. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="9B7D5ADD-D8FE-4819-A36C-6DEDAF088CC7"'
         If Not IsNothing(results) Then
             'UPGRADE_WARNING: Couldn't resolve default property of object results(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            sInter = sInter & "<TD ALIGN=RIGHT>" & VB6.Format(IIf(results(1, 5) < results(1, 6), results(1, 5), results(1, 6)), "#0.0000000000") & "<TD>" & vbCrLf
+            sInter = sInter & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(results(1, 5) < results(1, 6), results(1, 5), results(1, 6)), "#0.0000000000") & "<TD>" & vbCrLf
         End If
         sInter = sInter & "</TABLE>" & vbCrLf
 
         'Minimal Statistics
         'UPGRADE_WARNING: Couldn't resolve default property of object mvaResult(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        sMinimal = sMinimal & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><TD><TD><tlt>1-tailed p</tlt><TD><tlt>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & VB6.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & VB6.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> " & "<TD ALIGN=RIGHT>" & VB6.Format(IIf(mvaResult(2, 8) < mvaResult(2, 9), mvaResult(2, 8), mvaResult(2, 9)), "#0.0000000000") & "<TD>" & vbCrLf & "</TABLE>" & vbCrLf
+        sMinimal = sMinimal & "<TR><TR><TR><TR><TR>" & vbCrLf & "<TR><TD><TD><TD><tlt>1-tailed p</tlt><TD><tlt>2-tailed p</tlt>" & "<TR><TD><tlt>Chi-square - Mantel-Haenszel</tlt>" & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(2), "##0.0000") & "<TD>" & "<TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(P(2), "##0.0000000000") & vbCrLf & "<TR><TD><tlt>Fisher exact</tlt><TD> " & "<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(mvaResult(2, 8) < mvaResult(2, 9), mvaResult(2, 8), mvaResult(2, 9)), "#0.0000000000") & "<TD>" & vbCrLf & "</TABLE>" & vbCrLf
 
         'Exit Function
         'Main_error:
@@ -1134,6 +1136,7 @@ Main_error:
         Dim lvaTemp() As Object '
         Dim lv1 As Object
 
+        TableMHstrat = Nothing
         sMinimal = ""
         sInter = ""
         sAdvanced = ""
@@ -1311,10 +1314,10 @@ NextLoop:
         '    t = mvaResult(2, 1)
 
         AddOneResult(mvaResult, "<tlt>Probability value</tlt>", P)
-        TableMHstrat = TableMHstrat & "<table cellspacing=10 align=center><TR><TD><TD>Point<TD colspan=2>" & VB6.Format(P, "##%") & "<tlt>Confidence Interval</tlt></tr>"
+        TableMHstrat = TableMHstrat & "<table cellspacing=10 align=center><TR><TD><TD>Point<TD colspan=2>" & Microsoft.VisualBasic.Strings.Format(P, "##%") & "<tlt>Confidence Interval</tlt></tr>"
         TableMHstrat = TableMHstrat & "<TR><TD><tlt>Parameters</tlt><TD ALIGN=RIGHT><tlt>Estimate</tlt><TD ALIGN=RIGHT><tlt>Lower</tlt><TD ALIGN=RIGHT><tlt>Upper</tlt>"
         TableMHstrat = TableMHstrat & "<TR><TD><tlt>Odds Ratio Estimates</tlt><TD><TD><TD>"
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude OR (cross product)</tlt><TD ALIGN=RIGHT>" & VB6.Format(uncODR, "##0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(uncODR1, "##0.0000") & ",<TD ALIGN=RIGHT> " & VB6.Format(uncODR2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>"
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude OR (cross product)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(uncODR, "##0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(uncODR1, "##0.0000") & ",<TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(uncODR2, "##0.0000") & "<TT> <tlt>(T)</tlt></TT>"
         AddOneResult(mvaResult, "<tlt>Crude OR (cross product)</tlt>", uncODR)
         AddOneResult(mvaResult, "<tlt>Lower Confidence Limit for Crude OR (cross product)</tlt>", uncODR1)
         AddOneResult(mvaResult, "<tlt>Upper Confidence Limit for Crude OR (cross product)</tlt>", uncODR2)
@@ -1323,12 +1326,12 @@ NextLoop:
             '        bError = False
         Else
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude (MLE)</tlt><TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 0), "#0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(lv1(1, 3), "#0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 4), "#.0000") & "<TT> <tlt>(M)</tlt></TT>"
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude (MLE)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 0), "#0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(lv1(1, 3), "#0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 4), "#.0000") & "<TT> <tlt>(M)</tlt></TT>"
             AddOneResult(mvaResult, "<tlt>Crude OR (MLE)</tlt>", lv1(1, 0))
             AddOneResult(mvaResult, "<tlt>Mid-P Lower Confidence Limit for Crude OR (MLE)</tlt>", lv1(1, 3))
             AddOneResult(mvaResult, "<tlt>Mid-P Upper Confidence Limit for Crude OR (MLE)</tlt>", lv1(1, 4))
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><TD ALIGN=RIGHT> <TD ALIGN=RIGHT> " & VB6.Format(lv1(1, 1), "#0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 2), "#0.0000") & "<TT> (F)</TT>"
+            TableMHstrat = TableMHstrat & "<TR><TD><TD ALIGN=RIGHT> <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(lv1(1, 1), "#0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 2), "#0.0000") & "<TT> (F)</TT>"
             AddOneResult(mvaResult, "<tlt>Fisher Lower Confidence Limit for Crude OR (MLE)</tlt>", lv1(1, 1))
             AddOneResult(mvaResult, "<tlt>Fisher Upper Confidence Limit for Crude OR (MLE)</tlt>", lv1(1, 2))
         End If
@@ -1349,7 +1352,7 @@ NextLoop:
         'UPGRADE_WARNING: Couldn't resolve default property of object mvaResult(2, 1). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object t. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         t = mvaResult(1, 0)
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted OR (MH)</tlt><TD ALIGN=RIGHT>" & VB6.Format(o1, "##0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(Lower(0), "##0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(Upper(0), "##0.0000") & "<TT> <tlt>(R)</tlt></TT>"
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted OR (MH)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(o1, "##0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(Lower(0), "##0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Upper(0), "##0.0000") & "<TT> <tlt>(R)</tlt></TT>"
         AddOneResult(mvaResult, "<tlt>Adjusted OR (cross product)</tlt>", o1)
         AddOneResult(mvaResult, "<tlt>Lower Confidence Limit for Adjusted OR (cross product)</tlt>", Lower(0))
         AddOneResult(mvaResult, "<tlt>Upper Confidence Limit for Adjusted OR (cross product)</tlt>", Upper(0))
@@ -1357,22 +1360,22 @@ NextLoop:
             '        TableMHstrat = TableMHstrat & "<TR><TD ALIGN=CENTER COLSPAN=4>" & errmsg & "</TD></tr>"
         Else
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted OR (MLE)</tlt><TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 0), "#0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(lv1(1, 3), "#0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 4), "#.0000") & "<TT> <tlt>(M)</tlt></TT>"
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted OR (MLE)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 0), "#0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(lv1(1, 3), "#0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 4), "#.0000") & "<TT> <tlt>(M)</tlt></TT>"
             AddOneResult(mvaResult, "<tlt>Adjusted OR (MLE)</tlt>", lv1(2, 1))
             AddOneResult(mvaResult, "<tlt>Mid-P Lower Confidence Limit for Adjusted OR (MLE)</tlt>", lv1(1, 3))
             AddOneResult(mvaResult, "<tlt>Mid-P Upper Confidence Limit for Adjusted OR (MLE)</tlt>", lv1(1, 4))
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><TD ALIGN=RIGHT>  <TD ALIGN=RIGHT> " & VB6.Format(lv1(1, 1), "#0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(lv1(1, 2), "#0.0000") & "<TT> <tlt>(F)</tlt></TT>"
+            TableMHstrat = TableMHstrat & "<TR><TD><TD ALIGN=RIGHT>  <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(lv1(1, 1), "#0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lv1(1, 2), "#0.0000") & "<TT> <tlt>(F)</tlt></TT>"
             AddOneResult(mvaResult, "<tlt>Fisher Lower Confidence Limit for Adjusted OR (MLE)</tlt>", lv1(1, 1))
             AddOneResult(mvaResult, "<tlt>Fisher Upper Confidence Limit for Adjusted OR (MLE)</tlt>", lv1(1, 4))
         End If
         TableMHstrat = TableMHstrat & "<TR><TD><tlt>Risk Ratios (RR)</tlt><TD><TD><TD>"
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude Risk Ratio</tlt> (RR)<TD ALIGN=RIGHT>" & VB6.Format(uncRR, "##0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(uncRR1, "##0.0000") & ",<TD ALIGN=RIGHT> " & VB6.Format(uncRR2, "##0.0000")
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Crude Risk Ratio</tlt> (RR)<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(uncRR, "##0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(uncRR1, "##0.0000") & ",<TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(uncRR2, "##0.0000")
         AddOneResult(mvaResult, "<tlt>Crude Risk Ratio</tlt>", uncRR)
         AddOneResult(mvaResult, "<tlt>Lower Confidence Limit for Crude Risk Ratio</tlt>", Lower(0))
         AddOneResult(mvaResult, "<tlt>Upper Confidence Limit for Crude Risk Ratio</tlt>", Upper(0))
         'UPGRADE_WARNING: Couldn't resolve default property of object rr. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted RR (MH)</tlt><TD ALIGN=RIGHT>" & VB6.Format(rr, "##0.0000") & " <TD ALIGN=RIGHT> " & VB6.Format(Lower(1), "##0.0000") & ",<TD ALIGN=RIGHT>" & VB6.Format(Upper(1), "##0.0000")
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>Adjusted RR (MH)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(rr, "##0.0000") & " <TD ALIGN=RIGHT> " & Microsoft.VisualBasic.Strings.Format(Lower(1), "##0.0000") & ",<TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Upper(1), "##0.0000")
         TableMHstrat = TableMHstrat & "</TABLE>"
         AddOneResult(mvaResult, "<tlt>Crude Risk Ratio</tlt>", rr)
         AddOneResult(mvaResult, "<tlt>Lower Confidence Limit for Crude Risk Ratio</tlt>", Lower(1))
@@ -1380,10 +1383,10 @@ NextLoop:
         TableMHstrat = TableMHstrat & "<p align=center><tt> <tlt>(T=Taylor series; R=RGB; M=Exact mid-P; F=Fisher exact)</tlt></tt></P>"
 
         TableMHstrat = TableMHstrat & "<table cellspacing=10 align=center><TR><TD> <tlt>STATISTICAL TESTS (overall association)</tlt><TD><tlt>Chi-square</tlt><TD><tlt>1-tailed p</tlt><TD><tlt>2-tailed p</tlt>"
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>MH Chi-square - uncorrected</tlt><TD ALIGN=RIGHT>" & VB6.Format(Chi(0), "#0.0000") & "<TD><TD ALIGN=RIGHT>" & VB6.Format(ChiP(0), "#0.0000")
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>MH Chi-square - uncorrected</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(0), "#0.0000") & "<TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(ChiP(0), "#0.0000")
         AddOneResult(mvaResult, "<tlt>MH Chi-square - uncorrected</tlt>", Chi(0))
         AddOneResult(mvaResult, "<tlt>MH Chi-square - uncorrected 2-tailed probability</tlt>", ChiP(0))
-        TableMHstrat = TableMHstrat & "<TR><TD><tlt>MH Chi-square - corrected</tlt><TD ALIGN=RIGHT>" & VB6.Format(Chi(1), "#0.0000") & "<TD><TD ALIGN=RIGHT>" & VB6.Format(ChiP(1), "#0.0000")
+        TableMHstrat = TableMHstrat & "<TR><TD><tlt>MH Chi-square - corrected</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(Chi(1), "#0.0000") & "<TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(ChiP(1), "#0.0000")
         AddOneResult(mvaResult, "<tlt>MH Chi-square - corrected</tlt>", Chi(1))
         AddOneResult(mvaResult, "<tlt>MH Chi-square - corrected 2-tailed probability</tlt>", ChiP(1))
         If bError Then
@@ -1391,9 +1394,9 @@ NextLoop:
             bError = False
         Else
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Mid-p exact</tlt><TD><TD ALIGN=RIGHT>" & VB6.Format(IIf(lv1(1, 7) < lv1(1, 8), lv1(1, 7), lv1(1, 8)), "#0.0000") & "<TD>"
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Mid-p exact</tlt><TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(lv1(1, 7) < lv1(1, 8), lv1(1, 7), lv1(1, 8)), "#0.0000") & "<TD>"
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Fisher exact</tlt><TD><TD ALIGN=RIGHT>" & VB6.Format(IIf(lv1(1, 5) < lv1(1, 6), lv1(1, 5), lv1(1, 6)), "#0.0000") & "<TD>"
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Fisher exact</tlt><TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(IIf(lv1(1, 5) < lv1(1, 6), lv1(1, 5), lv1(1, 6)), "#0.0000") & "<TD>"
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             AddOneResult(mvaResult, "<tlt>Mid-P Exact 1-tailed probability</tlt>", IIf(lv1(1, 7) < lv1(1, 8), lv1(1, 7), lv1(1, 8)))
             'UPGRADE_WARNING: Couldn't resolve default property of object lv1(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -1402,8 +1405,8 @@ NextLoop:
 
         If Not lbWolfError Then
             TableMHstrat = TableMHstrat & "<TR><TD COLSPAN=4 ALIGN=CENTER><tlt>In the following two tests, low p values suggest that ratios differ by stratum</tlt></TR>"
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Chi-square for differing Odds Ratios by stratum (interaction)</tlt><TD ALIGN=RIGHT>" & VB6.Format(lnChiSqOR, "#0.0000") & "<TD><TD ALIGN=RIGHT>" & VB6.Format(dist1.PfromX2(lnChiSqOR, Numstrata - 1), "#0.0000")
-            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Chi-square for differing Risk Ratios by stratum</tlt><TD ALIGN=RIGHT>" & VB6.Format(lnChiSqRR, "#0.0000") & "<TD><TD ALIGN=RIGHT>" & VB6.Format(dist1.PfromX2(lnChiSqRR, Numstrata - 1), "#0.0000")
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Chi-square for differing Odds Ratios by stratum (interaction)</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lnChiSqOR, "#0.0000") & "<TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(dist1.PfromX2(lnChiSqOR, Numstrata - 1), "#0.0000")
+            TableMHstrat = TableMHstrat & "<TR><TD><tlt>Chi-square for differing Risk Ratios by stratum</tlt><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(lnChiSqRR, "#0.0000") & "<TD><TD ALIGN=RIGHT>" & Microsoft.VisualBasic.Strings.Format(dist1.PfromX2(lnChiSqRR, Numstrata - 1), "#0.0000")
 
             AddOneResult(mvaResult, "<tlt>Chi-square for differing Risk Ratios by stratum</tlt>", CObj(lnChiSqRR))
             AddOneResult(mvaResult, "<tlt>df for Risk Ratios</tlt>", CObj(Numstrata - 1))
@@ -1461,7 +1464,7 @@ Main_error:
         Dim i As Object
         Const INFINITY As Integer = -16777211 '                      { Used to represent infinity }
         Const NAN As Integer = -16777212 '                { Used to represent "Not A Number" }
-        psText = Replace(psText, "{0}", VB6.Format(100 * pnProb, "00"))
+        psText = Replace(psText, "{0}", Microsoft.VisualBasic.Strings.Format(100 * pnProb, "00"))
         If Not IsArray(pvaResult) Then Exit Sub
         For i = 1 To 9
             'UPGRADE_WARNING: Couldn't resolve default property of object pvaResult(2, i). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -1475,9 +1478,9 @@ Main_error:
             End If
             'UPGRADE_WARNING: Couldn't resolve default property of object pvaResult(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
             'UPGRADE_WARNING: Couldn't resolve default property of object i. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            psText = Replace(psText, "{" & Chr(48 + i) & "}", VB6.Format(pvaResult(1, i)))
+            psText = Replace(psText, "{" & Chr(48 + i) & "}", Microsoft.VisualBasic.Strings.Format(pvaResult(1, i)))
             'UPGRADE_WARNING: Couldn't resolve default property of object pvaResult(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
-            pvaResult(0, i) = Replace(pvaResult(0, i), "{0}", VB6.Format(100 * pnProb, "00"))
+            pvaResult(0, i) = Replace(pvaResult(0, i), "{0}", Microsoft.VisualBasic.Strings.Format(100 * pnProb, "00"))
         Next i
     End Sub
 
@@ -1564,7 +1567,7 @@ normal:
             Err.Clear()
             On Error GoTo 0
         End If
-        sAdvanced = "<table align=center border=0 cellspacing=4><tr><th><tlt>Chi-square</tlt></th><th><tlt>df</tlt></th><th><tlt>Probability</tlt></th></tr><tr><td align=center>" & VB6.Format(lnChiSq, "#.0000") & "</td><td align=center>" & VB6.Format(llDF) & "</td><td align=center>" & VB6.Format(lnProb, "0.0000") & "</td></tr>"
+        sAdvanced = "<table align=center border=0 cellspacing=4><tr><th><tlt>Chi-square</tlt></th><th><tlt>df</tlt></th><th><tlt>Probability</tlt></th></tr><tr><td align=center>" & Microsoft.VisualBasic.Strings.Format(lnChiSq, "#.0000") & "</td><td align=center>" & Microsoft.VisualBasic.Strings.Format(llDF) & "</td><td align=center>" & Microsoft.VisualBasic.Strings.Format(lnProb, "0.0000") & "</td></tr>"
         If lbolUnder5 Then sAdvanced = sAdvanced & "<tr><td colspan=3 align=center><b><tlt>An expected value is < 5. Chi-square not valid.</tlt></b></td></tr>"
         sAdvanced = sAdvanced & "</table>"
         sInter = sAdvanced

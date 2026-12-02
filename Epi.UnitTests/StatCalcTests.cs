@@ -60,5 +60,24 @@ namespace Epi.UnitTests
 
             Assert.AreEqual(5000, row, "Unexpected number of binomial fixture rows.");
         }
+
+        [TestMethod]
+        public void ZFromP_UsesZeroAsTheLowerProbabilityLimit()
+        {
+            var calculator = new statlib();
+            double invalidProbability = 0;
+            double validProbability = 0.025;
+
+            Assert.AreEqual(0, calculator.ZFROMP(ref invalidProbability), 0.000001);
+            Assert.AreEqual(1.95996, calculator.ZFROMP(ref validProbability), 0.0001);
+        }
+
+        [TestMethod]
+        public void PFromF_ZeroStatisticReturnsOne()
+        {
+            var calculator = new statlib();
+
+            Assert.AreEqual(1.0, calculator.PfromF(0, 1, 10), 0.000001);
+        }
     }
 }

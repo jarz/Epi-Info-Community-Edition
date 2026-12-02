@@ -33,9 +33,6 @@ namespace Epi.Analysis.Statistics
         bool tablesDoFisher = false;
         bool tablesRequestOneIsYes = false;
 
-        static private System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<object>> PermutationList;
-        static private System.Collections.Generic.List<string> SelectClauses;
-
         public Tables(IAnalysisStatisticContext AnalysisStatisticContext) 
         {
             this.Construct(AnalysisStatisticContext);
@@ -295,7 +292,7 @@ namespace Epi.Analysis.Statistics
                     {
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT>" + Math.Round((decimal)singleTableResults.OddsRatioEstimate, 4).ToString() + "</td>"); // 23.4545
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // do nothing for now
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT> </td>"); // 23.4545
@@ -304,7 +301,7 @@ namespace Epi.Analysis.Statistics
                     {
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT>" + Math.Round((decimal)singleTableResults.OddsRatioLower, 4).ToString() + ",</td>"); // 5.8410
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // do nothing for now
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT> </td>"); // 23.4545
@@ -313,7 +310,7 @@ namespace Epi.Analysis.Statistics
                     {
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT>" + Math.Round((decimal)singleTableResults.OddsRatioUpper, 4).ToString() + "<TT> (T)</TT></td>"); //94.1811
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // do nothing for now
                         HTMLString.AppendLine("        <TD class=\"stats\" ALIGN=RIGHT> </td>"); // 23.4545
@@ -428,7 +425,7 @@ namespace Epi.Analysis.Statistics
                     HTMLString.AppendLine("    </tr>");
                     HTMLString.AppendLine("</TABLE>");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing for now
                 }
@@ -575,12 +572,6 @@ namespace Epi.Analysis.Statistics
             double yn = 0; // yes/no cell
             double ny = 0; // no/yes cell
             double nn = 0; // no/no cell
-            double rnt = 0; // right no total
-            double ryt = 0; // right yes total
-
-            double bnt = 0; // bottom no total
-            double byt = 0; // bottom yes total
-
             double tt = 0; // total
 
 
@@ -1179,7 +1170,7 @@ namespace Epi.Analysis.Statistics
                     {
                         tableFisherP = Epi.Statistics.SingleMxN.CalcFisher(SortedRows, true);
                     }
-                    catch (Exception fex)
+                    catch (Exception)
                     {
                         //
                     }

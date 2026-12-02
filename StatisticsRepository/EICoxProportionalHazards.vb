@@ -105,7 +105,7 @@ Option Compare Text
         End If
 
         'Get the Beta's from the Maximized likelihood function
-        ldblB = VB6.CopyArray(mMatrixlikelihood.GetCoefficients())
+        ldblB = ArrayUtilities.CloneArray(mMatrixlikelihood.GetCoefficients())
 
         Dim strGraphResults As String
         strGraphResults = String.Empty
@@ -182,7 +182,7 @@ errorLikeLihood:
 
     Public ReadOnly Property ResultArray() As Object
         Get
-            ResultArray = VB6.CopyArray(Results)
+            ResultArray = ArrayUtilities.CloneArray(Results)
         End Get
     End Property
 
