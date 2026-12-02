@@ -29,7 +29,6 @@ namespace Epi.Windows.ImportExport.Dialogs
         private int runningParamIndex = 0;
         private List<IRowFilterCondition> rowFilterConditions;
         private IDbDriver db;
-        private string fromClause;
         #endregion // Private Members
 
         #region Constructors

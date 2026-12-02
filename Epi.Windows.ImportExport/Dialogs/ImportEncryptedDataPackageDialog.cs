@@ -27,9 +27,7 @@ namespace Epi.Windows.ImportExport.Dialogs
         private Project sourceProject;
         private readonly Project destinationProject;
         private IDbDriver sourceProjectDataDriver;
-        private View sourceView;
         private readonly View destinationView;
-        private IDbDriver destinationProjectDataDriver;
         private Configuration config;        
         private BackgroundWorker importWorker;
         private static object syncLock = new object();
