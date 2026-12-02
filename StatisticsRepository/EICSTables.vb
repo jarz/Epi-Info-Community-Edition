@@ -3464,7 +3464,7 @@ ErrorHandler:
         Dim N As Integer
         Dim NowStrat As Object
         Dim NowPSU As Object
-        Dim doma As Object
+        Dim doma As Object = Nothing
         Dim cate As Object
         Dim RR As Object = Nothing
         Dim qhaRR As Object
@@ -3480,7 +3480,7 @@ ErrorHandler:
         Dim VarOD As Object
         Dim R1 As Object = Nothing
         Dim R2 As Object = Nothing
-        Dim RD As Object
+        Dim RD As Object = Nothing
         Dim qhaRD As Object
         Dim qha2RD As Object
         Dim SumqhaRD As Object

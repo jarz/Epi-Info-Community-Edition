@@ -707,7 +707,7 @@ Option Compare Text
     Private Sub CalcPoly(ByVal DataType As Short, ByVal numTables As Short, ByRef Tables() As clsRec2x2)
 
         Dim poly1() As Object
-        Dim poly2() As Object '    { Intermediate polynomials }
+        Dim poly2() As Object = Nothing '    { Intermediate polynomials }
         Dim deg1, i, j, deg2 As Short '  { Index; degree of polynomials p1 & p2 }
         Dim CurTable As clsRec2x2
 
@@ -1062,7 +1062,7 @@ Option Compare Text
 
     Private Sub CalcExactPVals(ByRef upFishPVal As Object, ByRef loFishPVal As Object, ByRef upMidPPVal As Object, ByRef loMidPPval As Object, ByRef twoFishPVal As Object)
         Dim i, diff As Integer '        { Index; sumA - minSumA }
-        Dim upTail, pointP, twoTail, denom As Object ' { Upper tail; the whole distribution }
+        Dim upTail, twoTail, denom As Object ' { Upper tail; the whole distribution }
 
         diff = sumA - minSumA
         'UPGRADE_WARNING: Couldn't resolve default property of object polyD(degD). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
@@ -1712,16 +1712,16 @@ Option Compare Text
     Function Process(ByRef pvaDataArray As Object, ByRef pvaResultArray As Object, ByRef DataType As Short, ByRef pnConfLevel As Double) As String
         Dim c, b, d As Double '    { b, c, d cells of 2x2 table }
         Dim numTables As Short '   { Number of "unique" 2x2 tables }
-        Dim cmle As Object '    { Odds Ratio (cond. max. likelihood estimate) }
-        Dim loFishLim As Object '    { Lower exact Fisher confidence limit }
-        Dim upFishLim As Object '    { Upper exact Fisher confidence limit }
-        Dim loMidPLim As Object '    { Lower mid-P confidence limit }
-        Dim upMidPLim As Object '    { Upper mid-P confidence limit }
-        Dim loFishP As Object '    { Lower exact Fisher P-value }
-        Dim upFishP As Object '    { Upper exact Fisher P-value }
-        Dim loMidPP As Object '    { Lower exact mid-P P-value }
-        Dim upMidPP As Object '    { Upper exact mid-P P-value }
-        Dim twoFishPVal As Object ' { Two-tailed Fisher P-value }
+        Dim cmle As Object = Nothing '    { Odds Ratio (cond. max. likelihood estimate) }
+        Dim loFishLim As Object = Nothing '    { Lower exact Fisher confidence limit }
+        Dim upFishLim As Object = Nothing '    { Upper exact Fisher confidence limit }
+        Dim loMidPLim As Object = Nothing '    { Lower mid-P confidence limit }
+        Dim upMidPLim As Object = Nothing '    { Upper mid-P confidence limit }
+        Dim loFishP As Object = Nothing '    { Lower exact Fisher P-value }
+        Dim upFishP As Object = Nothing '    { Upper exact Fisher P-value }
+        Dim loMidPP As Object = Nothing '    { Lower exact mid-P P-value }
+        Dim upMidPP As Object = Nothing '    { Upper exact mid-P P-value }
+        Dim twoFishPVal As Object = Nothing ' { Two-tailed Fisher P-value }
         Dim approx As Double '    { An approximation to the exact estimate }
         'UPGRADE_NOTE: error was upgraded to error_Renamed. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="A9E4979A-37FA-4718-9994-97DD76ED70A7"'
         Dim error_Renamed As Short '   { Error in procedure CheckData }

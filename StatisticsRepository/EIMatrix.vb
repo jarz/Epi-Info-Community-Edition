@@ -321,7 +321,7 @@ Option Explicit On
 		Dim lintWeight As Integer
 
 		' added by Eric Fontaine 07/28/03: Used to retrieve error message from CalcLikelihood
-		Dim strCalcLikelihoodError As String
+		Dim strCalcLikelihoodError As String = String.Empty
 
 		Dim ldblaScore() As Double
 		'UPGRADE_WARNING: Lower bound of array ldblaScore was changed from 1 to 0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
@@ -519,7 +519,7 @@ ERROR_Renamed:
 		Dim lintWeight As Integer
 
 		' added by Eric Fontaine 07/28/03: Used to retrieve error message from CalcLikelihood
-		Dim strCalcLikelihoodError As String
+		Dim strCalcLikelihoodError As String = String.Empty
 
 		Dim ldblaScore() As Double
 		'UPGRADE_WARNING: Lower bound of array ldblaScore was changed from 1 to 0. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="0F1C9BE1-AF9D-476E-83B1-17D43BECFF20"'
