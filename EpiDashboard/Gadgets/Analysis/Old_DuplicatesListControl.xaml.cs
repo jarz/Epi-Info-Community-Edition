@@ -57,7 +57,6 @@ namespace EpiDashboard
 
         private int draggedColumnIndex = -1;
         private string clickedColumnName = string.Empty;
-        private bool columnWarningShown;
         private int rowCount = 1;
         private int columnCount = 1;
         private int maxColumns;
@@ -74,9 +73,6 @@ namespace EpiDashboard
         private new delegate void AddGridFooterDelegate(string strataValue, int rowNumber, int totalRows);
         private delegate void SetGridImageDelegate(string strataValue, byte[] imageBlob, TextBlockConfig textBlockConfig, FontWeight fontWeight);
         private delegate void RenderFrequencyHeaderDelegate(string strataValue, string freqVar, DataColumnCollection columns);
-        private RequestUpdateStatusDelegate requestUpdateStatus;
-        private CheckForCancellationDelegate checkForCancellation;
-
         #endregion // Delegates
 
         #region Constructors
