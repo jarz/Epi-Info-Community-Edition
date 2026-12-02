@@ -44,8 +44,6 @@ namespace Epi.Windows.Analysis.Dialogs
 
         #region private members
 
-        private DataTable programs;
-
         #region private methods
         private void construct()
         {

@@ -18,7 +18,6 @@ namespace Epi.Windows.Analysis.Dialogs
     public partial class ComplexSampleFrequencyDialog : CommandDesignDialog
     {
         #region Private Fields
-        private Project currentProject;
         private string SetClauses = null;
         #endregion
 

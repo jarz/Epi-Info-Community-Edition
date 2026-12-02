@@ -19,7 +19,6 @@ namespace Epi.Windows.Analysis.Dialogs
     public partial class FrequencyDialog : CommandDesignDialog
     {
         #region Private Fields
-        private Project currentProject;
         private string SetClauses = null;
         private string strWeightVar = "";
         #endregion
