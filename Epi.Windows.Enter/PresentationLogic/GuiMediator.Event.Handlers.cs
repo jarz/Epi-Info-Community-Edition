@@ -31,8 +31,6 @@ namespace Epi.Windows.Enter.PresentationLogic
         public delegate void FieldChangeEventHandler(object sender, Field field);
         public delegate void DirtyFieldEventHandler(object sender, EventArgs e);
 
-        private BackgroundWorker _callUpdateRecStatusServiceWorker;
-
         private bool IsClosingRelatedView = false;
         protected object updateLock = new object();
 

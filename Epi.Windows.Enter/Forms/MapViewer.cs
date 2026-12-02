@@ -17,7 +17,6 @@ namespace Epi.Windows.Enter
         private ElementHost host;
         private EnterMainForm enterMainForm;
         private View currentView;
-        private IDbDriver db;
         private BackgroundWorker worker;
         private EpiDashboard.Mapping.StandaloneMapControl mapControl;
 

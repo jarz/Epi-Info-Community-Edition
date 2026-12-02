@@ -68,7 +68,6 @@ namespace Epi.Windows.Enter.PresentationLogic
         private View view;
 
         private Page currentPage;
-        private int currentRecord;
         private EnterMainForm mainForm;
         private LinkedRecordsViewer linkedRecordsViewer;
 
@@ -82,7 +81,6 @@ namespace Epi.Windows.Enter.PresentationLogic
         private bool autoSearchMessageDisplayed;
         private bool dirty;
         private bool isNewRecord;
-        private MemoryRegion memoryRegion;
         public EnterCheckCodeEngine.CheckCodeEngine EnterCheckCodeEngine;
         private Configuration config;
         BackgroundWorker worker = null;
