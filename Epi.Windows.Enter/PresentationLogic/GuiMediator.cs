@@ -1491,7 +1491,6 @@ namespace Epi.Windows.Enter.PresentationLogic
                     if (!string.IsNullOrEmpty(control.Text.Trim()))
                     {
                         int index = ((ComboBox)control).FindStringExact(control.Text.Trim(), -1);
-                        bool bdoit = false;
                         if (index == -1)
                         {
                             if (field is YesNoField)
@@ -1734,7 +1733,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                         }
                     }
                 }
-                catch (InvalidCastException ice)
+                catch (InvalidCastException)
                 {
                     //if cast fails, skip viewField
                     //Logger.Log(ice.Message.ToString());

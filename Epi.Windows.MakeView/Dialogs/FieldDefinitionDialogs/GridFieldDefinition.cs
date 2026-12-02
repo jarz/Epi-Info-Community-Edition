@@ -349,7 +349,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
         /// </summary>
         /// <param name="sender">Object that fired the event</param>
         /// <param name="e">.NET supplied event parameters</param>
-        private void btnOk_Click(object sender, EventArgs e)
+        private new void btnOk_Click(object sender, EventArgs e)
         {
             if (!Util.IsEmpty(gridColumns))
             {
@@ -440,7 +440,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
         }
 
 
-        private void txtFieldName_TextChanged(object sender, System.EventArgs e)
+        private new void txtFieldName_TextChanged(object sender, System.EventArgs e)
         {
             this.txtFieldName.TextChanged -= new System.EventHandler(this.txtFieldName_TextChanged);
             

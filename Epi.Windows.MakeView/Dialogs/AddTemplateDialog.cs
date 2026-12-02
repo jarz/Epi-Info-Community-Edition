@@ -17,7 +17,7 @@ namespace Epi.Windows.MakeView.Dialogs
     {
         #region Private Variables
         private string templateName = string.Empty;
-        private MakeViewMainForm mainForm;
+        private new MakeViewMainForm mainForm;
         #endregion
 
         #region Public Variables

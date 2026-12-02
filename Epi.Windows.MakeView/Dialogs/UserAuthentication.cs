@@ -80,7 +80,7 @@ namespace Epi.Windows.MakeView.Dialogs
                     return false;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 message="Service communication Error";
                 return false;

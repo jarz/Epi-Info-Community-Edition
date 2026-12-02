@@ -57,7 +57,7 @@ namespace Epi.Windows.Menu.Dialogs
                     System.Diagnostics.Process.Start("updater.exe");
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

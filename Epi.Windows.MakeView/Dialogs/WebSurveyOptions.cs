@@ -89,7 +89,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 var Result = client.GetOrganization(Request);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 IsValid = false;
             }

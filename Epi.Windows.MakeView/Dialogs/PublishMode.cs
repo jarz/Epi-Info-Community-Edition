@@ -85,32 +85,32 @@ namespace Epi.Windows.MakeView.Dialogs
                 MessageBox.Show("The publish mode was successfully changed ", "My Application", MessageBoxButtons.OKCancel, MessageBoxIcon.Asterisk);
                 this.Close();
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -149,32 +149,32 @@ namespace Epi.Windows.MakeView.Dialogs
                  }
               
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
               
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
                 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
              
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
                 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
                 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
                  
@@ -230,32 +230,32 @@ namespace Epi.Windows.MakeView.Dialogs
 
                
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -466,27 +466,27 @@ namespace Epi.Windows.MakeView.Dialogs
                 }
               
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
               //  SurveyInfoResponseTextBox.AppendText("FaultException<CustomFaultException>:\n");
                /// SurveyInfoResponseTextBox.AppendText(cfe.ToString());
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                // SurveyInfoResponseTextBox.AppendText("FaultException:\n");
                // SurveyInfoResponseTextBox.AppendText(fe.ToString());
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
               //  SurveyInfoResponseTextBox.AppendText("CommunicationException:\n");
                // SurveyInfoResponseTextBox.AppendText(ce.ToString());
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                // SurveyInfoResponseTextBox.AppendText("TimeoutException:\n");
                // SurveyInfoResponseTextBox.AppendText(te.ToString());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
               //  SurveyInfoResponseTextBox.AppendText("Exception:\n");
               //  SurveyInfoResponseTextBox.AppendText(ex.ToString());
@@ -516,27 +516,27 @@ namespace Epi.Windows.MakeView.Dialogs
                     UpdateWorker.RunWorkerAsync(args);
                 }
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 //  SurveyInfoResponseTextBox.AppendText("FaultException<CustomFaultException>:\n");
                 /// SurveyInfoResponseTextBox.AppendText(cfe.ToString());
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 // SurveyInfoResponseTextBox.AppendText("FaultException:\n");
                 // SurveyInfoResponseTextBox.AppendText(fe.ToString());
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //  SurveyInfoResponseTextBox.AppendText("CommunicationException:\n");
                 // SurveyInfoResponseTextBox.AppendText(ce.ToString());
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // SurveyInfoResponseTextBox.AppendText("TimeoutException:\n");
                 // SurveyInfoResponseTextBox.AppendText(te.ToString());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //  SurveyInfoResponseTextBox.AppendText("Exception:\n");
                 //  SurveyInfoResponseTextBox.AppendText(ex.ToString());

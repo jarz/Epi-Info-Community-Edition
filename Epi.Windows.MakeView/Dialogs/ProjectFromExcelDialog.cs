@@ -286,7 +286,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
             project.Location = Path.Combine(txtNewProjectLocation.Text, txtProjectName.Text);
 
-            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && collectedDataDBInfo.DBCnnStringBuilder["Provider"] == "Microsoft.Jet.OLEDB.4.0")
+            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && "Microsoft.Jet.OLEDB.4.0".Equals(collectedDataDBInfo.DBCnnStringBuilder["Provider"]))
             {
                 collectedDataDBInfo.DBCnnStringBuilder["Data Source"] = project.FilePath.Substring(0, project.FilePath.Length - 4) + ".mdb";
             }
@@ -387,7 +387,6 @@ namespace Epi.Windows.MakeView.Dialogs
             {
                 if (cbxCollectedDataDriver.SelectedValue != null)
                 {
-                    if (true)
                     {
                         try
                         {
@@ -435,11 +434,6 @@ namespace Epi.Windows.MakeView.Dialogs
 
                         collectedDataConnectionString = txtCollectedData.Text;
                         metadataConnectionString = collectedDataConnectionString;
-                    }
-                    else
-                    {
-                        metaDbInfo.DBCnnStringBuilder = null;
-                        metadataConnectionString = string.Empty;
                     }
                 }
             }
@@ -653,7 +647,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
             if (collectedDataDBInfo.DBCnnStringBuilder != null
                 && collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider")
-                && collectedDataDBInfo.DBCnnStringBuilder["Provider"] == "Microsoft.Jet.OLEDB.4.0")
+                && "Microsoft.Jet.OLEDB.4.0".Equals(collectedDataDBInfo.DBCnnStringBuilder["Provider"]))
             {
                 collectedDataDBInfo.DBCnnStringBuilder["Data Source"] = project.FilePath.Substring(0, project.FilePath.Length - 4) + ".mdb";
             }

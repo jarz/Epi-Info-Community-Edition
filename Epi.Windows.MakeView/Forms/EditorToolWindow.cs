@@ -450,7 +450,7 @@ namespace Epi.Windows.MakeView.Forms
                 txtTextArea.SelectionColor = Color.Red;
                 //Logger.Log(DateTime.Now + ":  " + ex.Message);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 isValidCommand = false;
                 MsgBox.ShowError(SharedStrings.INVALID_CHECKCODE);

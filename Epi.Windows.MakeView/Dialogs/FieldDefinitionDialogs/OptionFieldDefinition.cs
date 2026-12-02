@@ -277,7 +277,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
 		}
 		#endregion	//Public Methods
 
-        private void btnOk_Click(object sender, EventArgs e)
+        private new void btnOk_Click(object sender, EventArgs e)
         {
             foreach (Control control in optionGroupBox.Controls)
             {
@@ -380,7 +380,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
             EnableDisableButtons();
         }
 
-        private void txtFieldName_TextChanged(object sender, EventArgs e)
+        private new void txtFieldName_TextChanged(object sender, EventArgs e)
         {
             EnableDisableButtons();
         }

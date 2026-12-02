@@ -23,7 +23,7 @@ namespace Epi.Windows.MakeView.Dialogs
         
         private Configuration config;
         private DataTable backgroundTable;
-        private MakeViewMainForm mainForm;
+        private new MakeViewMainForm mainForm;
         
         /// <summary>
         /// SettingsSaved

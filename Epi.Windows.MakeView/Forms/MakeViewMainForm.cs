@@ -288,7 +288,7 @@ namespace Epi.Windows.MakeView.Forms
 
         #region Public Properties
 
-        new public IEnterInterpreter EpiInterpreter
+        public IEnterInterpreter EpiInterpreter
         {
             get { return this.Interpreter; }
             set { this.Interpreter = value; }
@@ -1727,7 +1727,7 @@ namespace Epi.Windows.MakeView.Forms
 						{
 							project = new Project(filePath);
 						}
-						catch (System.Xml.XmlException ex)
+						catch (System.Xml.XmlException)
 						{
 							throw new ApplicationException(SharedStrings.EXCEPTION_NOT_PROJECT_FILE);
 						}
@@ -2362,7 +2362,7 @@ namespace Epi.Windows.MakeView.Forms
                 {
                     fontSize = (decimal)fnt.Font.Size;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     fontSize = config.Settings.EditorFontSize;
                     //Logger.Log(ex.Message);
@@ -2426,7 +2426,7 @@ namespace Epi.Windows.MakeView.Forms
                 {
                     fontSize = (decimal)fnt.Font.Size;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     fontSize = config.Settings.ControlFontSize;
                     //Logger.Log(ex.Message);
@@ -3232,8 +3232,6 @@ namespace Epi.Windows.MakeView.Forms
                         }
 
                         WebPublishDialog dialog = null;
-                        WebSurveyOptions wso = null;
-
                         switch (IsValidOKey)
                         {
                             case Epi.Core.ServiceClient.ServiceClient.IsValidOrganizationKeyEnum.No:
@@ -3571,7 +3569,7 @@ namespace Epi.Windows.MakeView.Forms
                     ChangeModetoolStripDropDownButton.Enabled = false;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 mnuPublishToWeb.Text = SharedStrings.WEBFORM_MENU_PUB_WEB;
                 mnuPublishToWeb.Enabled = true;
@@ -3732,7 +3730,7 @@ namespace Epi.Windows.MakeView.Forms
                 return false;
             }
 
-            if (WebServiceAuthMode != null)
+            if (WebServiceAuthMode == 0 || WebServiceAuthMode == 1)
             {
                 IsValid = true;
             }
@@ -3772,8 +3770,6 @@ namespace Epi.Windows.MakeView.Forms
                 {
                     IsValidOKey = Epi.Core.ServiceClient.ServiceClient.IsValidOrgKey(this.OrganizationKey, this.projectExplorer.CurrentView.WebSurveyId);
                 }
-                WebPublishDialog dialog = null;
-
                 switch (IsValidOKey)
                 {
                     case Epi.Core.ServiceClient.ServiceClient.IsValidOrganizationKeyEnum.No:
@@ -3833,7 +3829,7 @@ namespace Epi.Windows.MakeView.Forms
                 }
 
             }
-            catch (Exception ex)// not republishable
+            catch (Exception)// not republishable
             {
 
             }
@@ -3927,8 +3923,6 @@ namespace Epi.Windows.MakeView.Forms
                 {
                     IsValidOKey = Epi.Core.ServiceClient.EWEServiceClient.IsValidOrgKey(OrganizationKey, WebSurveyId);
                 }
-                WebEnterPublishDialog dialog = null;
-
                 switch (IsValidOKey)
                 {
                     case Epi.Core.ServiceClient.EWEServiceClient.IsValidOrganizationKeyEnum.No:
@@ -3988,7 +3982,7 @@ namespace Epi.Windows.MakeView.Forms
                 }
 
             }
-            catch (Exception ex)// not republishable
+            catch (Exception)// not republishable
             {
 
             }
@@ -4265,7 +4259,7 @@ namespace Epi.Windows.MakeView.Forms
                 }
             }
 
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -4316,32 +4310,32 @@ namespace Epi.Windows.MakeView.Forms
                 }
 
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -4389,32 +4383,32 @@ namespace Epi.Windows.MakeView.Forms
                 }
 
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -4573,32 +4567,32 @@ namespace Epi.Windows.MakeView.Forms
                 }
 
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -4824,32 +4818,32 @@ namespace Epi.Windows.MakeView.Forms
                                    
                      }*/
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 
@@ -5021,7 +5015,6 @@ namespace Epi.Windows.MakeView.Forms
                                 IsValidOKey = Epi.Core.ServiceClient.EWEServiceClient.IsValidOrgKey(this.EWEOrganizationKey, view.EWEFormId);
                             }
                             WebEnterPublishDialog dialog = null;
-                            WebEnterOptions wso = null;
                             switch (IsValidOKey)
                             {
                                 case Epi.Core.ServiceClient.EWEServiceClient.IsValidOrganizationKeyEnum.No:
@@ -5110,7 +5103,7 @@ namespace Epi.Windows.MakeView.Forms
                                     }
 
                                 }
-                                catch (Exception ex)
+                                catch (Exception)
                                 {
                                     WebEnterOptions dialog2 = new WebEnterOptions(true);
                                     DialogResult result3 = dialog2.ShowDialog();
@@ -5149,7 +5142,7 @@ namespace Epi.Windows.MakeView.Forms
                             }
 
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
 
 
@@ -5286,7 +5279,7 @@ namespace Epi.Windows.MakeView.Forms
 
                     return IsValidUser;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     /*  Template template = new Template(this.mediator);
                       WebEnterOptions dialog2 = new WebEnterOptions();
@@ -5427,8 +5420,6 @@ namespace Epi.Windows.MakeView.Forms
                     {
                         this.CurrentView.WebSurveyId = this.projectExplorer.CurrentView.WebSurveyId;
                     }
-                WebPublishDialog dialog = null;
-
                 switch (IsValidOKey)
                 {
                     case Epi.Core.ServiceClient.ServiceClient.IsValidOrganizationKeyEnum.No:
@@ -5486,7 +5477,7 @@ namespace Epi.Windows.MakeView.Forms
                         break;
                 }
             }
-            catch (Exception ex)// not republishable
+            catch (Exception)// not republishable
             {
 
             }

@@ -111,7 +111,7 @@ namespace Epi.Windows.Dialogs
                             {
                                 currentProject = new Project(openFileDialog.FileName);
                             }
-                            catch (System.Xml.XmlException ex)
+                            catch (System.Xml.XmlException)
                             {                         
                                 throw new ApplicationException(SharedStrings.EXCEPTION_NOT_PROJECT_FILE);
                             }

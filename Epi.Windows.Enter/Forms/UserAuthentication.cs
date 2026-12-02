@@ -80,7 +80,7 @@ namespace Epi.Enter.Forms
                     return false;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 message = "Service communication Error";
                 return false;

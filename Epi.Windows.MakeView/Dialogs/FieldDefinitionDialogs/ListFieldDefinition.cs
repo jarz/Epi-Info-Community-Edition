@@ -437,7 +437,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
         /// </summary>
         /// <param name="sender">sender</param>
         /// <param name="e">e</param>
-        protected void btnOk_Click(object sender, System.EventArgs e)
+        protected new void btnOk_Click(object sender, System.EventArgs e)
         {
             if (ValidateInput())
             {

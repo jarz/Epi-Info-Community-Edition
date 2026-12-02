@@ -80,7 +80,7 @@ namespace Epi.Windows.MakeView.Dialogs
             {
                 this.isRepublishableConfig = config.Settings.Republish_IsRepbulishable;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 this.isRepublishableConfig = false;
             }
@@ -370,7 +370,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Request.SurveyInfo.IsDraftMode = false;
             }
@@ -448,7 +448,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Request.SurveyInfo.IsDraftMode = false;
             }

@@ -211,7 +211,7 @@ namespace Epi.Windows
                     progressBar.Style = ProgressBarStyle.Marquee;
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -227,7 +227,7 @@ namespace Epi.Windows
                     progressBar.Style = ProgressBarStyle.Continuous;
                 });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

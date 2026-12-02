@@ -88,7 +88,7 @@ namespace Epi.Windows.Enter
                     panel.Dispose();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -929,7 +929,7 @@ namespace Epi.Windows.Enter
                 if (control is TextBox || control is RichTextBox || control is CheckBox || control is ComboBox || control is Button || control is MaskedTextBox || control is GroupBox || control is DateTimePicker)
                 {
                     Field field = factory.GetAssociatedField(control);
-                    if (((RenderableField)field).TabIndex == nextTabIndex || ((RenderableField)field).TabIndex == currentTabIndex & control != currentControl & ((RenderableField)field).Tag == "")
+                    if (((RenderableField)field).TabIndex == nextTabIndex || ((RenderableField)field).TabIndex == currentTabIndex & control != currentControl & string.Empty.Equals(((RenderableField)field).Tag))
                     {
                         if (!control.Visible || !control.Enabled)  //if hidden by check code command or disabled due to read only property being set
                         {

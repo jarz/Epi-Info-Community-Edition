@@ -544,7 +544,7 @@ namespace Epi.Windows.Analysis.Dialogs
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

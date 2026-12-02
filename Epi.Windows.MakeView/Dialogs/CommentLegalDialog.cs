@@ -263,7 +263,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
         #region Private Properties
         private string fieldName = string.Empty;
-        private DataTable codeTable;
+        private new DataTable codeTable;
         private Page page;
         private int oldCurrentRow;
         #endregion Private Properties
@@ -365,7 +365,7 @@ namespace Epi.Windows.MakeView.Dialogs
         }
 
         //Show the data
-        private void DisplayData()
+        private new void DisplayData()
         {
             if (codeTable != null)
             {

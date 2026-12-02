@@ -590,7 +590,7 @@ namespace Epi.Windows.Analysis.Dialogs
                     sb.Append(StringLiterals.HYPHEN);
                     sb.Append(StringLiterals.SPACE);
 
-                    if (row["To Value"] == "LOVALUE" || row["To Value"] == "HIVALUE")
+                    if ("LOVALUE".Equals(row["To Value"].ToString()) || "HIVALUE".Equals(row["To Value"].ToString()))
                     {
                         //sb.Append(StringLiterals.TAB).Append(row["To Value"]).Append(StringLiterals.SPACE);
                         sb.Append(row["To Value"]);

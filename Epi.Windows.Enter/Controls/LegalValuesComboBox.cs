@@ -78,7 +78,6 @@ namespace Epi.Windows.Enter.Controls
         /// <param name="sender">The control that contains the link references</param>
         public void FilterList(object sender, System.EventArgs e)
         {
-            string TestValue = null;
             //if(sender is LegalValuesComboBox)
             //{
             //    LegalValuesComboBox lvcb = (LegalValuesComboBox) sender;

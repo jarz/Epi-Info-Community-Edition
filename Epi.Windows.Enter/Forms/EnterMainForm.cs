@@ -1827,7 +1827,7 @@ namespace Epi.Windows.Enter
         /// <summary>
         /// Returns whether or not the form has closed
         /// </summary>
-        public bool FormClosed
+        public new bool FormClosed
         {
             get
             {
@@ -2765,89 +2765,6 @@ namespace Epi.Windows.Enter
         private void mnuImportFromPhone_Click(object sender, EventArgs e)
         {
             ImportDataFromPhone(this.View);
-            return;
-            try
-            {
-                List<KeyValuePair<string, string>> images = new List<KeyValuePair<string, string>>();
-                OpenFileDialog dialog = new OpenFileDialog();
-                dialog.Filter = "\"Epi Info for Android\" sync files|*.epi7";
-                if (dialog.ShowDialog() == DialogResult.OK)
-                {
-                    DataSet ds = new DataSet();
-                    ds.ReadXml(dialog.FileName);
-                    if (canvas.CurrentView != null)
-                    {
-                        Epi.Data.IDbDriver db = Epi.Data.DBReadExecute.GetDataDriver(canvas.CurrentView.Project.FilePath);
-                        string columns = "(GlobalRecordId,";
-                        foreach (DataColumn col in ds.Tables[0].Columns)
-                        {
-                            columns += col.ColumnName + ",";
-                            if (!canvas.CurrentView.Fields.Names.Contains(col.ColumnName))
-                            {
-                                throw new ApplicationException("The selected sync file is not compatible with the current view.");
-                            }
-                        }
-                        columns = columns.Substring(0, columns.Length - 1);
-                        columns += ")";
-                        foreach (DataRow row in ds.Tables[0].Rows)
-                        {
-                            string recordId = Guid.NewGuid().ToString();
-                            string values = "('" + recordId + "',";
-                            foreach (DataColumn col in ds.Tables[0].Columns)
-                            {
-                                string value = string.IsNullOrEmpty(row[col.ColumnName].ToString()) ? "null" : row[col.ColumnName].ToString();
-                                if (value.Equals("''"))
-                                    value = "null";
-                                if (value.Contains(".jpg'"))
-                                    images.Add(new KeyValuePair<string,string>(col.ColumnName,value.Trim('\'')));
-                                values += value + ",";
-                            }
-                            values = values.Substring(0, values.Length - 1);
-                            values += ")";
-                            string query = "INSERT INTO " + canvas.CurrentView.TableName + canvas.CurrentView.Pages[0].Id + " " + columns + " VALUES " + values;
-                            int result1 = db.ExecuteNonQuery(db.CreateQuery(query));
-                            if (canvas.CurrentView.Pages.Count > 1)
-                            {
-                                foreach (Page page in canvas.CurrentView.Pages)
-                                {
-                                    if (page.Id != canvas.CurrentView.Pages[0].Id)
-                                    {
-                                        string extraQuery = "INSERT INTO " + page.TableName + "(GlobalRecordId) VALUES ('" + recordId + "')";
-                                        int extraResult = db.ExecuteNonQuery(db.CreateQuery(extraQuery));
-                                    }
-                                }
-                            }
-
-                            int result2 = db.ExecuteNonQuery(db.CreateQuery("INSERT INTO " + canvas.CurrentView.TableName + " (GlobalRecordId) VALUES ('" + recordId + "')"));
-
-                            foreach (KeyValuePair<string, string> image in images)
-                            {
-                                string part1 = dialog.FileName.Substring(0, dialog.FileName.IndexOf("EpiInfo"));
-                                string part2 = image.Value.Substring(image.Value.IndexOf("EpiInfo"), image.Value.Length - image.Value.IndexOf("EpiInfo"));
-                                string fileName = part1 + part2;
-                                byte[] imageBytes = Util.GetByteArrayFromImagePath(fileName);
-                                string updateQueryString = "UPDATE " + canvas.CurrentView.Pages[0].TableName + " SET " + image.Key + " = @img WHERE GlobalRecordId='" + recordId + "'";
-                                Data.Query updateQuery = db.CreateQuery(updateQueryString);
-                                updateQuery.Parameters.Add(new Data.QueryParameter("@img", DbType.Binary, imageBytes));
-                                int result3 = db.ExecuteNonQuery(updateQuery);
-                            }
-                        }
-                        if (ds.Tables[0].Rows.Count > 0)
-                        {
-                            MessageBox.Show(ds.Tables[0].Rows.Count.ToString() + " records have been successfully imported from the phone.", "Import Successful", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                            UpdateRecordCount();
-                            if (this.GotoRecordEvent != null)
-                            {
-                                this.GotoRecordEvent(this, new GoToRecordEventArgs("<<"));
-                            }
-                        }
-                    }
-                }
-            }
-            catch (ApplicationException ex)
-            {
-                MessageBox.Show(ex.Message, "Incompatible Sync File", MessageBoxButtons.OK, MessageBoxIcon.Warning);
-            }
         }
 
         private void tsbDashboard_Click(object sender, EventArgs e)
@@ -2977,7 +2894,7 @@ namespace Epi.Windows.Enter
 
              return IsValidUser;
          }
-         catch (Exception ex)
+         catch (Exception)
          {
               
              // return IsValidUser;

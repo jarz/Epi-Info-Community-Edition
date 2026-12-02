@@ -269,7 +269,7 @@ namespace Epi.Enter.Forms
                         importWorker.RunWorkerAsync(Request);
                          
                 }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Couldn't properly communicate with web service. Import halted.");
 
@@ -290,7 +290,7 @@ namespace Epi.Enter.Forms
 
                     this.Cursor = Cursors.Default;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Import from web failed.");
 
@@ -325,7 +325,7 @@ namespace Epi.Enter.Forms
                     importWorker.RunWorkerAsync(Request);
 
                 }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Couldn't properly communicate with web service. Import halted.");
 
@@ -346,7 +346,7 @@ namespace Epi.Enter.Forms
 
                     this.Cursor = Cursors.Default;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Import from web failed.");
 
@@ -381,7 +381,7 @@ namespace Epi.Enter.Forms
                     importWorker.RunWorkerAsync(Request);
 
                 }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Couldn't properly communicate with web service. Import halted.");
 
@@ -402,7 +402,7 @@ namespace Epi.Enter.Forms
 
                     this.Cursor = Cursors.Default;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Import from web failed.");
 
@@ -437,7 +437,7 @@ namespace Epi.Enter.Forms
                     importWorker.RunWorkerAsync(Request);
 
                 }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Couldn't properly communicate with web service. Import halted.");
 
@@ -458,7 +458,7 @@ namespace Epi.Enter.Forms
 
                     this.Cursor = Cursors.Default;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), "Import from web failed.");
 
@@ -1451,7 +1451,7 @@ namespace Epi.Enter.Forms
                                         {
                                             destinationProjectDataDriver.ExecuteNonQuery(updateQuery);
                                         }
-                                        catch (Exception ex)
+                                        catch (Exception)
                                         {
                                             this.BeginInvoke(new SetStatusDelegate(SetStatusMessage), "Error Processing record number " + GUID.ToString() + " Field Name:" + FieldName);
 
@@ -1510,7 +1510,7 @@ namespace Epi.Enter.Forms
                 var MyClient = Epi.Core.ServiceClient.ServiceClient.GetClientV3();
                 MyClient.UpdateRecordStatus(Request);
             }
-            catch (Exception ex) {
+            catch (Exception) {
                 //throw ex;
 
             }
@@ -1857,11 +1857,11 @@ namespace Epi.Enter.Forms
 
                     
                 }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                 {
                     e.Result = null;                    
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     e.Result = null;                    
                 }

@@ -545,7 +545,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn SourceColumnType;
         private System.Windows.Forms.DataGridViewComboBoxColumn FieldType;
         private System.Windows.Forms.DataGridViewTextBoxColumn PageNumber;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TabIndex;
+        private new System.Windows.Forms.DataGridViewTextBoxColumn TabIndex;
         private System.Windows.Forms.DataGridViewCheckBoxColumn IsTabStop;
         private System.Windows.Forms.DataGridViewCheckBoxColumn IsReadOnly;
         private System.Windows.Forms.DataGridViewCheckBoxColumn IsRequired;

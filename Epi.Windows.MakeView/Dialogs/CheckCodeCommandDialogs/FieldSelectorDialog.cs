@@ -12,7 +12,7 @@ namespace Epi.Windows.MakeView.Dialogs.CheckCodeCommandDialogs
 {
     public partial class FieldSelectorDialog : CheckCodeDesignDialog
     {
-        protected EpiInfo.Plugin.IEnterInterpreter EpiInterpreter;
+        protected new EpiInfo.Plugin.IEnterInterpreter EpiInterpreter;
 
          #region Constructors
         [Obsolete("Use of default constructor not allowed", true)]

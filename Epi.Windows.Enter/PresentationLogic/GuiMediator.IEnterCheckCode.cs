@@ -278,7 +278,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                     }
                 }// end if*/
             }
-            catch (Exception e2)
+            catch (Exception)
             {
                 result = false;
             }
@@ -342,7 +342,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                             ((GroupBox)controls[0]).BackColor = System.Drawing.Color.FromArgb(alphaValue, redValue, greenValue, blueValue);
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //
                     }
@@ -456,13 +456,13 @@ namespace Epi.Windows.Enter.PresentationLogic
 
                         result = true;
                     }
-                    catch (Exception e)
+                    catch (Exception)
                     {
                         //result = false;
                     }
                 }// end if
             }
-            catch (Exception e2)
+            catch (Exception)
             {
                 result = false;
             }
@@ -522,7 +522,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                             ((TransparentLabel)controls[0]).ForeColor = System.Drawing.Color.FromArgb(alphaValue, redValue, greenValue, blueValue);
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //
                     }
@@ -542,14 +542,14 @@ namespace Epi.Windows.Enter.PresentationLogic
                             ((GroupBox)controls[0]).BackColor = System.Drawing.Color.FromArgb(alphaValue, redValue, greenValue, blueValue);
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //
                     }
                 }
 
             }
-            catch (Exception e2)
+            catch (Exception)
             {
                 result = false;
             }
@@ -1584,7 +1584,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                     ProcessUnhideCommand(List);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -1931,7 +1931,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                     ProcessHideCommand(List);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -2025,7 +2025,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                     this.canvas.HighlightCheckCodeItems(controlsList);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -2077,7 +2077,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                     this.canvas.UnHighlightCheckCodeItems(controlsList);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

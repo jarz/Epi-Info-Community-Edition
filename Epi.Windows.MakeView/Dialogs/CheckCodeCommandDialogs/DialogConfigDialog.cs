@@ -479,7 +479,7 @@ namespace Epi.Windows.MakeView.Dialogs.CheckCodeCommandDialogs
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             
             }

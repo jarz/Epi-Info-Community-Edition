@@ -29,7 +29,7 @@ namespace Epi.Windows.Enter
                 host.Child = control;
                 this.toolStripContainer1.ContentPanel.Controls.Add(host);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //catching all for debugging purposes
             }

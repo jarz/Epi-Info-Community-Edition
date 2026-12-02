@@ -82,7 +82,7 @@ namespace Epi.Windows.Enter
                                 customMonthCalendar.BringToFront();
                                 factory.IsPopup = true;
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                             }
                         }

@@ -108,7 +108,7 @@ namespace Epi.Windows.MakeView.Dialogs
                              select r).First() as PortableDeviceFile;
                             pd.DeleteFile(existingFile);
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             //
                         }
@@ -122,7 +122,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
                     pd.Disconnect();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                 }

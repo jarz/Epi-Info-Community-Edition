@@ -31,7 +31,7 @@ namespace Epi.Windows.Enter
                 this.Text += " - " + title;
                 this.Shown += new EventHandler(LineListingViewer_Shown);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //catching all for debugging purposes
             }

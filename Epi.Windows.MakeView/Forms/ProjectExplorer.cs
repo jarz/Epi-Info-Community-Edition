@@ -42,7 +42,7 @@ namespace Epi.Windows.MakeView.Forms
         private PageNode draggedPageNode;
         private TemplateNode draggedTemplateNode;
         private TreeNode dropOnNode;
-        private MakeViewMainForm mainForm;
+        private new MakeViewMainForm mainForm;
         public bool OpenForViewingOnly = false;
         System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(ProjectExplorer));
         private string _nameOfCopiedTemplate;
@@ -1745,7 +1745,7 @@ namespace Epi.Windows.MakeView.Forms
             int NodeIndex = -1;
             for (int i = 0; i < projectTree.Nodes.Count; i++)
             {
-                if (projectTree.Nodes[i].Tag == "Vocabulary Fields")
+                if ("Vocabulary Fields".Equals(projectTree.Nodes[i].Tag))
                 {
                     NodeIndex = i;
                     HasLinkedNode = true;

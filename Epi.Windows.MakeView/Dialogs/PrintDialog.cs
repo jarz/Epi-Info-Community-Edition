@@ -19,7 +19,6 @@ namespace Epi.Windows.MakeView.Dialogs
             this.mediator = mediator;
             HandleOsIssues();         
             selectPages_All.Checked = true;          
-            int _pageStart = 1;
             int _pageEnd = mediator.ProjectExplorer.currentPage.view.Pages.Count();
         }           
 

@@ -1222,11 +1222,8 @@ namespace Epi.Windows.MakeView
                 {
                     int newSourceFieldId = _templateFieldId_dbFieldId[originalSourceFieldId];
 
-                    if (newSourceFieldId != null)
-                    {
-                        mirrorField.SourceFieldId = _templateFieldId_dbFieldId[originalSourceFieldId];
-                        metadata.UpdateField(mirrorField);
-                    }
+                    mirrorField.SourceFieldId = _templateFieldId_dbFieldId[originalSourceFieldId];
+                    metadata.UpdateField(mirrorField);
                 }
             }
         }
@@ -1521,7 +1518,6 @@ namespace Epi.Windows.MakeView
 
         private void CreateBackgroundsTable(System.Xml.XmlReader reader)
         {
-            string[] columnNames;
             ArrayList names = new ArrayList();
             reader.MoveToAttribute("TableName");
             string tableName = reader.Value.ToString();
@@ -1873,7 +1869,6 @@ namespace Epi.Windows.MakeView
         {
             DataRow row;
             Field field = null;
-            MetaFieldType returnMetaFieldType = MetaFieldType.Text;
             fieldIdFromTemplate = int.MinValue;
             String relatedViewName = string.Empty;
 

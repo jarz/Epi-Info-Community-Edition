@@ -72,7 +72,7 @@ namespace Epi.Windows.MakeView.Dialogs
                     //message = DateTime.Now + ": Data Key= " + txtDataKey.Text;
                     //Logger.Log(message);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //txtStatusSummary.AppendText("An error occurred while trying to publish the survey.");
                     //txtStatus.AppendText(ex.ToString());

@@ -223,7 +223,7 @@ namespace Epi.Windows.Menu
                     e.Result = message;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -275,7 +275,7 @@ namespace Epi.Windows.Menu
                     e.Result = elements;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }            
@@ -617,7 +617,7 @@ namespace Epi.Windows.Menu
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

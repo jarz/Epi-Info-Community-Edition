@@ -311,7 +311,7 @@ namespace Epi.Windows.Analysis.Forms
                 {
                     this.CurrentBackGroundWorker.CancelAsync();
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing for now
                 }
@@ -452,7 +452,7 @@ namespace Epi.Windows.Analysis.Forms
                 this.EpiInterpreter.Context.ClearState();
                 RunCommand(command.Trim());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -493,7 +493,7 @@ namespace Epi.Windows.Analysis.Forms
                     RunCommand(commandSyntax);
 
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                 }

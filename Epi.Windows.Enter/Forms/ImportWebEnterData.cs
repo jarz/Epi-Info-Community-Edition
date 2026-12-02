@@ -267,7 +267,7 @@ namespace Epi.Enter.Forms
                  }
 
                 }
-            catch (Exception ex)
+            catch (Exception)
                 {
                 SetStatusMessage(SharedStrings.IMPORT_DATA_ERROR + " " + SharedStrings.IMPORT_ERROR_WEB_SVC_NOTFOUND);
                 }
@@ -466,7 +466,7 @@ namespace Epi.Enter.Forms
                     importWorker.RunWorkerAsync(Request);
                     //}
                     }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                     {
                     this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), SharedStrings.IMPORT_ERROR_COMM_INTERUPT);
 
@@ -488,7 +488,7 @@ namespace Epi.Enter.Forms
 
                     this.Cursor = Cursors.Default;
                     }
-                catch (Exception ex)
+                catch (Exception)
                     {
                         this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), SharedStrings.IMPORT_ERROR_WEB_SURVEY_FAILED);
 
@@ -1026,7 +1026,7 @@ namespace Epi.Enter.Forms
                                     try
                                     {
                                         destinationProjectDataDriver.ExecuteNonQuery(updateQuery);
-                                    }catch(Exception ex){
+                                    }catch(Exception){
                                         this.BeginInvoke(new SetStatusDelegate(SetStatusMessage), "Error Processing record number " + GUID.ToString() + " Field Name:" + FieldName);
 
                                     }
@@ -1349,11 +1349,11 @@ namespace Epi.Enter.Forms
                     e.Result = Request;
                      
                     }
-                catch (System.ServiceModel.CommunicationException ex)
+                catch (System.ServiceModel.CommunicationException)
                     {
                     e.Result = null;
                     }
-                catch (Exception ex)
+                catch (Exception)
                     {
                     e.Result = null;
                     }

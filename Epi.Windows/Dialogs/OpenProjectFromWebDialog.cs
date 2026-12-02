@@ -34,7 +34,6 @@ namespace Epi.Windows.Dialogs
         #region Private Data Members
 
         private bool projectLocationChanged;
-        private DataTable projectTable;
         private ListViewColumnSorter lvwColumnSorter;
         private String OrganizationId { get; set; }
         #endregion
@@ -60,7 +59,6 @@ namespace Epi.Windows.Dialogs
 
         private delegate void PublishDelegate(Epi.Web.Common.Message.PublishResponse Result);
         private BackgroundWorker SurveyInfoWorker;
-        private BackgroundWorker UpdateWorker;
 
         private List<SurveyManagerServiceV4.SurveyInfoDTO> SurveyInfoList;
 
@@ -73,17 +71,12 @@ namespace Epi.Windows.Dialogs
         private string OrganizationKey = "";
         private DateTime StartDate;
         private DateTime CloseDate;
-        private bool IsSingleResponse;
         private bool IsDraftMode;
         private string IntroductionText;
         private string ExitText;
         private string TemplateXML;
         private string UserPublishKey;
         private int SurveyType;
-        bool ignoreDataFormatIndexChange = false;
-        private string projectName;
-        private string projectLocation;
-        private string dataDBInfo;
 
         ColumnHeader surveyIdHeader = new ColumnHeader();
         ColumnHeader surveyNameHeader = new ColumnHeader();
@@ -209,7 +202,7 @@ namespace Epi.Windows.Dialogs
                 {
                     surveyId = si.SurveyId == null ? "" : si.SurveyId;
                     surveyName = si.SurveyName == null ? "" : si.SurveyName;
-                    draftMode = si.IsDraftMode == null ? "" : (si.IsDraftMode == true ? "Draft" : "Final");
+                    draftMode = si.IsDraftMode ? "Draft" : "Final";
                     startDate = si.StartDate == null ? "" : si.StartDate.ToShortDateString();
                     closeDate = si.ClosingDate == null ? "" : si.ClosingDate.ToShortDateString();
 
@@ -347,7 +340,6 @@ namespace Epi.Windows.Dialogs
             {
                 if (cbxCollectedDataDriver.SelectedValue != null)
                 {
-                    if (true)
                     {
                         try
                         {
@@ -394,11 +386,6 @@ namespace Epi.Windows.Dialogs
 
                         collectedDataConnectionString = txtCollectedData.Text;
                         metadataConnectionString = collectedDataConnectionString;
-                    }
-                    else
-                    {
-                        metaDbInfo.DBCnnStringBuilder = null;
-                        metadataConnectionString = string.Empty;
                     }
                 }
             }
@@ -860,7 +847,7 @@ namespace Epi.Windows.Dialogs
 
             project.Location = "dpbrown";// Path.Combine(txtProjectLocation.Text, txtProjectName.Text);
 
-            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && collectedDataDBInfo.DBCnnStringBuilder["Provider"] == "Microsoft.Jet.OLEDB.4.0")
+            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && "Microsoft.Jet.OLEDB.4.0".Equals(collectedDataDBInfo.DBCnnStringBuilder["Provider"]))
             {
                 collectedDataDBInfo.DBCnnStringBuilder["Data Source"] = project.FilePath.Substring(0, project.FilePath.Length - 4) + ".mdb";
             }
@@ -1082,7 +1069,7 @@ namespace Epi.Windows.Dialogs
 
             if (collectedDataDBInfo.DBCnnStringBuilder != null
                 && collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider")
-                && collectedDataDBInfo.DBCnnStringBuilder["Provider"] == "Microsoft.Jet.OLEDB.4.0")
+                && "Microsoft.Jet.OLEDB.4.0".Equals(collectedDataDBInfo.DBCnnStringBuilder["Provider"]))
             {
                 collectedDataDBInfo.DBCnnStringBuilder["Data Source"] = project.FilePath.Substring(0, project.FilePath.Length - 4) + ".mdb";
             }
@@ -1244,7 +1231,6 @@ namespace Epi.Windows.Dialogs
         {
             try
             {
-                ignoreDataFormatIndexChange = true;
                 if (comboBoxOrgID.Items.Count == 0)
                 {
                     comboBoxOrgID.Items.Clear();
@@ -1259,7 +1245,6 @@ namespace Epi.Windows.Dialogs
             }
             finally
             {
-                ignoreDataFormatIndexChange = false;
             }
         }
 
@@ -1317,27 +1302,27 @@ namespace Epi.Windows.Dialogs
                 }
 
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 //  SurveyInfoResponseTextBox.AppendText("FaultException<CustomFaultException>:\n");
                 /// SurveyInfoResponseTextBox.AppendText(cfe.ToString());
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 // SurveyInfoResponseTextBox.AppendText("FaultException:\n");
                 // SurveyInfoResponseTextBox.AppendText(fe.ToString());
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //  SurveyInfoResponseTextBox.AppendText("CommunicationException:\n");
                 // SurveyInfoResponseTextBox.AppendText(ce.ToString());
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // SurveyInfoResponseTextBox.AppendText("TimeoutException:\n");
                 // SurveyInfoResponseTextBox.AppendText(te.ToString());
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //  SurveyInfoResponseTextBox.AppendText("Exception:\n");
                 //  SurveyInfoResponseTextBox.AppendText(ex.ToString());
@@ -1385,32 +1370,32 @@ namespace Epi.Windows.Dialogs
                     }
                 }
             }
-            catch (FaultException<CustomFaultException> cfe)
+            catch (FaultException<CustomFaultException>)
             {
                 // this.BeginInvoke(new FinishWithCustomFaultExceptionDelegate(FinishWithCustomFaultException), cfe);
 
             }
-            catch (FaultException fe)
+            catch (FaultException)
             {
                 //this.BeginInvoke(new FinishWithFaultExceptionDelegate(FinishWithFaultException), fe);
 
             }
-            catch (SecurityNegotiationException sne)
+            catch (SecurityNegotiationException)
             {
                 //this.BeginInvoke(new FinishWithSecurityNegotiationExceptionDelegate(FinishWithSecurityNegotiationException), sne);
 
             }
-            catch (CommunicationException ce)
+            catch (CommunicationException)
             {
                 //this.BeginInvoke(new FinishWithCommunicationExceptionDelegate(FinishWithCommunicationException), ce);
 
             }
-            catch (TimeoutException te)
+            catch (TimeoutException)
             {
                 // this.BeginInvoke(new FinishWithTimeoutExceptionDelegate(FinishWithTimeoutException), te);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //this.BeginInvoke(new FinishWithExceptionDelegate(FinishWithException), ex);
 

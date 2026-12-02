@@ -77,7 +77,7 @@ namespace Epi.Windows.Enter
                     dashboard.ReCacheDataSource();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //temporarily catch all
             }

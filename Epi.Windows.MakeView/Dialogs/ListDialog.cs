@@ -247,16 +247,16 @@ namespace Epi.Windows.MakeView.Dialogs
 
         #region Private Properties
         private string fieldName = string.Empty;
-        private DataTable codeTable;
+        private new DataTable codeTable;
         private DataTable valueTable;
         private DataTable fieldSetupTable;
         private DataTable fieldValueSetupTable;
         private DataTable finalTable;
         private Page page;
-        private string sourceTableName = string.Empty;
-        private string textColumnName = string.Empty;
+        private new string sourceTableName = string.Empty;
+        private new string textColumnName = string.Empty;
         private NamedObjectCollection<Field> selectedFields;
-        private new DDListField ddlField;
+        private DDListField ddlField;
 
         #endregion Private Properties
 
@@ -277,7 +277,7 @@ namespace Epi.Windows.MakeView.Dialogs
             }
         }
 
-        private void DisplayData()
+        private new void DisplayData()
         {
             if (codeTable != null)
             {
@@ -343,7 +343,7 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <summary>
         /// Link the code table up to the field and save
         /// </summary>
-        private void SaveCodeTableToField()
+        private new void SaveCodeTableToField()
         {
             DataTable dataTable = (DataTable)dgCodes.DataSource;
             if (dataTable != null)

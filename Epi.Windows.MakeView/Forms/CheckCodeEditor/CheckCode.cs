@@ -511,7 +511,7 @@ namespace Epi.Windows.MakeView.Forms
                     this.view.GetMetadata().UpdateView(this.view);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 this.view.CheckCode = PreviousCheckCode;
             }
@@ -1583,7 +1583,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Clear command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                      //   //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new ClearDialog(mainForm));
@@ -1602,7 +1602,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Goto command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new GoToDialog(mainForm));
@@ -1622,7 +1622,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Gotoform command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new GoToFormDialog(mainForm));
@@ -1642,7 +1642,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Hide command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new HideDialog(mainForm));
@@ -1661,7 +1661,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("UnHide command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new UnhideDialog(mainForm));
@@ -1680,7 +1680,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Disable command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new DisableDialog(mainForm));
@@ -1699,7 +1699,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Enable command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new EnableDialog(mainForm));
@@ -1718,7 +1718,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Highlight command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new HighlightDialog(mainForm));
@@ -1737,7 +1737,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Unhighlight command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new UnhighlightDialog(mainForm));
@@ -1756,7 +1756,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Geocode command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new GeocodeDialog(mainForm));
@@ -1775,7 +1775,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Iocode command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new IocodeDialog(mainForm));
@@ -1794,7 +1794,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Set-Required command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new SetRequiredDialog(mainForm));
@@ -1813,7 +1813,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Set-Not-Required command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new SetNotRequiredDialog(mainForm));
@@ -1825,7 +1825,7 @@ namespace Epi.Windows.MakeView.Forms
                     {
                             DesignStatement(new FieldSelectorDialog(mainForm));
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new FieldSelectorDialog(mainForm));
@@ -1858,7 +1858,7 @@ namespace Epi.Windows.MakeView.Forms
                         }
 
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                       //  //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new CallDialog(this));
@@ -1877,7 +1877,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Execute command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new ExecuteDialog(mainForm));
@@ -1896,7 +1896,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Quit command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new QuitDialog(mainForm, true));
@@ -1928,7 +1928,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Autosearch command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new AutoSearchDialog(mainForm));
@@ -1946,7 +1946,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("If command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                       //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new IfClauseDialog(mainForm));
@@ -1964,7 +1964,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("NewRecord command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new NewRecordDialog(mainForm));
@@ -1995,7 +1995,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Dialog command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignStatement(new DialogDialog(mainForm, this.view.GetProject()));
@@ -2013,7 +2013,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Help command: invalid cursor location.\nPlease place cursor inside a code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         //AddStatusErrorMessage(ex.Message);
                         DesignHelpStatement();
@@ -2080,7 +2080,7 @@ namespace Epi.Windows.MakeView.Forms
                             AddStatusErrorMessage("Define command: Please place cursor inside the DefineVariables code block.");
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
 
                         if (this.PreValidateCommand(" Define " + Constants.VARIABLE_NAME_TEST_TOKEN + " Numeric "))
@@ -2317,7 +2317,7 @@ namespace Epi.Windows.MakeView.Forms
                 this.mainForm.EpiInterpreter.Parse(string.Format("{0} {1} {2} ", start, pCommandText, finish));
                 result = true;
             }
-            catch (ParseException ex)
+            catch (ParseException)
             {
                 /*
                 int LineNumber = ex.UnexpectedToken.Location.LineNr;

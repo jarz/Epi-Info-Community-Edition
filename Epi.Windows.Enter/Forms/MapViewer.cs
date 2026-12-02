@@ -103,7 +103,7 @@ namespace Epi.Windows.Enter
                     this.currentView = view;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //temporarily catch all
             }

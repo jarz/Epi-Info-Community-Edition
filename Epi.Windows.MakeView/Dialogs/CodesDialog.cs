@@ -26,7 +26,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
         private Page page;
         private NamedObjectCollection<Field> selectedFields;
-        private new DDLFieldOfCodes ddlField;
+        private DDLFieldOfCodes ddlField;
 
         public KeyValuePairCollection kvPairs;
         public string relateCondition = string.Empty;
@@ -280,7 +280,7 @@ namespace Epi.Windows.MakeView.Dialogs
             }
         }
 
-        protected void CallMatchFieldDialogs()
+        protected new void CallMatchFieldDialogs()
         {
             ViewSelectionDialog dialog = new ViewSelectionDialog(MainForm, page.GetProject());
             DialogResult result = dialog.ShowDialog();

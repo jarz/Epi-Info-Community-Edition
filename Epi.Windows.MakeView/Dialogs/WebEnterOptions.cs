@@ -97,7 +97,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
                 var Result = client.PingManagerService();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 IsValid = false;
             }

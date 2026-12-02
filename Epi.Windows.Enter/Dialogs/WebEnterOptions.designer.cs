@@ -191,7 +191,7 @@
         private System.Windows.Forms.Panel pnlError;
         private System.Windows.Forms.Label lblError;
         private System.Windows.Forms.Panel pnlOrgKey;
-        private System.Windows.Forms.Button CancelButton;
+        private new System.Windows.Forms.Button CancelButton;
         private System.Windows.Forms.Button OkButton;
         private System.Windows.Forms.GroupBox groupBox2;
         private System.Windows.Forms.RadioButton BasicRadioButton;

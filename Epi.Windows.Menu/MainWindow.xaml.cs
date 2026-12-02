@@ -231,7 +231,7 @@ namespace Epi.Windows.Menu
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -718,7 +718,7 @@ namespace Epi.Windows.Menu
                         }
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }

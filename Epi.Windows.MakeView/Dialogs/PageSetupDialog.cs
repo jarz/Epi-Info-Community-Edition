@@ -23,7 +23,7 @@ namespace Epi.Windows.MakeView.Dialogs
         private string bgImagePath=String.Empty;
         private Configuration config;
         private System.Collections.Generic.Dictionary<string, Size> _sizes;
-        private MakeViewMainForm mainForm;
+        private new MakeViewMainForm mainForm;
         private string _useAsDefaultPageSize = string.Empty;
         private string _widthText, _heightText;
         #endregion

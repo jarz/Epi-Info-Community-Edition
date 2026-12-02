@@ -379,7 +379,7 @@ namespace Epi.Windows.Enter
         /// <param name="control">ComboBox</param>
         public void GetFieldDataIntoControl(YesNoField field, ComboBox control)
         {
-            if (field.CurrentRecordValueObject == null || field.CurrentRecordValueObject == string.Empty)
+            if (field.CurrentRecordValueObject == null || string.Empty.Equals(field.CurrentRecordValueObject))
             {
                 control.SelectedIndex = -1;
             }
@@ -770,7 +770,7 @@ namespace Epi.Windows.Enter
                 
                 if (codeTable.Rows.Count == 0) return false;
 
-                if (selectedItem == "" || selectedItem == null)
+                if (selectedItem == null || string.Empty.Equals(selectedItem))
                 {
                     isSenderSelected = false;
                     selectedText = "";

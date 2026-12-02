@@ -222,7 +222,7 @@ namespace Epi.Windows.Analysis.Dialogs
             {
                 this.EpiInterpreter.Parse(CommandText);
             }
-            catch(Exception ex)
+            catch(Exception)
             {
                 throw new GeneralException(string.Format(SharedStrings.INVALID_EXPRESSION, expression));
             }

@@ -19,7 +19,7 @@ namespace Epi.Windows.MakeView.Dialogs
         private string _copiedFolderName = string.Empty;
         private string _copiedExtension = string.Empty;
 
-        private MakeViewMainForm mainForm;
+        private new MakeViewMainForm mainForm;
         #endregion
 
         #region Public Variables

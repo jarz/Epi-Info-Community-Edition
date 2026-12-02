@@ -25,7 +25,7 @@ namespace Epi.Windows.Enter.Forms
     {
         #region Private Data Members
         private new MainForm mainForm;
-        private new View view;
+        private View view;
         private Project project;
         private DataTable displayTable;
         private string sortExp = "[Page Position] ASC, [Tab Index] ASC";

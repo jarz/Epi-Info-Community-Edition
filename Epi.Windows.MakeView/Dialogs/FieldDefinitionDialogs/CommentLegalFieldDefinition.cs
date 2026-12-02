@@ -162,7 +162,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
             }
         }
 
-        protected virtual void txtFieldName_Leave(object sender, System.EventArgs e)
+        protected new virtual void txtFieldName_Leave(object sender, System.EventArgs e)
         {
             if (!string.IsNullOrEmpty(txtFieldName.Text))
             {

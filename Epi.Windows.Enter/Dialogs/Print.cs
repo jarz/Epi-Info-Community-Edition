@@ -45,9 +45,6 @@ namespace Epi.Windows.Enter.Dialogs
             //End of modified code
             //*****
             SelectTab_Order.Visible = false;
-            int _recordStart = -1;
-            int _recordEnd = -1;
-            int _pageStart = 1;
             int _pageEnd = mediator.View.Pages.Count();
   	    }
       

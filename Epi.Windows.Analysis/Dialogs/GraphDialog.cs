@@ -100,7 +100,7 @@ namespace Epi.Windows.Analysis.Dialogs
 
         private void SelectedIndexChangedInVariableSelectControl(object sender, System.EventArgs e)
         {
-            if (((ComboBox)sender).SelectedItem == string.Empty) return;
+            if (string.Empty.Equals(((ComboBox)sender).SelectedItem)) return;
             
             foreach (ComboBox comboBox in _variableSelectComboBoxes)
             {

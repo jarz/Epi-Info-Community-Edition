@@ -137,7 +137,7 @@ namespace Epi.Analysis.Dialogs
         }
 
 
-        public void Validate()
+        public new void Validate()
         {
             DataTable displayTable = new DataTable();
             int maxColumnCount = 512;

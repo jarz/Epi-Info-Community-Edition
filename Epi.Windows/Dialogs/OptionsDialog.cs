@@ -551,7 +551,7 @@ namespace Epi.Windows.Dialogs
                         EWErbBasic.Checked = true;
                         }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     rbBasic.Checked = true;
                    
@@ -1028,7 +1028,7 @@ namespace Epi.Windows.Dialogs
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 MsgBox.ShowError(SharedStrings.LANGUAGE_REMOVAL_FAIL);
             }

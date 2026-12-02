@@ -131,7 +131,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
 			}
 		}
         
-        private void btnOk_Click(object sender, EventArgs e)
+        private new void btnOk_Click(object sender, EventArgs e)
         {
 
         }

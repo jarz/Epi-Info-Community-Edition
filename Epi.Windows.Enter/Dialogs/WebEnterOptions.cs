@@ -94,7 +94,7 @@ namespace Epi.Windows.Enter.Dialogs
 
                 var Result = client.PingManagerService();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 IsValid = false;
             }

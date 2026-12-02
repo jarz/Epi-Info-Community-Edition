@@ -133,7 +133,7 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
 		}
 		#endregion	//Public Methods	
 
-        private void txtFieldName_TextChanged(object sender, EventArgs e)
+        private new void txtFieldName_TextChanged(object sender, EventArgs e)
         {
 
         }

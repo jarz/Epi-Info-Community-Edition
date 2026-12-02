@@ -38,7 +38,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                         }
                     }
                 }
-                catch (InvalidCastException ice)
+                catch (InvalidCastException)
                 {
                     //if cast fails, skip viewField
                     //Logger.Log(ice.Message.ToString());
@@ -90,7 +90,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                                 }
                             }
                         }
-                        catch (InvalidCastException ice)
+                        catch (InvalidCastException)
                         {
                             //if cast fails, skip viewField
                             //Logger.Log(ice.Message.ToString());
@@ -123,7 +123,7 @@ namespace Epi.Windows.Enter.PresentationLogic
                                 }
                             }
                         }
-                        catch (InvalidCastException ice)
+                        catch (InvalidCastException)
                         {
                             //if cast fails, skip viewField
                             //Logger.Log(ice.Message.ToString());

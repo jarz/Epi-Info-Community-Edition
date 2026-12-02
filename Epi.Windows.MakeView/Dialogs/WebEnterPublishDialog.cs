@@ -75,7 +75,7 @@ namespace Epi.Windows.MakeView.Dialogs
              {
                  this.isRepublishableConfig = config.Settings.Republish_IsRepbulishable;
              }
-             catch (Exception ex)
+             catch (Exception)
              {
                  this.isRepublishableConfig = false;
              }
@@ -179,7 +179,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 }
                
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                
             }
@@ -189,7 +189,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 {
                 this.isRepublishableConfig = config.Settings.Republish_IsRepbulishable;
                 }
-            catch (Exception ex)
+            catch (Exception)
                 {
                 this.isRepublishableConfig = false;
                 }
@@ -324,7 +324,7 @@ namespace Epi.Windows.MakeView.Dialogs
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Request.SurveyInfo.IsDraftMode = false;
             }
@@ -1658,7 +1658,7 @@ namespace Epi.Windows.MakeView.Dialogs
                     t = new TimeSpan(0, HH, MM, 59);
                     }
                 }
-            catch (Exception ex)
+            catch (Exception)
                 {
 
                 t = new TimeSpan(0, 00, 00, 01);
@@ -1754,7 +1754,7 @@ namespace Epi.Windows.MakeView.Dialogs
                      
                       }
                   }
-              catch (Exception ex)
+              catch (Exception)
                   {
 
                  

@@ -318,7 +318,7 @@ namespace Epi.Windows.Analysis.Forms
                     Focus();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
             finally
@@ -444,7 +444,7 @@ namespace Epi.Windows.Analysis.Forms
                                 hasHeader = true;
                                 //File.SetAttributes(outputFile, FileAttributes.Normal);
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                                 // do nothing for now
                             }
@@ -812,7 +812,6 @@ namespace Epi.Windows.Analysis.Forms
             string relateName = String.Empty;
             string htmlOutput = String.Empty;
             int rowCount = 0;
-            DataTable table;
             if(pDisplayArgs.ContainsKey("COMMANDNAME"))
             {
                 switch(pDisplayArgs["COMMANDNAME"])
@@ -1276,7 +1275,7 @@ namespace Epi.Windows.Analysis.Forms
                 waitDialog.Prompt = message;
                 waitDialog.Show();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -1291,7 +1290,7 @@ namespace Epi.Windows.Analysis.Forms
                     waitDialog.Close();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

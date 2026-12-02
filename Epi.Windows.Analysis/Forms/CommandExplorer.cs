@@ -776,7 +776,7 @@ namespace Epi.Windows.Analysis.Forms
                     return string.Empty;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

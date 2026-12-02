@@ -656,7 +656,7 @@ namespace Epi.Windows.Dialogs
 
             project.Location = Path.Combine(txtProjectLocation.Text, txtProjectName.Text);
 
-            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && collectedDataDBInfo.DBCnnStringBuilder["Provider"] == "Microsoft.Jet.OLEDB.4.0")
+            if (collectedDataDBInfo.DBCnnStringBuilder.ContainsKey("Provider") && "Microsoft.Jet.OLEDB.4.0".Equals(collectedDataDBInfo.DBCnnStringBuilder["Provider"]))
             {
                 collectedDataDBInfo.DBCnnStringBuilder["Data Source"] = project.FilePath.Substring(0, project.FilePath.Length - 4) + ".mdb";
             }

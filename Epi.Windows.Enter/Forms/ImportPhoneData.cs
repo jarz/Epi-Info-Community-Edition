@@ -265,7 +265,7 @@ namespace Epi.Enter.Forms
                 importWorker.RunWorkerAsync(txtPhoneDataFile.Text);
                 //}
             }
-            catch (System.ServiceModel.CommunicationException ex)
+            catch (System.ServiceModel.CommunicationException)
             {
                 this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), SharedStrings.IMPORT_ERROR_DEVICE_INTERUPT);
 
@@ -286,7 +286,7 @@ namespace Epi.Enter.Forms
 
                 this.Cursor = Cursors.Default;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), SharedStrings.IMPORT_DATA_FAILED);
 
@@ -532,7 +532,7 @@ namespace Epi.Enter.Forms
             {
                 xmlText = Configuration.DecryptJava(encrypted, password);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 this.BeginInvoke(new SetStatusDelegate(AddErrorStatusMessage), SharedStrings.IMPORT_ERROR_DEVICE_INVALID_FILE);
                 return;
@@ -1133,7 +1133,7 @@ namespace Epi.Enter.Forms
                                         pd.DownloadFile(existingFile, tempPath);
                                         imageBytes = Util.GetByteArrayFromImagePath(tempPath + existingFile.Id);
                                     }
-                                    catch (Exception ex)
+                                    catch (Exception)
                                     {
                                         //
                                     }

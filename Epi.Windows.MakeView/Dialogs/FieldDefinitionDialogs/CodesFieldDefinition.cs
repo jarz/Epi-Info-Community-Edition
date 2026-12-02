@@ -340,7 +340,6 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
         /// <returns>true if there is no error; else false</returns>
         protected override bool ValidateInput()
         {
-            bool isValid = true; // ValidateToAddDataSource();
             return (ErrorMessages.Count == 0);
         }
 
