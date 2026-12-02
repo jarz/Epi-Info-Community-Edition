@@ -27,7 +27,6 @@ namespace Epi.Windows.MakeView.Dialogs
         private string fieldName = string.Empty;
         private Page page;
         private int newCurrentRow = -1;
-        private int oldCurrentRow;
         private string newTableName = string.Empty;
         private ContextMenu _rightClickColumnMenu = new ContextMenu();
         private MenuItem insertColumnMenuItem = new MenuItem("Insert Column");

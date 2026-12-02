@@ -245,7 +245,6 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
         private new string sourceTableName;
         private new string textColumnName;
         private NamedObjectCollection<Field> selectedFields;
-        private List<string> selectedIndex;
         private string fieldName = string.Empty;
        
         #endregion Private Properties

@@ -104,8 +104,6 @@ namespace Epi.Windows.MakeView.Forms
 
         #region Private Members
 
-        private Epi.Windows.Controls.ControlTracker controlTracker;
-
         private Point rightClickLocation;
         private Point lastMouseLocation;
         private Point selectionStartLocation;

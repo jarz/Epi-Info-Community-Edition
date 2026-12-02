@@ -265,7 +265,6 @@ namespace Epi.Windows.MakeView.Dialogs
         private string fieldName = string.Empty;
         private new DataTable codeTable;
         private Page page;
-        private int oldCurrentRow;
         #endregion Private Properties
 
         #region Private Methods
