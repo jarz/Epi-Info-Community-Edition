@@ -101,13 +101,13 @@
         '    ReDim us(0 To Tables) As Integer
 
         For i = 0 To Tables
-            M1(i) = a(i) + c(i)
-            M0(i) = b(i) + d(i)
-            N1(i) = a(i) + b(i)
-            N0(i) = c(i) + d(i)
+            M1(i) = CInt(a(i) + c(i))
+            M0(i) = CInt(b(i) + d(i))
+            N1(i) = CInt(a(i) + b(i))
+            N0(i) = CInt(c(i) + d(i))
             ls(i) = Math.Max(0, N1(i) - M0(i))
             us(i) = Math.Min(M1(i), N1(i))
-            x = x + xs(i)
+            x = CInt(x + xs(i))
             l = l + ls(i)
             u = u + us(i)
         Next i
@@ -119,14 +119,14 @@
         Next
         Dim C2(dimC2) As Double
         maxuldiff = 0
-        ReDim Cs(Tables, maxuldiff)
+        ReDim Cs(Tables, CInt(maxuldiff))
 
         For i = 0 To Tables
             If us(i) - ls(i) > maxuldiff Then maxuldiff = us(i) - ls(i)
             'ReDim Preserve Cs(0 To Tables, 0 To maxuldiff) As Double
-            ReDim Preserve Cs(Tables, maxuldiff)
+            ReDim Preserve Cs(Tables, CInt(maxuldiff))
             For s = ls(i) To us(i)
-                Cs(i, s - ls(i)) = choosey(M1(i), s) * choosey(M0(i), (N1(i) - s))
+                Cs(i, CInt(CDbl(s) - ls(i))) = choosey(M1(i), CDbl(s)) * choosey(M0(i), N1(i) - CDbl(s))
             Next s
         Next i
 
