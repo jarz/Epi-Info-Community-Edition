@@ -60,3 +60,29 @@ adapters remain ComponentArt and map legacy parameters by enum name; existing
 canvas serialization stays unchanged. Alternative renderers must report
 unsupported settings rather than silently dropping them. Other chart types and
 mapping are not yet migrated.
+
+## Windows build and warning checks
+
+The supported desktop CI build uses `Release|x86`. Restore dependencies and build
+the solution and unit-test project with the same warning check used by CI:
+
+```powershell
+nuget restore "Epi Info 7.sln" -NonInteractive
+nuget restore Epi.UnitTests/packages.config -PackagesDirectory packages -NonInteractive
+msbuild "Epi Info 7.sln" /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=Release /p:Platform=x86
+msbuild Epi.UnitTests/Epi.UnitTests.csproj /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=Release /p:Platform=x86
+```
+
+`CS0168` (declared variables that are never used), `CS0162` (unreachable
+code), `CS0252` (possible unintended reference comparison), `CS0472`
+(comparison with an impossible value), `CS0109` (unnecessary `new` modifier),
+`CS0108` (member hides an inherited member), `CS0114` (member hides a
+virtual inherited member), `CS0219` (assigned local is never used), and
+`BC42104` (local used before assignment), `BC42105` (function return not
+assigned on every path), `BC42107` (property return not assigned on every
+path), `BC42109` (structure used before assignment), `BC42353` (function return
+not assigned on every path), `BC42020` (implicit `Object` local), and `BC42099`
+(unused local constant) are
+treated as errors in both CI builds. Other existing compiler and MSBuild
+warnings remain visible; their cleanup and broader warning gates are still
+outstanding.

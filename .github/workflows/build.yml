@@ -41,10 +41,10 @@ jobs:
           nuget restore Epi.UnitTests/packages.config -PackagesDirectory packages -NonInteractive
 
       - name: Build solution
-        run: msbuild "${{ env.SOLUTION }}" /m /nologo /v:minimal /p:Configuration=${{ env.CONFIGURATION }} /p:Platform=${{ env.PLATFORM }}
+        run: msbuild "${{ env.SOLUTION }}" /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=${{ env.CONFIGURATION }} /p:Platform=${{ env.PLATFORM }}
 
       - name: Build unit tests
-        run: msbuild Epi.UnitTests/Epi.UnitTests.csproj /m /nologo /v:minimal /p:Configuration=${{ env.CONFIGURATION }} /p:Platform=${{ env.PLATFORM }}
+        run: msbuild Epi.UnitTests/Epi.UnitTests.csproj /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=${{ env.CONFIGURATION }} /p:Platform=${{ env.PLATFORM }}
 
       - name: Run unit tests
         shell: pwsh
