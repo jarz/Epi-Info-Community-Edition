@@ -55,7 +55,7 @@ namespace Epi.CommandLine.Config
                 {
                     new MemoryRegion().DefineVariable(perm);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }
@@ -81,7 +81,7 @@ namespace Epi.CommandLine.Config
                     Epi.PermanentVariable perm = (PermanentVariable)new MemoryRegion().GetVariable(variableName);
                     MessageBox.Show(variableName + " = " + perm.Expression, "Epi Info 7", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     Console.WriteLine(string.Empty);
                 }
@@ -111,7 +111,7 @@ namespace Epi.CommandLine.Config
                 {
                     new MemoryRegion().DefineVariable(perm);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }

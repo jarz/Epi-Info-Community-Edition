@@ -144,7 +144,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                 {
                     Context.AddConnection("_DB", File);
                 }
-                catch (System.IO.DirectoryNotFoundException dnfex)
+                catch (System.IO.DirectoryNotFoundException)
                 {
                     Configuration config0 = Configuration.GetNewInstance();
                     string wd = config0.Directories.Working;

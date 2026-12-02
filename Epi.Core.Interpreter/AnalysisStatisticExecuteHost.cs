@@ -94,7 +94,7 @@ namespace Epi.Core.AnalysisInterpreter
 
                 result = true;
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 // do nothing for now
             }

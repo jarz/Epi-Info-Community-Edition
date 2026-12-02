@@ -374,7 +374,7 @@ namespace Epi.ImportExport
                 }
                 this.wfList = new List<WebFieldData>();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //SetStatusMessage("Error: Web service information was not found.");
             }

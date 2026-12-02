@@ -255,7 +255,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                     }
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // do nothing
             }
@@ -364,7 +364,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                                                 pBuilder.Append(pRow[C.ColumnName]);
                                             }
                                         }
-                                        catch (Exception ex)
+                                        catch (Exception)
                                         {
                                             pBuilder.Append(pRow[C.ColumnName]);
                                         }

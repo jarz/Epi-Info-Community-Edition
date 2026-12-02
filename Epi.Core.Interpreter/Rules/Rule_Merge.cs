@@ -255,7 +255,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                 int NumberUpdated = 0;
 
                 System.Data.Common.DbDataReader DbReader = null;
-                System.Data.IDataAdapter DestinationAdapter = null;
                 System.Data.DataTable DestinationTable = null;
                 System.Data.DataTable SourceTable = null;
                 // for each row in the source check for a match in the destination 
@@ -585,7 +584,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 System.Console.Write("Can not open connection ! ");
             }
@@ -862,7 +861,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
                         UpdateSQL.Append(TUpdateSQL);
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // do nothing
                     }
@@ -944,7 +943,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                                 UpdateSQL.Append(TUpdateSQL);
 
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                                 // do nothing 
                             }
@@ -1098,7 +1097,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                                 InsertSQL.Append(TInsertSQL);
                                 ValueSQL.Append(TValueSQL);
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                                 // do nothing for now
                             }
@@ -1197,7 +1196,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                                     }
                                 }
                             }
-                            catch (Exception ex)
+                            catch (Exception)
                             {
                                 // do nothing for now
                             }

@@ -224,7 +224,6 @@ namespace Epi.Core.EnterInterpreter.Rules
                             //{
                             //    result = AnthStat.NutriDataCalc.GetZ_WHO2006(measurement, age, gender, 6, ref flag);
                             //}
-                            break;
                         case "headcircumference":
                         case "headcircum":
                         case "head":

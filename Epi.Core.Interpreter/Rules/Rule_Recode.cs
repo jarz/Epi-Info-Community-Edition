@@ -14,7 +14,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     {
         string Identifier1 = null;
         string Identifier2 = null;
-        new AnalysisRule RecodeList = null;
+        AnalysisRule RecodeList = null;
         private RecodeList _recodeList = null;
         public Rule_Recode(Rule_Context pContext, NonterminalToken pToken)
             : base(pContext)
@@ -616,7 +616,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             {
                 if (LHSO.GetType() == typeof(DateTime) && RHSO.GetType() != typeof(DateTime))
                 {
-                    if (LHSO is IComparable && (Convert.ToDateTime(RHSO) is IComparable))
+                    if (LHSO is IComparable)
                     {
                         i = ((IComparable)LHSO).CompareTo(Convert.ToDateTime(RHSO));
                     }
@@ -793,7 +793,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     public class Rule_RecodeList : AnalysisRule
     {
         AnalysisRule Recode = null;
-        new AnalysisRule RecodeList;
+        AnalysisRule RecodeList;
         public Rule_RecodeList(Rule_Context pContext, NonterminalToken pToken)
             : base(pContext)
         {

@@ -38,8 +38,9 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
             if (!this.HasRun)
             {
-                return this.Context.ConnectionList[this.Identifier].ExecuteSQL(this.SQL);
+                object result = this.Context.ConnectionList[this.Identifier].ExecuteSQL(this.SQL);
                 this.HasRun = true;
+                return result;
             }
 
             return null;

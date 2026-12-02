@@ -49,10 +49,6 @@ namespace Epi.ImportExport
         /// </summary>
         List<ColumnConversionInfo> columnMapping;
 
-        /// <summary>
-        /// Used for diagnostic purposes.
-        /// </summary>
-        private System.Diagnostics.Stopwatch stopwatch;
         #endregion // Private Members
 
         #region Events

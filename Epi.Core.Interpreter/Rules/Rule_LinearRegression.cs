@@ -18,7 +18,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
         
         bool nointercept;
         string WeightVar;
-        string OutTable;
         string pvalue;
         //'=' <TermList> <LogisticOpts>
 
@@ -65,15 +64,12 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             {                
                 sb.Append(s.TrimStart('[').TrimEnd(']'));
                 
-                bool isLastWord = false;
-
                 if (s.StartsWith("[") && !(s.EndsWith("]")))
                 {
                     isMultiWorded = true;
                 }
                 else if (!(s.StartsWith("[")) && s.EndsWith("]"))
                 {
-                    isLastWord = true;
                     isMultiWorded = false;
                 }
 
@@ -151,8 +147,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                 setProperties.Add("CommandText", this.commandText);
                 Dictionary<string, string> inputVariableList = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                 inputVariableList.Add(this.Identifier, "DependVar");
-                bool containsDummyVariables = false;
-
                 if (this.nointercept == false)
                 {
                     setProperties.Add("Intercept", "true");

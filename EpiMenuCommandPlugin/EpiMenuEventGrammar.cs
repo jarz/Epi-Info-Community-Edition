@@ -187,7 +187,7 @@ namespace EpiMenu.CommandPlugin
             {
                 args.Token.UserObject = CreateObject(args.Token);
             }
-            catch (ApplicationException ex)
+            catch (ApplicationException)
             {
                 args.Continue = false;
                 //Logger.Log(DateTime.Now + ":  " + ex.Message);
