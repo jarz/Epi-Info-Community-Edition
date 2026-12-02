@@ -10,8 +10,7 @@
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <RootNamespace>Epi.WPF.Dashboard</RootNamespace>
     <AssemblyName>Dashboard</AssemblyName>
-    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
-    <TargetFrameworkProfile>Client</TargetFrameworkProfile>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
     <FileAlignment>512</FileAlignment>
     <ProjectTypeGuids>{60dc8134-eba5-43b8-bcc9-bb4bc16c2548};{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}</ProjectTypeGuids>
     <WarningLevel>4</WarningLevel>
@@ -491,6 +490,7 @@
     <ProjectReference Include="..\Epi.WPF\Epi.WPF.csproj">
       <Project>{FA5EE9C0-D290-4275-B8B7-5B58F3510EF6}</Project>
       <Name>Epi.WPF</Name>
+      <SetPlatform>Platform=AnyCPU</SetPlatform>
     </ProjectReference>
     <ProjectReference Include="..\EpiInfoPlugin\EpiInfo.Plugin.csproj">
       <Project>{20C12C97-52CE-45C3-B563-3C15330C2A98}</Project>
