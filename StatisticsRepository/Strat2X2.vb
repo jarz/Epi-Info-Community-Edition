@@ -238,7 +238,7 @@
 
     Function choosey(ByVal chooa As Double, ByVal choob As Double)
         Dim ccccc As Integer
-        ccccc = chooa - choob
+        ccccc = CInt(chooa - choob)
         If choob < chooa / 2 Then choob = ccccc
         choosey = CDbl(1)
         For i = choob + 1 To chooa
@@ -250,9 +250,9 @@
     Function chooseyforlep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double)
         Dim ccccc As Integer
         chooseyforlep = CDbl(1.0)
-        ccccc = chooa - choob
+        ccccc = CInt(chooa - choob)
         Dim oldchoob As Integer
-        oldchoob = choob
+        oldchoob = CInt(choob)
         If choob < chooa / 2 Then choob = ccccc
         For i = choob + 1 To chooa
             chooseyforlep = (chooseyforlep * i) / (chooa - (i - 1)) * ppp
@@ -267,7 +267,7 @@
     Function chooseyforgep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double)
         Dim ccccc As Integer
         chooseyforgep = ppp ^ choob * (1 - ppp) ^ (chooa - choob)
-        ccccc = chooa - choob
+        ccccc = CInt(chooa - choob)
         If choob < chooa / 2 Then choob = ccccc
         For i = choob + 1 To chooa
             chooseyforgep = (chooseyforgep * i) / (chooa - (i - 1))
@@ -281,7 +281,7 @@
         Dim pPow As Integer
         pPow = j
         Dim qPow As Integer
-        qPow = chooa - j
+        qPow = CInt(chooa - j)
         Dim ccccc As Double
         ccccc = chooa - choob
         If choob < chooa / 2 Then
@@ -797,7 +797,7 @@
                     a = pp
                 End If
             End While
-            lcl = Math.Round(pp * n)
+            lcl = CInt(Math.Round(pp * n))
             If Double.IsNaN(pvalue) Then
                 lcl = -1
             End If
@@ -809,14 +809,14 @@
         If x < n Then
             While b - a > 0.00001
                 pp = (a + b) / 2.0
-                pvalue = ribetafunction(pp, x + 1, n - x, True)
+                pvalue = CDbl(ribetafunction(pp, x + 1, n - x, True))
                 If pvalue > UpperDesiredPValue Then
                     b = pp
                 Else
                     a = pp
                 End If
             End While
-            ucl = Math.Round(pp * n)
+            ucl = CInt(Math.Round(pp * n))
             If Double.IsNaN(pvalue) Then
                 ucl = -1
             End If
