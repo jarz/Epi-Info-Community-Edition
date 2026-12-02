@@ -2,7 +2,6 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
-using System.Diagnostics;
 using System.Drawing;
 using System.Linq;
 using System.Text;
@@ -20,8 +19,6 @@ namespace Epi.Windows.MakeView.Dialogs
         private BackgroundWorker SurveyInfoWorker;
         private BackgroundWorker UpdateWorker;
         
-        private Stopwatch stopwatch;
-        private List<Epi.Web.Common.DTO.SurveyInfoDTO> SurveyInfoList;
         private static object syncLock = new object();
         private static Regex isGuid = new Regex(@"^(\{){0,1}[0-9a-fA-F]{8}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{4}\-[0-9a-fA-F]{12}(\}){0,1}$", RegexOptions.Compiled);
 
@@ -33,7 +30,6 @@ namespace Epi.Windows.MakeView.Dialogs
             private string OrganizationKey = "";
             private DateTime StartDate  ;
             private DateTime CloseDate  ;
-            private bool IsSingleResponse;
             private bool IsDraftMode ;
             private string IntroductionText ;
             private string ExitText;

@@ -248,10 +248,6 @@ namespace Epi.Windows.MakeView.Dialogs
         #region Private Properties
         private string fieldName = string.Empty;
         private new DataTable codeTable;
-        private DataTable valueTable;
-        private DataTable fieldSetupTable;
-        private DataTable fieldValueSetupTable;
-        private DataTable finalTable;
         private Page page;
         private new string sourceTableName = string.Empty;
         private new string textColumnName = string.Empty;
