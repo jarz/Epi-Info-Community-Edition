@@ -17,8 +17,6 @@ namespace Updater
     {
         private BackgroundWorker background_worker;
 
-        private int failedDownloadCounter;
-
         public Form1()
         {
             InitializeComponent();
