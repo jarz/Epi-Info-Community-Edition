@@ -16,28 +16,11 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     {
         bool HasRun = false;
 
-		string[] IdentifierList = null;
-		string[] IdentifierList2 = null;
 		Dictionary<string, string> inputVariableList = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-		string Exposure = null;
-		string Outcome = null;
-		List<string> MatchVarList = null;
 		string OutTable = null;
 		string Stratvar = null;
 		string WeightVar = null;
 		string PSUVar = null;
-		//bool isExceptionList = false;
-		string[] FrequencyOptions = null;
-		
-		string parameter1 = null;
-		string parameter2 = null;
-		string parameter3 = null;
-		string parameter4 = null;
-		//DataTable dt = null;
-
-        bool IsExceptionList1 = false;
-        bool IsExceptionList2 = false;
-
 
         string commandText = string.Empty;
 
