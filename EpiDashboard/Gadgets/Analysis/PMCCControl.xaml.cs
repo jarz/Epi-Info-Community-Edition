@@ -38,18 +38,12 @@ namespace EpiDashboard
         private List<StackPanel> groupList;
         
         private List<GadgetStrataListPanel> strataListPanels;
-        private GadgetStrataListPanel strataGroupPanel;
         
         private bool columnWarningShown;
         private int rowCount = 1;
         private int columnCount = 1;
         private Dictionary<string, string> inputVariableList;
-        private bool exposureIsDropDownList = false;
-        private bool exposureIsCommentLegal = false;
-        private bool exposureIsOptionField = false;
-        private bool outcomeIsNumeric = false;
         private bool smartTable = true;
-        private bool showPercents = true;
         private bool? isRunningGrouped2x2 = null;
 
         private double plusPlus = 0.0;
@@ -486,7 +480,6 @@ namespace EpiDashboard
                 strataPanel.Clear();
             }
 
-            strataGroupPanel = null;
             strataListPanels.Clear();
             StrataGridList.Clear();
             strataChiSquareGridList.Clear();
@@ -544,7 +537,6 @@ namespace EpiDashboard
             }
 
             strataListPanels.Clear();
-            strataGroupPanel = null;
             this.strataChiSquareGridList.Clear();
             this.strata2x2GridList.Clear();
             this.groupList.Clear();
