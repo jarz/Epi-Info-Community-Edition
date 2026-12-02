@@ -220,7 +220,6 @@ namespace EpiDashboard.Gadgets.Charting
 
         private void xyChart_DataStructureCreated(object sender, EventArgs e)
         {
-            string sName = "";
         }
 
         #endregion //Events

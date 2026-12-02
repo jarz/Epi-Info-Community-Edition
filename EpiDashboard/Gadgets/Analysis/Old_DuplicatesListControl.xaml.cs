@@ -126,9 +126,6 @@ namespace EpiDashboard
                 //sv.MaxHeight = System.Windows.SystemParameters.PrimaryScreenHeight - 300;
                 //sv.MaxWidth = System.Windows.SystemParameters.PrimaryScreenWidth - 250;
 
-                int width = 800;
-                int height = 600;
-
                 //XAML DOESN'T HAVE MAX WIDTH OR MAX HEIGHT YET.
                 //if (int.TryParse(txtMaxWidth.Text, out width))
                 //{

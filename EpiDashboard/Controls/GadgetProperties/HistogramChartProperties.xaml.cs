@@ -29,7 +29,7 @@ namespace EpiDashboard.Controls.GadgetProperties
 
         private byte _opacity = 240;
 
-        public byte Opacity
+        public new byte Opacity
         {
             get { return _opacity; }
             set { _opacity = value; }

@@ -62,7 +62,7 @@ namespace EpiDashboard.Controls
         {
             get
             {
-                if (totalYesRow != null && totalYesRow > 0 && YesYesValue.HasValue)
+                if (totalYesRow > 0 && YesYesValue.HasValue)
                 {
                     return YesYesValue.Value / totalYesRow;
                 }
@@ -77,7 +77,7 @@ namespace EpiDashboard.Controls
         {
             get
             {
-                if (totalNoRow != null && totalNoRow > 0 && NoYesValue.HasValue)
+                if (totalNoRow > 0 && NoYesValue.HasValue)
                 {
                     return NoYesValue.Value / totalNoRow;
                 }

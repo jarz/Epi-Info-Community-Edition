@@ -35,7 +35,6 @@ namespace EpiDashboard.Controls.GadgetProperties
             List<FieldInfo> items = new List<FieldInfo>();
             List<string> fields = new List<string>();
 
-            ColumnDataType columnDataType = ColumnDataType.Boolean | ColumnDataType.Numeric | ColumnDataType.Text | ColumnDataType.UserDefined;
             //Commenting for EI-392
             //foreach (string fieldName in DashboardHelper.GetFieldsAsList(columnDataType)) 
             //{

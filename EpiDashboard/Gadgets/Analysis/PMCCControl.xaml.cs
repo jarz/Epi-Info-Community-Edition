@@ -1431,8 +1431,6 @@ namespace EpiDashboard
         {
             PMCCParameters pmccParameters = (PMCCParameters)Parameters;
 
-            bool inList = false;
-
             int columnCount = table.Columns.Count;
 
             string formattedValue = value;

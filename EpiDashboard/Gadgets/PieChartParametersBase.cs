@@ -51,13 +51,13 @@ namespace EpiDashboard
         #region Properties
         //IChartGadgetParameters Properties
 
-        public bool ShowAnnotations { get; set; }
+        public new bool ShowAnnotations { get; set; }
         public bool ShowAnnotationLabel { get; set; }
         public bool ShowAnnotationValue { get; set; }
         public bool ShowAnnotationPercent { get; set; }
         public PieChartKind PieChartKind { get; set; }
         public double AnnotationPercent { get; set; }
-        public List<string> PaletteColors { get; set; }
+        public new List<string> PaletteColors { get; set; }
         #endregion  // Properties
 
     }

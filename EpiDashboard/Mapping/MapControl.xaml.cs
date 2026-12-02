@@ -627,7 +627,7 @@ namespace EpiDashboard.Mapping
                 retval = true;
                 //this.Dispatcher.Invoke(new DebugDelegate(ShowDebugMessage), retval);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

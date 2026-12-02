@@ -70,7 +70,7 @@ namespace EpiDashboard.Mapping
                 Rest rest = ser.Deserialize<Rest>(message);
                 cbxVisibleLayer.DataSource = rest.layers;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 cbxVisibleLayer.DataSource = null;
                 MessageBox.Show("Invalid map server");

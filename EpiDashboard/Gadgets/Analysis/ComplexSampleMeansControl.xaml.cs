@@ -967,8 +967,6 @@ namespace EpiDashboard
                 }
                 string weightVar = csmeansParameters.WeightVariableName;
                 string strataVar = string.Empty;
-                bool includeMissing = false;
-
                 if (csmeansParameters.StrataVariableNames.Count > 0 && !String.IsNullOrEmpty(csmeansParameters.StrataVariableNames[0]))
                 {
                     strataVar = csmeansParameters.StrataVariableNames[0];

@@ -293,7 +293,7 @@ namespace EpiDashboard.Mapping.ShapeFileReader
                     polygon.Rings.Add(points);
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

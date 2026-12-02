@@ -19,9 +19,9 @@ namespace EpiDashboard
         public CompositionKind Composition { get; set; }
         public Orientation Orientation { get; set; }
         public BarKind BarKind { get; set; }
-        public string ChartStrataTitle { get; set; }
+        public new string ChartStrataTitle { get; set; }
         public string YAxisStacked100Label { get; set; }
-        public bool SortStringValues { get; set; }
+        public new bool SortStringValues { get; set; }
         public bool ShowAllStringValues { get; set; }
         #endregion  // Properties
 

@@ -104,7 +104,7 @@ namespace EpiDashboard.Mapping
                 Rest rest = ser.Deserialize<Rest>(message);
                 lbxVisibleLayers.DataSource = rest.layers;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 lbxVisibleLayers.DataSource = null;
                 MessageBox.Show("Invalid map server");

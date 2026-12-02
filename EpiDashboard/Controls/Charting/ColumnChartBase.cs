@@ -14,9 +14,9 @@ namespace EpiDashboard.Controls.Charting
 {
     public class ColumnChartBase : ChartBase
     {
-        public IChartSettings Settings { get; set; }
+        public new IChartSettings Settings { get; set; }
         public ColumnChartParameters ColumnChartParameters { get; set; }
-        public DashboardHelper DashboardHelper { get; set; }
+        public new DashboardHelper DashboardHelper { get; set; }
 
         new protected virtual void SetLegendItems()
         {
@@ -45,7 +45,7 @@ namespace EpiDashboard.Controls.Charting
 								int index = sName.IndexOf(" = ");
 								s0.Label = sName.Substring(index + 3);
 							}
-							catch (Exception e)
+							catch (Exception)
 							{
 								int index = s0.Label.IndexOf(" = ");
 								sName = s0.Label.Substring(index + 3);

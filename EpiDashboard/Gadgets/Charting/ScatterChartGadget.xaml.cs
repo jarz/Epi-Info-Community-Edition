@@ -24,10 +24,6 @@ using ComponentArt.Win.DataVisualization.Charting;
 using System.Collections;
 using System.Runtime.CompilerServices;
 
-using System.Diagnostics;
-
-
-
 namespace EpiDashboard.Gadgets.Charting
 {
     /// <summary>
@@ -45,7 +41,7 @@ namespace EpiDashboard.Gadgets.Charting
 
 
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
 
@@ -61,7 +57,7 @@ namespace EpiDashboard.Gadgets.Charting
             {
                 Construct();
             }
-            catch (Exception e)
+            catch (Exception)
             {
 
 
@@ -437,7 +433,6 @@ namespace EpiDashboard.Gadgets.Charting
             {
                 default:
                     throw new Exception("Wrong marker type");
-                    break;
                 case 0:
                     series0.Marker = new ComponentArt.Win.DataVisualization.Common.Marker("Circle");
                     break;
@@ -1129,7 +1124,7 @@ namespace EpiDashboard.Gadgets.Charting
                     System.Threading.Thread.Sleep(1000);
                     RefreshResults();
                 }
-                catch (Exception e)
+                catch (Exception)
                 {
 
 

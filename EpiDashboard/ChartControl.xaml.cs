@@ -35,7 +35,7 @@ namespace EpiDashboard
         private Chart chart;        
         private int axisLabelMaxLength;
         private bool isBooleanWithNoStratas = false;        
-        private object syncLock = new object();
+        private new object syncLock = new object();
         private string chartTitle;
         private string legendTitle;
         private string xAxisLabel;
@@ -298,7 +298,7 @@ namespace EpiDashboard
             Common.SaveAsImage(pnlMain);
         }
 
-        void mnuCopy_Click(object sender, RoutedEventArgs e)
+        new void mnuCopy_Click(object sender, RoutedEventArgs e)
         {
             if (pnlMain.Children.Count > 0)
             {
@@ -310,17 +310,17 @@ namespace EpiDashboard
             }
         }
 
-        void mnuSendToBack_Click(object sender, RoutedEventArgs e)
+        new void mnuSendToBack_Click(object sender, RoutedEventArgs e)
         {
             SendToBack();
         }
 
-        void mnuRefresh_Click(object sender, RoutedEventArgs e)
+        new void mnuRefresh_Click(object sender, RoutedEventArgs e)
         {
             RefreshResults();
         }
 
-        void mnuClose_Click(object sender, RoutedEventArgs e)
+        new void mnuClose_Click(object sender, RoutedEventArgs e)
         {
             CloseGadget();
         }
@@ -685,7 +685,7 @@ namespace EpiDashboard
             return data;
         }
 
-        private void CheckAndSetPosition()
+        private new void CheckAndSetPosition()
         {
             double top = Canvas.GetTop(this);
             double left = Canvas.GetLeft(this);
@@ -703,7 +703,7 @@ namespace EpiDashboard
         /// <summary>
         /// Sends the gadget to the back of the canvas
         /// </summary>
-        private void SendToBack()
+        private new void SendToBack()
         {
             Canvas.SetZIndex(this, -1);
         }
@@ -2843,7 +2843,7 @@ namespace EpiDashboard
             RefreshResults();
         }
 
-        public bool DrawBorders { get; set; } 
+        public new bool DrawBorders { get; set; }
     }
 
     public class PieData

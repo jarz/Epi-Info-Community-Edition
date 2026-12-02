@@ -14,9 +14,9 @@ namespace EpiDashboard.Controls.Charting
 {
     public class ParetoChartBase : ChartBase
     {
-        public IChartSettings Settings { get; set; }
+        public new IChartSettings Settings { get; set; }
         public ParetoChartParameters ParetoChartParameters { get; set; }
-        public DashboardHelper DashboardHelper { get; set; }
+        public new DashboardHelper DashboardHelper { get; set; }
 
         new protected virtual void SetLegendItems()
         {

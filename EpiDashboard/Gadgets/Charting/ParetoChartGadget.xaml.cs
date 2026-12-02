@@ -48,7 +48,7 @@ namespace EpiDashboard.Gadgets.Charting
         #endregion //Constructors
 
         #region Delegates
-        private delegate void SetChartDataDelegate(List<XYParetoChartData> dataList);
+        private new delegate void SetChartDataDelegate(List<XYParetoChartData> dataList);
 
         #endregion //Delegates
 
@@ -615,11 +615,6 @@ namespace EpiDashboard.Gadgets.Charting
             string strataVar = string.Empty;
             string weightVar = string.Empty;
             string sort = string.Empty;
-            bool allValues = false;
-            bool showConfLimits = true;
-            bool showCumulativePercent = true;
-            bool includeMissing = false;
-
             double height = 600;
             double width = 800;
 

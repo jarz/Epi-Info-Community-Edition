@@ -65,7 +65,7 @@ namespace EpiDashboard
         private delegate void AddFreqGridDelegate(string strataVar, string value, string crosstabVar, string groupReference, DataTable table);
         private delegate void RenderFrequencyHeaderDelegate(string strataValue, string freqVar, DataColumnCollection columns);
         //private delegate void AddGridRowDelegate(string strataValue, int height);
-        protected delegate void AddGridFooterDelegate(string strataValue, int rowNumber, double[] totalRows);
+        protected new delegate void AddGridFooterDelegate(string strataValue, int rowNumber, double[] totalRows);
         private delegate void FillPercentsDelegate(Grid grid);
         private delegate void AddChiSquareDelegate(double tableChiSq, double tableChiSqDf, double tableChiSqP, double tableFisherP, string disclaimer, string value);
         private delegate void AddFisherDelegate(DataRow[] SortedRows, double tableFisherP, string value);
@@ -974,7 +974,7 @@ namespace EpiDashboard
                             }
                         }
                     }
-					catch (Exception crgex)
+					catch (Exception)
 					{
 
 					}
@@ -1549,7 +1549,7 @@ namespace EpiDashboard
                 {
                     twoByTwoPanel = new Controls.GadgetTwoByTwoPanel(yyVal, ynVal, nyVal, nnVal);
                 }
-                catch (DivideByZeroException ex)
+                catch (DivideByZeroException)
                 {
                     return;
                 }
@@ -2494,7 +2494,7 @@ namespace EpiDashboard
             {
                 tableFisherP = Epi.Statistics.SingleMxN.CalcFisher(SortedRows, false);
             }
-            catch (Exception except)
+            catch (Exception)
             {
                 tableFisherP = Double.NegativeInfinity;
             }
@@ -4372,9 +4372,6 @@ namespace EpiDashboard
                                 continue;
                             }
 
-                            string tableDataTagOpen = "<td>";
-                            string tableDataTagClose = "</td>";
-
                             if (columnNumber == 0)
                             {
                                 //htmlBuilder.AppendLine("<tr>");
@@ -4386,8 +4383,6 @@ namespace EpiDashboard
                             if (rowNumber == 0 && columnNumber < grid.ColumnDefinitions.Count - 1)
                           
                             {
-                                tableDataTagOpen = "<th>";
-                                tableDataTagClose = "</th>";
                                 if (columnNumber == 0)
                                 {
                                     writer.AddAttribute(HtmlTextWriterAttribute.Class,"NoBorders");
@@ -4522,9 +4517,6 @@ namespace EpiDashboard
                         {
                             int rowNumber = Grid.GetRow(control);
                             int columnNumber = Grid.GetColumn(control);
-
-                            string tableDataTagOpen = "<td>";
-                            string tableDataTagClose = "</td>";
 
                             if (columnNumber == 0)
                             {

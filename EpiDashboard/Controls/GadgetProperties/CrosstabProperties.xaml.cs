@@ -398,7 +398,7 @@ namespace EpiDashboard.Controls.GadgetProperties
 			{
 				checkCRG.IsChecked = Parameters.UseCRG;
 			}
-			catch (Exception crgex)
+			catch (Exception)
 			{
 
 			}

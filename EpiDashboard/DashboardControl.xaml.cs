@@ -1662,7 +1662,7 @@ namespace EpiDashboard
                 {
                     tblockDataSource.Text = DashboardHelper.View.Project.Name + "\\" + DashboardHelper.View.Name;
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     Epi.Windows.MsgBox.ShowError(SharedStrings.ERROR_CONNECT_DATA_SOURCE);
                     worker.CancelAsync();

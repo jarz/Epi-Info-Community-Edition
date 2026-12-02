@@ -362,7 +362,7 @@ namespace EpiDashboard
 			{
 				tableFisherP = Epi.Statistics.SingleMxN.CalcFisher(SortedRows, false);
 			}
-			catch (Exception e)
+			catch (Exception)
 			{
 				//
 			}
@@ -2011,9 +2011,6 @@ namespace EpiDashboard
                         if (dg.ItemsSource is DataView)
                         {
                             DataView dgItemSource = dg.ItemsSource as DataView;
-                            int dgtcindex = 0;
-                            
-
                                 if (dgItemSource is DataView)
                                 {
 

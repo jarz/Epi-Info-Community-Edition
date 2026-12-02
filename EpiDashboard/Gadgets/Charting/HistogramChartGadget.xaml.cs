@@ -1296,11 +1296,6 @@ namespace EpiDashboard.Gadgets.Charting
             string weightVar = string.Empty;
             string second_y_var = string.Empty;
             string sort = string.Empty;
-            bool allValues = false;
-            bool showConfLimits = true;
-            bool showCumulativePercent = true;
-            bool includeMissing = false;
-
             double step = 1;
             double.TryParse(chtParameters.Step.ToString(), out step);
 

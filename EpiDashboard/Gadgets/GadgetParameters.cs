@@ -87,17 +87,17 @@ namespace EpiDashboard
         /// <summary>
         /// Gets/sets the desired height of the gadget assuming no stratification
         /// </summary>
-        public double? Height { get; set; }
+        public new double? Height { get; set; }
 
         /// <summary>
         /// Gets/sets the desired width of the gadget assuming no stratification
         /// </summary>
-        public double? Width { get; set; }
+        public new double? Width { get; set; }
 
         /// <summary>
         /// Gets/sets the input variable list
         /// </summary>
-        public Dictionary<string, string> InputVariableList { get; set; }
+        public new Dictionary<string, string> InputVariableList { get; set; }
 
         /// <summary>
         /// Gets/sets the names of the main variables
@@ -112,7 +112,7 @@ namespace EpiDashboard
         /// <summary>
         /// Gets/sets the names of the column names to use in processing this gadget
         /// </summary>
-        public List<string> ColumnNames { get; set; }
+        public new List<string> ColumnNames { get; set; }
 
         /// <summary>
         /// Gets/sets the name of the crosstab variable
@@ -132,7 +132,7 @@ namespace EpiDashboard
         /// <summary>
         /// Gets/sets the list of strata variable names
         /// </summary>
-        public List<string> StrataVariableNames { get; set; }
+        public new List<string> StrataVariableNames { get; set; }
 
         /// <summary>
         /// Gets/sets whether or not to include missing values in the results and calculations
@@ -168,13 +168,13 @@ namespace EpiDashboard
         /// Gets/sets a custom filter to use for this gadget (warning: only applicable to certain methods)
         /// </summary>
         /// <remarks>Only applicable to certain methods</remarks>
-        public string CustomFilter { get; set; }
+        public new string CustomFilter { get; set; }
 
         /// <summary>
         /// Gets/sets a custom sort order to use for this gadget (warning: only applicable to certain methods)
         /// </summary>
         /// <remarks>Only applicable to certain methods</remarks>
-        public string CustomSortColumnName { get; set; }
+        public new string CustomSortColumnName { get; set; }
         #endregion // Public Properties
     }
 }

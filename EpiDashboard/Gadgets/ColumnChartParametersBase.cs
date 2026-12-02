@@ -61,7 +61,7 @@ namespace EpiDashboard
         public string XAxisStart { get; set; }
         public string XAxisEnd { get; set; }
         public object XAxisStep { get; set; }
-        public bool SortStringValues { get; set; }
+        public new bool SortStringValues { get; set; }
 
         #endregion  // Properties
 

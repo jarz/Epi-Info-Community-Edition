@@ -1092,7 +1092,7 @@ namespace EpiDashboard.Controls
                 if (rest.layers.Count > 0)
                     cbxmapfeature.SelectedIndex = 0;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 cbxmapfeature.DataContext = null;
                 System.Windows.Forms.MessageBox.Show("Invalid map server");

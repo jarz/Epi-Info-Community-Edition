@@ -92,7 +92,7 @@ namespace EpiDashboard.Dialogs
                 var Result = client.GetOrganization(Request);
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 IsValid = false;
             }

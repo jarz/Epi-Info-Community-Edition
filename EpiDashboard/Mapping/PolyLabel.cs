@@ -234,43 +234,6 @@ namespace EpiDashboard.Mapping
 
         public static void AddDebugGraphic(Cell c, GraphicsLayer graphicsLayer)
         {
-            return; // COMMENT OUT TO SHOW CELLS
-
-            if (graphicsLayer == null) return;
-
-            Graphic graphic = new Graphic();
-            ObservableCollection<ESRI.ArcGIS.Client.Geometry.PointCollection> rings = new ObservableCollection<ESRI.ArcGIS.Client.Geometry.PointCollection>();
-
-            ESRI.ArcGIS.Client.Geometry.PointCollection pointList = new ESRI.ArcGIS.Client.Geometry.PointCollection();
-            SpatialReference geoReference = new SpatialReference(4326);
-
-            pointList.Add(new MapPoint(c.X - c.Half, c.Y - c.Half, geoReference));
-            pointList.Add(new MapPoint(c.X - c.Half, c.Y + c.Half, geoReference));
-            pointList.Add(new MapPoint(c.X + c.Half, c.Y + c.Half, geoReference));
-            pointList.Add(new MapPoint(c.X + c.Half, c.Y - c.Half, geoReference));
-            pointList.Add(new MapPoint(c.X - c.Half, c.Y - c.Half, geoReference));
-
-            rings.Add(new ESRI.ArcGIS.Client.Geometry.PointCollection(pointList));
-
-            Color color = Colors.Black;
-            Brush fill = new SolidColorBrush(Colors.Transparent); 
-
-            ESRI.ArcGIS.Client.Symbols.SimpleFillSymbol symbol = new ESRI.ArcGIS.Client.Symbols.SimpleFillSymbol();
-
-            symbol.Fill = fill;
-            symbol.BorderBrush = new SolidColorBrush(Colors.Black);
-            symbol.BorderThickness = 1;
-
-            graphic.Symbol = symbol;
- 
-            Polygon polygon = new Polygon();
-            
-            polygon.SpatialReference = geoReference;
-            polygon.Rings.Add(pointList);
-
-            graphic.Geometry = polygon;
-
-            graphicsLayer.Graphics.Add(graphic);
         }
 
 

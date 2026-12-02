@@ -29,7 +29,7 @@ namespace EpiDashboard.Controls.GadgetProperties
 
         private byte _opacity = 240;
 
-        public byte Opacity
+        public new byte Opacity
         {
             get { return _opacity; }
             set { _opacity = value; }
@@ -728,10 +728,8 @@ namespace EpiDashboard.Controls.GadgetProperties
         /// </summary>
         private void CheckVariables()
         {
-            bool isDropDownList = false;
             bool isCommentLegal = false;
             bool isOptionField = false;
-            bool isRecoded = false;
 
             if (cmbField.SelectedItem != null && !string.IsNullOrEmpty(cmbField.SelectedItem.ToString()))
             {
@@ -741,7 +739,6 @@ namespace EpiDashboard.Controls.GadgetProperties
                     {
                         if (fieldRow["epifieldtype"] is TableBasedDropDownField || fieldRow["epifieldtype"] is YesNoField || fieldRow["epifieldtype"] is CheckBoxField)
                         {
-                            isDropDownList = true;
                             if (fieldRow["epifieldtype"] is DDLFieldOfCommentLegal)
                             {
                                 isCommentLegal = true;
@@ -755,17 +752,6 @@ namespace EpiDashboard.Controls.GadgetProperties
                     }
                 }
 
-                if (DashboardHelper.IsUserDefinedColumn(cmbField.SelectedItem.ToString()))
-                {
-                    List<IDashboardRule> associatedRules = DashboardHelper.Rules.GetRules(cmbField.SelectedItem.ToString());
-                    foreach (IDashboardRule rule in associatedRules)
-                    {
-                        if (rule is Rule_Recode)
-                        {
-                            isRecoded = true;
-                        }
-                    }
-                }
             }
 
             //if (isDropDownList || isRecoded)

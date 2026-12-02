@@ -992,8 +992,6 @@ namespace EpiDashboard
                 }
                 string weightVar = csfreqParameters.WeightVariableName;
                 string strataVar = string.Empty;
-                bool includeMissing = false;
-                
                 if (csfreqParameters.StrataVariableNames.Count > 0 && !String.IsNullOrEmpty(csfreqParameters.StrataVariableNames[0]))
                 {
                     strataVar = csfreqParameters.StrataVariableNames[0];

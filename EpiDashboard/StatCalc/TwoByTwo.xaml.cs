@@ -459,7 +459,7 @@ namespace EpiDashboard.StatCalc
                     this.currentSingleTableResults = singleTableResults;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -677,7 +677,7 @@ namespace EpiDashboard.StatCalc
                 {
                     results[6] = singleTableResults.OddsRatioEstimate.Value.ToString("F4");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }
@@ -685,7 +685,7 @@ namespace EpiDashboard.StatCalc
                 {
                     results[7] = singleTableResults.OddsRatioLower.Value.ToString("F4");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }
@@ -693,7 +693,7 @@ namespace EpiDashboard.StatCalc
                 {
                     results[8] = singleTableResults.OddsRatioUpper.Value.ToString("F4");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     //
                 }
@@ -722,7 +722,7 @@ namespace EpiDashboard.StatCalc
                 e.Result = results;
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

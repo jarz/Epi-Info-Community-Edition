@@ -804,7 +804,7 @@ namespace EpiDashboard.Controls.Charting
 
 
                     }
-                    catch (Exception ex) {
+                    catch (Exception) {
 
                         //var _dataList = this.Chart.DataSource;
                     //    if (ChartType == "HistogramChart")

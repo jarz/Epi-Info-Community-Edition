@@ -104,7 +104,7 @@ namespace EpiDashboard
         private delegate void AddFreqGridDelegate(string strataVar, string value);
         private delegate void RenderFrequencyHeaderDelegate(string strataValue, string freqVar, double observationCount);
         private new delegate void AddGridFooterDelegate(string strataValue, int rowNumber, int totalRows);
-		private new delegate void AddGridFooterDelegateD(string strataValue, int rowNumber, double totalRows);
+		private delegate void AddGridFooterDelegateD(string strataValue, int rowNumber, double totalRows);
 		#endregion // Delegates
 
 		#region Constructors

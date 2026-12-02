@@ -1358,8 +1358,6 @@ namespace EpiDashboard
                 }
                 string weightVar = cscrossParameters.WeightVariableName;
                 string strataVar = string.Empty;
-                bool includeMissing = false;
-
                 if (cscrossParameters.StrataVariableNames.Count > 0 && !String.IsNullOrEmpty(cscrossParameters.StrataVariableNames[0]))
                 {
                     strataVar = cscrossParameters.StrataVariableNames[0];

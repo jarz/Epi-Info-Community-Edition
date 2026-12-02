@@ -59,7 +59,7 @@ namespace EpiDashboard
         public string LineType { get; set; }
 
         public LineKind LineKind { get; set; }
-        public LineKind Y2LineKind { get; set; }
+        public new LineKind Y2LineKind { get; set; }
         public double LineThickness { get; set; }
 
         public string LagTime { get; set; }

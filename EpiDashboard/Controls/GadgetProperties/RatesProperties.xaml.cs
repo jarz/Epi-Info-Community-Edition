@@ -194,10 +194,8 @@ namespace EpiDashboard.Controls.GadgetProperties
             Parameters.GadgetTitle = txtTitle.Text;
             Parameters.GadgetDescription = txtDesc.Text;
 
-            double height = 5000;
             double width = 0;
             int maxrows = 0;
-            int maxColumnLength = 0;
 
             bool success = double.TryParse(txtMaxWidth.Text, out width);
             if (success)

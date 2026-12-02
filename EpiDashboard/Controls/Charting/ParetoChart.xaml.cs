@@ -432,7 +432,6 @@ namespace EpiDashboard.Controls.Charting
 
         private void xyChart_DataStructureCreated(object sender, EventArgs e)
         {
-            string sName = "";
                 NumericCoordinates nc = new NumericCoordinates() { From = 0, To = 1, Step = 0.1 };
                 y2AxisCoordinates.Coordinates = nc;
 

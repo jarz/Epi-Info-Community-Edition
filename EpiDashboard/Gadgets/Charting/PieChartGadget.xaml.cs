@@ -756,11 +756,6 @@ namespace EpiDashboard.Gadgets.Charting
             string weightVar = string.Empty;
             string crosstabVar = string.Empty;
             string sort = string.Empty;
-            bool allValues = false;
-            bool showConfLimits = true;
-            bool showCumulativePercent = true;
-            bool includeMissing = false;
-
             double height = 600;
             double width = 800;
 

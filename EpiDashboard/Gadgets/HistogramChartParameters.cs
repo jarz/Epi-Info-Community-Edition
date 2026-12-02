@@ -19,7 +19,7 @@ namespace EpiDashboard
         public CompositionKind Composition { get; set; }
         public Orientation Orientation { get; set; }
         public BarKind BarKind { get; set; }
-        public string ChartStrataTitle { get; set; }
+        public new string ChartStrataTitle { get; set; }
 
         public int Step { get; set; }
         public string Interval { get; set; }

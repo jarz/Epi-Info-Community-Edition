@@ -386,7 +386,7 @@ namespace EpiDashboard.Mapping
                                                 break;
                                             }
                                         }
-                                        catch (Exception ex)
+                                        catch (Exception)
                                         {
                                             pointInGraphic = false;
                                         }
@@ -397,7 +397,7 @@ namespace EpiDashboard.Mapping
                             graphicsToBeAdded.Add(graphic);
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         graphicValue = Double.PositiveInfinity;
                     }
@@ -429,7 +429,7 @@ namespace EpiDashboard.Mapping
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }

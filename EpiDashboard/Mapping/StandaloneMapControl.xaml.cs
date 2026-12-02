@@ -879,7 +879,7 @@ namespace EpiDashboard.Mapping
                         {
                             dashboardHelper.PopulateDataSet();
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             Epi.Windows.MsgBox.ShowInformation("Query is not valid. Please try again.");
                             return dashboardHelper;
@@ -1379,7 +1379,7 @@ namespace EpiDashboard.Mapping
                 HttpWebResponse resp = (HttpWebResponse)req.GetResponse();
                 retval = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
             return retval;

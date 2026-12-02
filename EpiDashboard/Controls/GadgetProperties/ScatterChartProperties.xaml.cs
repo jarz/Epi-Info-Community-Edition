@@ -29,7 +29,7 @@ namespace EpiDashboard.Controls.GadgetProperties
 
         private byte _opacity = 240;
 
-        public byte Opacity
+        public new byte Opacity
         {
             get { return _opacity; }
             set { _opacity = value; }
@@ -426,45 +426,6 @@ namespace EpiDashboard.Controls.GadgetProperties
         /// </summary>
         private void CheckVariables()
         {
-            bool isDropDownList = false;
-            bool isCommentLegal = false;
-            bool isOptionField = false;
-            bool isRecoded = false;
-
-            if (cmbField.SelectedItem != null && !string.IsNullOrEmpty(cmbField.SelectedItem.ToString()))
-            {
-                foreach (DataRow fieldRow in DashboardHelper.FieldTable.Rows)
-                {
-                    if (fieldRow["columnname"].Equals(cmbField.SelectedItem.ToString()))
-                    {
-                        if (fieldRow["epifieldtype"] is TableBasedDropDownField || fieldRow["epifieldtype"] is YesNoField || fieldRow["epifieldtype"] is CheckBoxField)
-                        {
-                            isDropDownList = true;
-                            if (fieldRow["epifieldtype"] is DDLFieldOfCommentLegal)
-                            {
-                                isCommentLegal = true;
-                            }
-                        }
-                        else if (fieldRow["epifieldtype"] is OptionField)
-                        {
-                            isOptionField = true;
-                        }
-                        break;
-                    }
-                }
-
-                if (DashboardHelper.IsUserDefinedColumn(cmbField.SelectedItem.ToString()))
-                {
-                    List<IDashboardRule> associatedRules = DashboardHelper.Rules.GetRules(cmbField.SelectedItem.ToString());
-                    foreach (IDashboardRule rule in associatedRules)
-                    {
-                        if (rule is Rule_Recode)
-                        {
-                            isRecoded = true;
-                        }
-                    }
-                }
-            }
         }
 
 

@@ -49,7 +49,7 @@ namespace EpiDashboard.Mapping
         private System.Xml.XmlElement currentElement;
 
         private byte opacity;
-        public byte Opacity
+        public new byte Opacity
         {
             get { return opacity; }
             set { opacity = value; }

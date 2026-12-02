@@ -458,7 +458,7 @@ namespace EpiDashboard.Mapping
                                                 break;
                                             }
                                         }
-                                        catch (Exception ex)
+                                        catch (Exception)
                                         {
                                             pointInGraphic = false;
                                         }
@@ -469,7 +469,7 @@ namespace EpiDashboard.Mapping
                         }
 
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         graphicValue = Double.PositiveInfinity;
                     }
@@ -550,7 +550,7 @@ namespace EpiDashboard.Mapping
 
                 LegendStackPanel.Children.Add(legendList);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }

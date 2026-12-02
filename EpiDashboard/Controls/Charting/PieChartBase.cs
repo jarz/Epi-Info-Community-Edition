@@ -14,9 +14,9 @@ namespace EpiDashboard.Controls.Charting
 {
     public class PieChartBase : ChartBase
     {
-        public IChartSettings Settings { get; set; }
+        public new IChartSettings Settings { get; set; }
         public PieChartParameters PieChartParameters { get; set; }
-        public DashboardHelper DashboardHelper { get; set; }
+        public new DashboardHelper DashboardHelper { get; set; }
 
         new protected virtual void SetLegendItems()
         {
@@ -28,8 +28,6 @@ namespace EpiDashboard.Controls.Charting
             }
 
             if (xyChart == null) throw new ApplicationException();
-
-            string sName = "";
 
             //if (AreaChartParameters.StrataVariableNames.Count > 0)
             //{

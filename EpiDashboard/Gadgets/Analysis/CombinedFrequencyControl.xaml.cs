@@ -950,19 +950,19 @@ namespace EpiDashboard
 						double proportion = (double)drv.Row[DashboardSharedStrings.COL_HEADER_PERCENT];
 						drv.Row[2] = Math.Round(100.0 * proportion, 2);
 					}
-					catch (InvalidCastException excep) { continue; }
+					catch (InvalidCastException) { continue; }
 					try
 					{
 						double llccll = (double)drv.Row["LCL"];
 						drv.Row[3] = Math.Round(100.0 * llccll, 2);
 					}
-					catch (InvalidCastException excep) { }
+					catch (InvalidCastException) { }
 					try
 					{
 						double uuccll = (double)drv.Row["UCL"];
 						drv.Row[4] = Math.Round(100.0 * uuccll, 2);
 					}
-					catch (InvalidCastException excep) { }
+					catch (InvalidCastException) { }
 				}
 				htmlBuilder.AppendLine(Common.ConvertDataViewToHtmlString(sddv as DataView, useAlternatingColors));
 

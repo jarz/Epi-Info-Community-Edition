@@ -16,13 +16,13 @@ namespace EpiDashboard.Gadgets.Charting
 {
     public class HistogramChartGadgetBase : ChartGadgetBase
     {
-        public Controls.Charting.IChart SelectedChart { get; set; }
+        public new Controls.Charting.IChart SelectedChart { get; set; }
 
-        protected object syncLockData = new object();
+        protected new object syncLockData = new object();
 
-        protected delegate void SetChartDataDelegate(List<XYColumnChartData> dataList, Strata strata);
+        protected new delegate void SetChartDataDelegate(List<XYColumnChartData> dataList, Strata strata);
 
-        protected virtual void SetChartData(List<XYColumnChartData> dataList, Strata strata)
+        protected new virtual void SetChartData(List<XYColumnChartData> dataList, Strata strata)
         {
         }
 

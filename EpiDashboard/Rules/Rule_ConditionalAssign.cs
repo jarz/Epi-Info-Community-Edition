@@ -464,7 +464,7 @@ namespace EpiDashboard.Rules
                     {
                         assignRow[destinationColumnName] = methodAssignValue;
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         assigned = true;
                         break;

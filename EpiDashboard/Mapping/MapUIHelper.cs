@@ -27,11 +27,6 @@ namespace EpiDashboard.Mapping
 
             var minTime = DateTime.MaxValue;
             var maxTime = DateTime.MinValue;
-            var minX = double.MaxValue;
-            var maxX = double.MinValue;
-            var minY = double.MaxValue;
-            var maxY = double.MinValue;
-
             if (data != null)
             {
                 foreach (DataRow row in data.Rows)

@@ -314,7 +314,6 @@ namespace EpiDashboard
 
 		private void SetChartData(List<XYChartData> dataList, List<int> treatmentStartIndexes, List<string> treatmentNames)
 		{
-			int serieses = 0;
 			for (int s = xyChart.DataSeries.Count - 1; s > 0; s--)
 			{
 				xyChart.DataSeries.Remove(xyChart.DataSeries[s]);
@@ -342,7 +341,7 @@ namespace EpiDashboard
 						xyChart.DataSeries.Add(series);
 					}
 				}
-				catch (Exception e)
+				catch (Exception)
 				{
 
 				}
@@ -568,9 +567,6 @@ namespace EpiDashboard
 							DataView dv = new DataView(dattab);
 
 							List<XYChartData> dataList = new List<XYChartData>();
-
-							NumericDataValue minValue = null;
-							NumericDataValue maxValue = null;
 
 							foreach (DataRowView drv in dv)
 							{
@@ -1787,26 +1783,6 @@ namespace EpiDashboard
 
 		private void xyChart_DataStructureCreated(object sender, EventArgs e)
 		{
-			return;
-			ScatterChartParameters chtParameters = (ScatterChartParameters)Parameters;
-			string sName = "";
-
-			if (chtParameters.StrataVariableNames.Count > 0)
-			{
-				foreach (ComponentArt.Win.DataVisualization.Charting.Series s0 in xyChart.DataSeries)
-				{
-					sName = s0.Label.Split('.')[1];
-					if (chtParameters.ShowLegendVarNames == false)
-					{
-						int index = sName.IndexOf(" = ");
-						s0.Label = sName.Substring(index + 3);
-					}
-					else
-					{
-						s0.Label = sName;
-					}
-				}
-			}
 		}
 	}
 }

@@ -436,7 +436,7 @@ namespace EpiDashboard.Mapping
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
             }
         }
