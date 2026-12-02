@@ -26,8 +26,6 @@ namespace Epi.Data.SQLite
     public abstract class OleDbDatabase : DbDriverBase
     {
         private bool isBulkOperation;
-        private DataTable schemaCols;
-
         #region Constructor
 
         /// <summary>

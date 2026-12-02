@@ -15,7 +15,6 @@ namespace Epi.Data.REDCap
 {
 	public class RedcapApi : IRedcap
 	{
-		private static string _token;
 		private static Uri _uri;
 
 		public RedcapApi(string redcapApiUrl)
