@@ -8,6 +8,7 @@ namespace Tests
     public class CreateMapImage
     {
         [TestMethod]
+        [Ignore("This legacy WPF smoke test opens a modal dialog when map loading fails and has no success assertion.")]
         public void Create()
         {
             var repositoryDirectory = new DirectoryInfo(Path.GetDirectoryName(typeof(CreateMapImage).Assembly.Location));
