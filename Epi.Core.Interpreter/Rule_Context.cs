@@ -124,7 +124,7 @@ namespace Epi.Core.AnalysisInterpreter
             CommandToAssemblyMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
             DLLClassList = new Dictionary<string, IDLLClass>();
 
-            foreach (string s in System.Configuration.ConfigurationSettings.AppSettings)
+            foreach (string s in System.Configuration.ConfigurationManager.AppSettings)
             {
                 switch (s.ToUpperInvariant())
                 {
@@ -141,7 +141,7 @@ namespace Epi.Core.AnalysisInterpreter
                     case "COMPLEXSAMPLEFREQUENCY":
                     case "KAPLANMEIERSURVIVAL":
                     case "COXPROPORTIONALHAZARDS":
-                        string StatisticsAssembly = System.Configuration.ConfigurationSettings.AppSettings[s].ToString();
+                        string StatisticsAssembly = System.Configuration.ConfigurationManager.AppSettings[s].ToString();
                         if (! StatisticModuleList.ContainsKey(StatisticsAssembly))
                         {
                             System.Reflection.Assembly a = System.Reflection.Assembly.Load(StatisticsAssembly);
