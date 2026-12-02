@@ -1901,7 +1901,7 @@ namespace EpiDashboard
 
                 string word = kvp.Key;
 
-                FormattedText atoz = new FormattedText(word, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Georgia"), fontSize, Brushes.Black);
+                FormattedText atoz = new FormattedText(word, System.Globalization.CultureInfo.CurrentCulture, FlowDirection.LeftToRight, new Typeface("Georgia"), fontSize, Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip);
                 Random rnd = new Random();
                 bool intersects = true;
                 GeometryDrawing geoDrawing = new GeometryDrawing();

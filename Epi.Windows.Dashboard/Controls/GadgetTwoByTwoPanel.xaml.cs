@@ -443,7 +443,7 @@ namespace Epi.WPF.Dashboard.Controls
                 tblock.Text = tblockExposure.Text;
 
                 Typeface typeFace = new Typeface(new FontFamily("Global User Interface"), tblockExposure.FontStyle, tblockExposure.FontWeight, tblockExposure.FontStretch);
-                FormattedText ftxt = new FormattedText(tblockExposure.Text, System.Globalization.CultureInfo.CurrentCulture, System.Windows.FlowDirection.LeftToRight, typeFace, tblockExposure.FontSize, Brushes.Black);
+                FormattedText ftxt = new FormattedText(tblockExposure.Text, System.Globalization.CultureInfo.CurrentCulture, System.Windows.FlowDirection.LeftToRight, typeFace, tblockExposure.FontSize, Brushes.Black, VisualTreeHelper.GetDpi(this).PixelsPerDip);
 
                 rotate.Angle = 0;
                 double actualCanvasHeight = exposureCanvas.Height;
