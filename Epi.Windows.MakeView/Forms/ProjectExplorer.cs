@@ -37,7 +37,6 @@ namespace Epi.Windows.MakeView.Forms
     {
         #region Fields
         private TreeNode rightClickedNode;
-        private TreeNode leftClickedNode;
         private TreeNode fieldsNode;
         private PageNode draggedPageNode;
         private TemplateNode draggedTemplateNode;

@@ -62,7 +62,6 @@ namespace Epi.Windows.MakeView.Forms
         private string OrganizationName = "";
         private DateTime StartDate;
         private DateTime CloseDate;
-        private bool IsSingleResponse;
         private bool IsDraftMode;
         private bool IsEWEDraftMode;
         private string IntroductionText;
