@@ -1148,8 +1148,6 @@ namespace Epi.Windows.Enter
         }
         #endregion
 
-        private Dictionary<int, object> repeatableFields;
-        private Epi.Collections.NamedObjectCollection<IDataField> dataFields;
         public bool hasRepeatableFields = false;
 
         /// <summary>

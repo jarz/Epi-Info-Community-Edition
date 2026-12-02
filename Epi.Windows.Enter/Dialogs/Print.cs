@@ -15,8 +15,6 @@ namespace Epi.Windows.Enter.Dialogs
 {
 	public partial class Print: Form
 	{
-        int fromRecord;
-        int toRecord;
         int _recordStart, _recordEnd, _pageNumberStart, _pageNumberEnd;      
 
 		public Print()
