@@ -26,14 +26,11 @@ namespace Epi.Enter.Forms
         {
         #region Private Members
         private bool isBatchImport = false; // currently unused
-        private Project sourceProject;
         //private View sourceView;
         private Project destinationProject;
         private View destinationView;
-        private IDbDriver sourceProjectDataDriver;
         private IDbDriver destinationProjectDataDriver;
         private Configuration config;
-        private int lastRecordId;
         private BackgroundWorker importWorker;
         private BackgroundWorker requestWorker;
         private static object syncLock = new object();
@@ -51,7 +48,6 @@ namespace Epi.Enter.Forms
         private Dictionary<string, Dictionary<string, WebFieldData>> _webFieldDataList;
         private bool IsDraftMode;
         private int SurveyStatus;
-        private int DownLoadType;
         private int UserId;
         #endregion // Private Members
 
