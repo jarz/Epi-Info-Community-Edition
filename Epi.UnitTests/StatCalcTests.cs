@@ -79,5 +79,15 @@ namespace Epi.UnitTests
 
             Assert.AreEqual(1.0, calculator.PfromF(0, 1, 10), 0.000001);
         }
+
+        [TestMethod]
+        public void EpiWeekHandlesNullableDates()
+        {
+            var calculator = new EpiWeek();
+
+            Assert.AreEqual(0, calculator.GetEpiWeek(null));
+            Assert.AreEqual(1, calculator.GetEpiWeek(new DateTime(2020, 1, 1)));
+            Assert.AreEqual("2020:01", calculator.GetEpiYearWeek(new DateTime(2020, 1, 1)));
+        }
     }
 }

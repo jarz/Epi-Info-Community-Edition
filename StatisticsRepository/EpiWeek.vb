@@ -2,7 +2,7 @@
     ' Program code and logic by David Nitschke
     ' Updated by Erik Knudsen
 
-    Private Function GetMMWRStart(dteDateIn As Date)
+    Private Function GetMMWRStart(dteDateIn As Date) As Date
 
         '   GetMMWRStart returns the date of the start of the MMWR year closest to Jan 01
         '   of the year passed in.  It finds 01/01/yyyy first then moves forward or back
@@ -43,15 +43,9 @@
         Dim strYear As String
         Dim dteQDate As Date
         Dim dteQAccept As Date
-        Dim dteWkStart As Date
-        Dim dteWkEnd As Date
         Dim dteEndOfQYr As Date
         Dim intMmwrWk As Integer
-        Dim intMmwrNow As Integer
-        Dim intMmwrMax As Integer
         Dim intEndOfYrDay As Integer
-
-        dteQDate = InputDate
 
         ' The following lines of code make sure that if a NULL (blank) date is passed into this function
         ' from Epi Info, that we don't cause an error to appear in Epi Info. Instead, we return a null
@@ -61,6 +55,7 @@
             Exit Function
         End If
 
+        dteQDate = InputDate.Value
         dteQAccept = dteQDate
 
         ' get the year
@@ -91,7 +86,7 @@
         If dteStart > dteQAccept Then
             dteStart = GetMMWRStart(CDate("01/01/" & CStr(lngYear - 1)))
         End If
-        intMmwrWk = 1 + DateDiff("w", dteStart, dteQAccept)
+        intMmwrWk = CInt(1 + DateDiff("w", dteStart, dteQAccept))
         strAnswer = CStr(intMmwrWk)
         If Len(strAnswer) < 2 Then strAnswer = "0" & strAnswer
 
@@ -100,14 +95,11 @@
 
 
 
-    Function GetEpiYearWeek(InputDate As Nullable(Of Date))
+    Function GetEpiYearWeek(InputDate As Nullable(Of Date)) As String
         Dim strAnswer As String
-        Dim dteStart As Date
         Dim lngYear As Long
         Dim strYear As String
         Dim dteQDate As Date
-        Dim dteQAccept As Date
-        Dim intMmwrWk As Integer
 
         ' The following lines of code make sure that if a NULL (blank) date is passed into this function
         ' from Epi Info, that we don't cause an error to appear in Epi Info. Instead, we return a null
@@ -117,9 +109,9 @@
             Exit Function
         End If
 
-        dteQDate = InputDate
+        dteQDate = InputDate.Value
 
-        strAnswer = GetEpiWeek(dteQDate)
+        strAnswer = CStr(GetEpiWeek(dteQDate))
 
         lngYear = Year(dteQDate)
         strYear = CStr(lngYear)
