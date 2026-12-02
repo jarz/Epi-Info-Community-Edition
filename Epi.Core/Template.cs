@@ -15,10 +15,6 @@ namespace Epi
 {
     public class Template
     {
-        ICommandContext context = null;
-        IMetadataProvider metadata = null;
-        View view = null;
-        Page page = null;
         String templatesPath = string.Empty;
 
         public Template()
