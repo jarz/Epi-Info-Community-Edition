@@ -1,5 +1,5 @@
 ﻿Public Class Strat2x2
-    Function ComputeOddsRatio(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double)
+    Function ComputeOddsRatio(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double) As Object
         Dim ComputedOR As Double
         Dim numerator As Double
         Dim denominator As Double
@@ -14,7 +14,7 @@
         Return ComputedOR
     End Function
 
-    Function ZSElnOR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double)
+    Function ZSElnOR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double) As Object
         Dim SElnOR As Double
         Dim p1 As Double
         Dim p2 As Double
@@ -36,7 +36,7 @@
         Return ZSElnOR
     End Function
 
-    Function ComputedRR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double)
+    Function ComputedRR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double) As Object
         Dim RR As Double
         Dim numerator As Double
         Dim denominator As Double
@@ -49,7 +49,7 @@
         Return RR
     End Function
 
-    Function ZSElnRR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double)
+    Function ZSElnRR(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double) As Object
         Dim SElnRR As Double
         Dim numerator As Double
         Dim denom1 As Double
@@ -67,7 +67,7 @@
         Return ZSElnRR
     End Function
 
-    Function ucestimaten(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double)
+    Function ucestimaten(ByVal a() As Double, ByVal b() As Double, ByVal c() As Double, ByVal d() As Double) As Object
         Dim Tables As Integer
         Tables = UBound(a)
         Dim M1(Tables) As Integer
@@ -236,46 +236,49 @@
         Return ucestimaten
     End Function
 
-    Function choosey(ByVal chooa As Double, ByVal choob As Double)
+    Function choosey(ByVal chooa As Double, ByVal choob As Double) As Object
         Dim ccccc As Integer
+        Dim result As Double
         ccccc = CInt(chooa - choob)
         If choob < chooa / 2 Then choob = ccccc
-        choosey = CDbl(1)
+        result = CDbl(1)
         For i = choob + 1 To chooa
-            choosey = (choosey * i) / (chooa - (i - 1))
+            result = (result * i) / (chooa - (i - 1))
         Next i
-        Return choosey
+        Return result
     End Function
 
-    Function chooseyforlep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double)
+    Function chooseyforlep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double) As Object
         Dim ccccc As Integer
-        chooseyforlep = CDbl(1.0)
+        Dim result As Double
+        result = CDbl(1.0)
         ccccc = CInt(chooa - choob)
         Dim oldchoob As Integer
         oldchoob = CInt(choob)
         If choob < chooa / 2 Then choob = ccccc
         For i = choob + 1 To chooa
-            chooseyforlep = (chooseyforlep * i) / (chooa - (i - 1)) * ppp
+            result = (result * i) / (chooa - (i - 1)) * ppp
         Next i
-        chooseyforlep = chooseyforlep * (1 - ppp) ^ (chooa - oldchoob)
+        result = result * (1 - ppp) ^ (chooa - oldchoob)
         If oldchoob = choob Then
-            chooseyforlep = chooseyforlep * ppp ^ (choob - (chooa - choob))
+            result = result * ppp ^ (choob - (chooa - choob))
         End If
-        Return chooseyforlep
+        Return result
     End Function
 
-    Function chooseyforgep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double)
+    Function chooseyforgep(ByVal chooa As Double, ByVal choob As Double, ByVal ppp As Double) As Object
         Dim ccccc As Integer
-        chooseyforgep = ppp ^ choob * (1 - ppp) ^ (chooa - choob)
+        Dim result As Double
+        result = ppp ^ choob * (1 - ppp) ^ (chooa - choob)
         ccccc = CInt(chooa - choob)
         If choob < chooa / 2 Then choob = ccccc
         For i = choob + 1 To chooa
-            chooseyforgep = (chooseyforgep * i) / (chooa - (i - 1))
+            result = (result * i) / (chooa - (i - 1))
         Next i
-        Return chooseyforgep
+        Return result
     End Function
 
-    Function chooseyforbeta(ByVal chooa As Double, ByVal choob As Double, ByVal p As Double, ByVal j As Integer)
+    Function chooseyforbeta(ByVal chooa As Double, ByVal choob As Double, ByVal p As Double, ByVal j As Integer) As Object
         Dim q As Double
         q = 1 - p
         Dim pPow As Integer
@@ -343,7 +346,7 @@
         Return choosey
     End Function
 
-    Function exactorln(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double)
+    Function exactorln(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double) As Object
         Dim Tables As Integer
         Tables = UBound(aas)
         Dim M1(Tables) As Double
@@ -510,7 +513,7 @@
         Return exactorln
     End Function
 
-    Function exactorun(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double, ByRef minimum As Double)
+    Function exactorun(ByVal aas() As Double, ByVal bbs() As Double, ByVal ccs() As Double, ByVal dds() As Double, ByRef minimum As Double) As Object
         Dim Tables As Integer
         Tables = UBound(aas)
         Dim M1(Tables) As Double
@@ -734,19 +737,19 @@
         Return section1(1)
     End Function
 
-    Function pForChisq(ByVal X2Val As Double)
+    Function pForChisq(ByVal X2Val As Double) As Object
         Dim pval As Double
         pval = dist1.PfromX2(X2Val, 1)
         Return pval
     End Function
 
-    Function pForChisq(ByVal X2Val As Double, ByVal df As Double)
+    Function pForChisq(ByVal X2Val As Double, ByVal df As Double) As Object
         Dim pval As Double
         pval = dist1.PfromX2(X2Val, df)
         Return pval
     End Function
 
-    Function binpdf(ByVal n As Integer, ByVal x As Integer, ByVal p As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double, ByRef ptt As Double, ByRef lcl As Integer, ByRef ucl As Integer)
+    Function binpdf(ByVal n As Integer, ByVal x As Integer, ByVal p As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double, ByRef ptt As Double, ByRef lcl As Integer, ByRef ucl As Integer) As Object
         binpdf = Nothing
         ltp = 0.0
         lep = 0.0
@@ -823,7 +826,7 @@
         End If
     End Function
 
-    Function poipdf(ByVal x As Integer, ByVal lambda As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double)
+    Function poipdf(ByVal x As Integer, ByVal lambda As Double, ByRef ltp As Double, ByRef lep As Double, ByRef eqp As Double, ByRef gep As Double, ByRef gtp As Double) As Object
         poipdf = Nothing
         Dim denominator As Double
         ltp = 0.0
@@ -859,7 +862,7 @@
         gtp = 1 - lep
     End Function
 
-    Function newribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer)
+    Function newribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer) As Object
         Dim functionvalue As Double
         Dim aa As Double
         Dim bb As Double
@@ -886,7 +889,7 @@
         Return functionvalue
     End Function
 
-    Function ribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer)
+    Function ribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer) As Object
         Dim functionvalue As Double
         Dim aa As Double
         Dim bb As Double
@@ -913,7 +916,7 @@
         Return functionvalue
     End Function
 
-    Function ribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer, UseChoosey As Boolean)
+    Function ribetafunction(ByVal p As Double, ByVal alpha As Integer, ByVal beta As Integer, UseChoosey As Boolean) As Object
         Dim functionvalue As Double
         Dim functionadd As Double
         functionvalue = 0.0
