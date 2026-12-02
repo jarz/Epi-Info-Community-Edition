@@ -8,7 +8,6 @@ namespace Epi.Core.EnterInterpreter.Rules
 {
     public partial class Rule_STRLEN : EnterRule
     {
-        object _result = null;
         object _fullString = null;
         object _startIndex = 0;
         object _length = 0;

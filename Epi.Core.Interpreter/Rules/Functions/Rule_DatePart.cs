@@ -15,8 +15,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
         private List<AnalysisRule> ParameterList = new List<AnalysisRule>();
 
-        private AnalysisRule functionCall = null;
-        private Rule_FunctionParameterList ParamList = null;
         private FunctionUtils.DateInterval currentInterval;
         #endregion
         #region Constructors
@@ -26,20 +24,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             currentInterval = interval;
 
             this.ParameterList = AnalysisRule.GetFunctionParameters(pContext, pToken);
-            /*
-            NonterminalToken T = (NonterminalToken)pToken.Tokens[0];
-            string type = pToken.Rule.Lhs.ToString();
-            switch (type)
-            {
-                case "<FunctionParameterList>":
-                    this.ParamList = new Rule_FunctionParameterList(pContext, T);
-                    break;
-                case "<FunctionCall>":
-                    this.functionCall = new Rule_FunctionCall(pContext, T);
-                    break;
-                default:
-                    break;
-            }*/
         }
         #endregion
         #region Public Methods

@@ -8,7 +8,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 {
     public partial class Rule_STRLEN : AnalysisRule
     {
-        object _result = null;
         object _fullString = null;
         object _startIndex = 0;
         object _length = 0;

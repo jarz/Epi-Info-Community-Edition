@@ -471,8 +471,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     /// </summary>
     public partial class Rule_MultipleFunctionParameterList : AnalysisRule
     {
-        private AnalysisRule Expression = null;
-        private AnalysisRule nonEmptyList = null;
         #region Constructors
         public Rule_MultipleFunctionParameterList(Rule_Context pContext, NonterminalToken pToken, Stack<AnalysisRule> pList) : base(pContext)
         {
@@ -480,13 +478,9 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
             NonterminalToken nonEmptyToken = (NonterminalToken)pToken.Tokens[0];
             NonterminalToken ExpressionToken = (NonterminalToken)pToken.Tokens[2];
-           // nonEmptyList = new Rule_NonEmptyFunctionParameterList(pContext, nonEmptyToken, pList);
-            //this.Expression = new Rule_Expression(pContext, ExpressionToken);
 
             pList.Push(AnalysisRule.BuildStatments(pContext, nonEmptyToken));
             pList.Push(AnalysisRule.BuildStatments(pContext, ExpressionToken));
-
-            //pList.Push(this.Expression);
         }
         #endregion
         #region Public Methods
@@ -498,10 +492,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
         public override object Execute()
         {
             object result = null;
-
-            //nonEmptyList.Execute();
-
-            //result = Expression.Execute();
 
             return result;
         }

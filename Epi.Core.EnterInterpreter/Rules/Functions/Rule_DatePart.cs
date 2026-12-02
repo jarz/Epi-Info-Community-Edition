@@ -15,8 +15,6 @@ namespace Epi.Core.EnterInterpreter.Rules
 
         private List<EnterRule> ParameterList = new List<EnterRule>();
 
-        private EnterRule functionCall = null;
-        private Rule_FunctionParameterList ParamList = null;
         private FunctionUtils.DateInterval currentInterval;
         #endregion
         #region Constructors
@@ -28,20 +26,6 @@ namespace Epi.Core.EnterInterpreter.Rules
             this.ParameterList = EnterRule.GetFunctionParameters(pContext, pToken);
             AddCommandVariableCheckValue(ParameterList, "datapart");
             
-            /*
-            NonterminalToken T = (NonterminalToken)pToken.Tokens[0];
-            string type = pToken.Rule.Lhs.ToString();
-            switch (type)
-            {
-                case "<FunctionParameterList>":
-                    this.ParamList = new Rule_FunctionParameterList(pContext, T);
-                    break;
-                case "<FunctionCall>":
-                    this.functionCall = new Rule_FunctionCall(pContext, T);
-                    break;
-                default:
-                    break;
-            }*/
         }
         #endregion
         #region Public Methods
