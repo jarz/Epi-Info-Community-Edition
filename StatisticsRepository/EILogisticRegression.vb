@@ -715,7 +715,6 @@ Option Compare Text
     Private Sub CreateSettingsFromContext()
 
         Dim i As Integer
-        Dim j As Integer
         '   Set default values
 
         Dim dist As New statlib
@@ -1315,7 +1314,6 @@ ErrorhandlEr:
 
         'Statistical variables
         Dim IthLikelihood As Double
-        Dim LogLikelihood As Double
         'Dim ithcontribution As Double
         Dim likelihood As Double
 
@@ -1441,7 +1439,6 @@ NoContrast:
 
 		Dim ldblIthLikelihood As Double
 		Dim ldblIthContribution As Double
-		Dim ithcontribution As Double
 		Dim ldblweight As Double
 
 		Dim i As Integer
@@ -1499,7 +1496,6 @@ NoContrast:
 
 		Dim ldblIthLikelihood As Double
 		Dim ldblIthContribution As Double
-		Dim ithcontribution As Double
 		Dim ldblweight As Double
 
 		Dim ysubi As Double
@@ -1617,7 +1613,6 @@ NoContrast:
 	'Likelihood Callback
 	Private Sub mMatrixlikelihood_CalcLikelihood(ByRef lintOffset As Integer, ByRef ldblA As System.Array, ByRef ldblaB As System.Array, ByRef ldblaJacobian As System.Array, ByRef ldblaF As System.Array, ByRef nRows As Integer, ByRef likelihood As Double, ByRef strError As String, ByRef booStartAtZero As Boolean) Handles mMatrixlikelihood.CalcLikelihood
 		Dim i As Integer
-		Dim k As Boolean
 
 		'for the constant term
 		Dim ncases As Double
@@ -1690,7 +1685,6 @@ NoContrast:
 	'Likelihood Callback
 	Private Sub mMatrixlikelihood_CalcLikelihoodLB(ByRef lintOffset As Integer, ByRef ldblA As Array, ByRef ldblaB As Array, ByRef ldblaJacobian As Array, ByRef ldblaF As Array, ByRef nRows As Integer, ByRef likelihood As Double, ByRef strError As String, ByRef booStartAtZero As Boolean) Handles mMatrixlikelihood.CalcLikelihoodLB
 		Dim i As Integer
-		Dim k As Boolean
 
 		'for the constant term
 		Dim ncases As Double

@@ -492,7 +492,6 @@ ERROR_PROC:
 
     Private Sub CreateSettings(ByVal inputVariableList As Dictionary(Of String, String))
 
-        Dim j As Integer
         '   Set default values
 
         Dim dist As New statlib
@@ -954,7 +953,6 @@ ERROR_PROC:
 
     Private Sub CreateSettingsFromContext()
 
-        Dim j As Integer
         '   Set default values
 
         Dim dist As New statlib

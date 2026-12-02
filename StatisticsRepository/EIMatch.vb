@@ -138,27 +138,10 @@ probIEpi_ResultArray:
 		'   This sub performs the matched analysis, parameters like TABLES
 		'   It assumes that the stratavar structures have been set up
 
-		Dim i As Short
-		Dim j As Short
-		Dim k As Short
-		Dim m As Integer
-		Dim n As Integer
-		Dim s As String
-		Dim ss As String
 		'Dim td As dao.TableDef
 		'Dim qd As dao.QueryDef
 		'UPGRADE_WARNING: Arrays in structure rs may need to be initialized before they can be used. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="814DF224-76BD-4BB4-BFFB-EA359CB9FC48"'
 		'Dim rs As dao.Recordset
-		Dim bChecking As Boolean
-		Dim lsSQL As String
-		Dim lnaCombo() As Integer
-		Dim liRow As Short
-		Dim liCol As Short
-		Dim bDone As Boolean
-		Dim lsFromWhere As String
-		Dim lsGroup As String
-		Dim lsOutcome As String
-		Dim lsExposure As String
 		'Dim ltypaCols() As mParserTemp.EpiVarType
 
 		'On Error GoTo probMatch

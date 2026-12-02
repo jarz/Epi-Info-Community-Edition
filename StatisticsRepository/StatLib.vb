@@ -531,7 +531,6 @@ Option Explicit On
 		Dim ldblRightT As Double
 		Dim ldblX As Double
 		Dim ldblT As Double
-		Dim i As Short
 		
 		If pdblProportion < 0 Or pdblProportion > 1 Then
 			TfromP = 0

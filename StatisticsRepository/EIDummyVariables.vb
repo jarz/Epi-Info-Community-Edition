@@ -560,15 +560,11 @@ cleanup:
     End Function
 
     Public Sub setInteractionTerms()
-        Dim lszaTemp() As String
-        Dim lStrAReturn() As String
         Dim i As Integer
-        Dim j As Integer
         Dim strpos As Integer
         Dim nPos As Integer
         Dim newStrPos As Integer
         Dim mIntNNames As Integer
-        Dim bOkayToAdd As Boolean
         mIntNNames = UBound(mstraTerms)
         Dim lIntNTerms As Integer
 

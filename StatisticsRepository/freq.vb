@@ -153,7 +153,7 @@ Option Explicit On
         Dim outcol As Object
         Dim Result As Object
         Dim m As Object
-        Dim pct, LOWER, Upper, cum As Double
+        Dim LOWER, Upper As Double
         'UPGRADE_WARNING: Couldn't resolve default property of object sum(). Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         'UPGRADE_WARNING: Couldn't resolve default property of object m. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
         m = sum(DataArray(col))
@@ -192,7 +192,7 @@ Option Explicit On
 		Dim rowhigh As Object
 		Dim n As Object
 		Dim m As Object
-		Dim s, pct, LOWER, Upper, cum, meanV As Double
+		Dim s, meanV As Double
 		'UPGRADE_WARNING: Couldn't resolve default property of object m. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		m = 0#
 		s = 0#
@@ -373,7 +373,7 @@ Option Explicit On
 		Dim d1 As Object
 		Dim i As Short
 		Dim r7 As Integer ': longint
-		Dim s5, r4, r2, r1, r3, r5, p0 As Double
+		Dim r4, r2, r1, r3, r5 As Double
 		'begin
 		'UPGRADE_WARNING: Couldn't resolve default property of object pass. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 		If pass = 1 Then

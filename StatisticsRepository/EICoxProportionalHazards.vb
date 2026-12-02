@@ -188,7 +188,6 @@ errorLikeLihood:
 
     Private Sub CreateSettingsFromContext()
         Dim i As Integer
-        Dim j As Integer
 
         Dim dist1 As New statlib
         dist1 = New statlib()
