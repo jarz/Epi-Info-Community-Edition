@@ -166,7 +166,7 @@ namespace Epi
                 return File.ReadLines(input).Any(x => searchItems.Any(y => x.Contains(y)));
             }
             
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }

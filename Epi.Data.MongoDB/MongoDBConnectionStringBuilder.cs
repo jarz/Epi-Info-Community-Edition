@@ -99,7 +99,7 @@ namespace Epi.Data.MongoDB
         public string SSLClientCert { get; set; }
         public string Other { get; set; }
         public bool NoCursorTimeout { get; set; }
-        public string ConnectionString { get; set; }
+        public new string ConnectionString { get; set; }
         public string AuthDatabase { get; set; }
         public string AuthMechanism { get; set; }
         public bool AutoCache { get; set; }

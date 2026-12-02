@@ -22,7 +22,6 @@ namespace Epi.Data.Services
     public class MetadataDataSet : MetadataDbProvider
     {
 
-        private bool isWebMode;
         private DataSet _dataSet;
 
         #region MetadataProvider Database Members
@@ -31,12 +30,12 @@ namespace Epi.Data.Services
         /// Creates a database.
         /// </summary>
         /// <param name="dbInfo">Database driver information.</param>
-        protected void CreateDatabase(DbDriverInfo dbInfo)
+        protected new void CreateDatabase(DbDriverInfo dbInfo)
         {
             dbFactory.CreatePhysicalDatabase(dbInfo);
         }
 
-        protected void RemoveDatabase()
+        protected new void RemoveDatabase()
         {
             if (db.TableExists("metaBackgrounds"))
             {                 
@@ -147,7 +146,7 @@ namespace Epi.Data.Services
             }
         }
 
-        public void RemovePageOutlierFields()
+        public new void RemovePageOutlierFields()
         {
             try
             {
@@ -166,7 +165,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="tableName">Name of table.</param>
         /// <returns><see cref="System.Data.DataTable"/></returns>
-        public DataTable GetCodeTableData(string tableName)
+        public new DataTable GetCodeTableData(string tableName)
         {
             Util.Assert(tableName.StartsWith("meta") == false);
             return db.GetTableData(tableName);
@@ -178,7 +177,7 @@ namespace Epi.Data.Services
         /// <param name="tableName">Name of code table.</param>
         /// <param name="columnNames">Names of columns of code table.</param>
         /// <returns><see cref="System.Data.DataTable"/></returns>
-        public DataTable GetCodeTableData(string tableName, string columnNames)
+        public new DataTable GetCodeTableData(string tableName, string columnNames)
         {
             Util.Assert(tableName.StartsWith("meta") == false);
             return this.db.GetTableData(tableName, columnNames);
@@ -191,7 +190,7 @@ namespace Epi.Data.Services
         /// <param name="columnNames">Names of columns of code table.</param>
         /// <param name="sortCriteria">Sorting criteria</param>
         /// <returns><see cref="System.Data.DataTable"/></returns>
-        public DataTable GetCodeTableData(string tableName, string columnNames, string sortCriteria)
+        public new DataTable GetCodeTableData(string tableName, string columnNames, string sortCriteria)
         {
             return this.db.GetTableData(tableName, columnNames, sortCriteria);
         }
@@ -199,7 +198,7 @@ namespace Epi.Data.Services
         #endregion
 
         #region Fields
-        public IDbDriver db;
+        public new IDbDriver db;
         private IDbDriverFactory dbFactory;
         private bool populatedTablesVerified = false;
         private Project _project;
@@ -209,7 +208,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Event raised when a progress report begins.
         /// </summary>
-        public event ProgressReportBeginEventHandler ProgressReportBeginEvent;
+        public new event ProgressReportBeginEventHandler ProgressReportBeginEvent;
         private void RaiseProgressReportBeginEvent(int min, int max, int step)
         {
             if (this.ProgressReportBeginEvent != null)
@@ -221,7 +220,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Event raised when a progress report updates.
         /// </summary>
-        public event ProgressReportUpdateEventHandler ProgressReportUpdateEvent;
+        public new event ProgressReportUpdateEventHandler ProgressReportUpdateEvent;
         private void RaiseProgressReportUpdateEvent()
         {
             if (this.ProgressReportUpdateEvent != null)
@@ -233,7 +232,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Event raised when a progress report ends.
         /// </summary>
-        public event SimpleEventHandler ProgressReportEndEvent;
+        public new event SimpleEventHandler ProgressReportEndEvent;
         private void RaiseProgressReportEndEvent()
         {
             if (this.ProgressReportEndEvent != null)
@@ -282,7 +281,7 @@ namespace Epi.Data.Services
         /// <param name="MetaDbInfo">Database driver information.</param>
         /// <param name="driver">Database driver name.</param>
         /// <param name="createDatabase">Create database flag.</param>
-        public void Initialize(DbDriverInfo MetaDbInfo, string driver, bool createDatabase)
+        public new void Initialize(DbDriverInfo MetaDbInfo, string driver, bool createDatabase)
         {
             dbFactory = DbDriverFactoryCreator.GetDbDriverFactory(driver);
             if (createDatabase)
@@ -306,7 +305,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// The project
         /// </summary>
-        public Project Project
+        public new Project Project
         {
             get
             {
@@ -316,7 +315,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// MetaData DBFactory
         /// </summary>
-        public IDbDriverFactory DBFactory
+        public new IDbDriverFactory DBFactory
         {
             get { return dbFactory; }
         }
@@ -334,7 +333,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewName">Name of current view in Epi.Project.</param>
         /// <returns></returns>
-        public string GetAvailDataTableName(string viewName)
+        public new string GetAvailDataTableName(string viewName)
         {
             int maxTableWidth = 10;
             int tableNameCount = 0;
@@ -376,7 +375,7 @@ namespace Epi.Data.Services
         /// Gets list of code tables in the metadata database
         /// </summary>
         /// <returns>DataRow of table names</returns>
-        public DataTable GetCodeTableList()
+        public new DataTable GetCodeTableList()
         {
             try
             {
@@ -401,7 +400,7 @@ namespace Epi.Data.Services
         /// Attaches a db driver object to this provider.
         /// </summary>
         /// <param name="dbDriver"></param>
-        public void AttachDbDriver(IDbDriver dbDriver)
+        public new void AttachDbDriver(IDbDriver dbDriver)
         {
             this.db = dbDriver;
             base.db = dbDriver;
@@ -413,7 +412,7 @@ namespace Epi.Data.Services
         /// Gets all views belonging to a project
         /// </summary>
         /// <returns>Datatable containing view info</returns>
-        public virtual DataTable GetViewsAsDataTable()
+        public new virtual DataTable GetViewsAsDataTable()
         {
             return _dataSet.Tables["metaViews"].Copy();
         }
@@ -424,7 +423,7 @@ namespace Epi.Data.Services
         /// <param name="currentViewElement">The view element</param>
         /// <param name="viewsNode">The view node</param>
         /// <returns></returns>
-        public ViewCollection GetViews(XmlElement currentViewElement, XmlNode viewsNode)
+        public new ViewCollection GetViews(XmlElement currentViewElement, XmlNode viewsNode)
         {
             return null;
         }
@@ -433,7 +432,7 @@ namespace Epi.Data.Services
         /// Gets all views belonging to a project
         /// </summary>
         /// <returns>A collection of views</returns>
-        public ViewCollection GetViews()
+        public new ViewCollection GetViews()
         {
             try
             {
@@ -456,7 +455,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <returns>Datatable containing page info</returns>
-        public DataTable GetPagesForView(int viewId)
+        public new DataTable GetPagesForView(int viewId)
         {
             try
             {
@@ -488,7 +487,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view"></param>
         /// <returns></returns>
-        public virtual List<Page> GetViewPages(View view)
+        public new virtual List<Page> GetViewPages(View view)
         {
             try
             {
@@ -512,7 +511,7 @@ namespace Epi.Data.Services
         /// <param name="viewID">Id of the view</param>
         /// <returns>Datatable containing check code info</returns>
         [Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
-        public DataTable GetViewCheckCode_Before(int viewID)
+        public new DataTable GetViewCheckCode_Before(int viewID)
         {
             try
             {
@@ -541,7 +540,7 @@ namespace Epi.Data.Services
         /// <param name="viewID">Id of the view</param>
         /// <returns>Datatable containing check code info</returns>
         [Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
-        public DataTable GetViewCheckCode_After(int viewID)
+        public new DataTable GetViewCheckCode_After(int viewID)
         {
             try
             {
@@ -570,7 +569,7 @@ namespace Epi.Data.Services
         /// <param name="viewID">Id of the view</param>
         /// <returns>Datatable containing variable check code info</returns>
         [Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
-        public DataTable GetCheckCodeVariableDefinition(int viewID)
+        public new DataTable GetCheckCodeVariableDefinition(int viewID)
         {
             try
             {
@@ -599,7 +598,7 @@ namespace Epi.Data.Services
         /// <param name="viewID">Id of the view</param>
         /// <returns>Datatable containing record check code info</returns>
         [Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
-        public DataTable GetRecordCheckCode_Before(int viewID)
+        public new DataTable GetRecordCheckCode_Before(int viewID)
         {
             try
             {
@@ -628,11 +627,9 @@ namespace Epi.Data.Services
         /// <param name="viewName">Name of the view</param>
         /// <param name="fieldName">Name of the field</param>
         /// <returns>Id of the control</returns>
-        public DataRow GetFieldIdByNameAsDataRow(string viewName, string fieldName)
+        public new DataRow GetFieldIdByNameAsDataRow(string viewName, string fieldName)
         {
             DataRow returnRow = null;
-            Query query = null;
-
             IEnumerable<DataRow> joinRows =
                 from view in _dataSet.Tables["metaViews"].AsEnumerable()
                 join field in _dataSet.Tables["metaFields"].AsEnumerable()
@@ -650,7 +647,7 @@ namespace Epi.Data.Services
             return returnRow;
         }
 
-        public DataRow GetFieldGUIDByNameAsDataRow(string viewName, string fieldName)
+        public new DataRow GetFieldGUIDByNameAsDataRow(string viewName, string fieldName)
         {
             try
             {
@@ -677,7 +674,7 @@ namespace Epi.Data.Services
         /// <param name="viewId">Id of the view</param>
         /// <param name="fieldName">Name of the field</param>
         /// <returns></returns>
-        public DataRow GetFieldAsDataRow(int viewId, string fieldName)
+        public new DataRow GetFieldAsDataRow(int viewId, string fieldName)
         {
             try
             {
@@ -703,7 +700,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <returns>A view object</returns>
-        public View GetViewById(int viewId)
+        public new View GetViewById(int viewId)
         {
             IEnumerable<DataRow> dataRows =
                 from dataRow in _dataSet.Tables["metaViews"].AsEnumerable()
@@ -722,7 +719,7 @@ namespace Epi.Data.Services
         /// <param name="viewID">Id of the view</param>
         /// <returns>Datatable containing record check code info</returns>
         [Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
-        public DataTable GetRecordCheckCode_After(int viewID)
+        public new DataTable GetRecordCheckCode_After(int viewID)
         {
             try
             {
@@ -750,7 +747,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="page">The page of the view</param>
         /// <returns>Datatable containing page check code info</returns>
-        public DataTable GetPageCheckCode_Before(Page page)
+        public new DataTable GetPageCheckCode_Before(Page page)
         {
             try
             {
@@ -778,7 +775,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="page">The page of the view</param>
         /// <returns>Datatable containing page check code info</returns>
-        public DataTable GetPageCheckCode_After(Page page)
+        public new DataTable GetPageCheckCode_After(Page page)
         {
             try
             {
@@ -806,7 +803,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="fieldID">Id of the field</param>
         /// <returns>Datatable containing field check code info</returns>
-        public DataTable GetFieldCheckCode_Before(int fieldID)
+        public new DataTable GetFieldCheckCode_Before(int fieldID)
         {
             try
             {
@@ -833,7 +830,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="fieldID">Id of the field</param>
         /// <returns>Datatable containing field check code info</returns>
-        public DataTable GetFieldCheckCode_After(int fieldID)
+        public new DataTable GetFieldCheckCode_After(int fieldID)
         {
             try
             {
@@ -860,7 +857,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewID">View ID</param>
         /// <returns>datatable</returns>
-        public DataTable GetViewRecordVarCheckCodes(int viewID)
+        public new DataTable GetViewRecordVarCheckCodes(int viewID)
         {
             try
             {
@@ -889,7 +886,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">The relate button field</param>
         /// <returns>The related view</returns>
-        public View GetChildView(RelatedViewField field)
+        public new View GetChildView(RelatedViewField field)
         {
             try
             {
@@ -918,7 +915,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">Id of the page</param>
         /// <returns>Datatable containing control info</returns>
-        public DataTable GetControlsForPage(int pageId)
+        public new DataTable GetControlsForPage(int pageId)
         {
             try
             {
@@ -951,7 +948,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <returns>Datatable containing field info</returns>
-        public DataTable GetSystemFields(int viewId)
+        public new DataTable GetSystemFields(int viewId)
         {
             try
             {
@@ -986,7 +983,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">Id of the page</param>
         /// <returns>Datatable containing field info</returns>
-        public DataTable GetFieldsOnPageAsDataTable(int pageId)
+        public new DataTable GetFieldsOnPageAsDataTable(int pageId)
         {
             try
             {
@@ -1025,7 +1022,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field"></param>
         /// <returns></returns>
-        public DataRow GetFieldAsDataRow(Field field)
+        public new DataRow GetFieldAsDataRow(Field field)
         {
             string queryString =
                 "select F.[FieldId], F.[UniqueId] As UniqueId, F.[Name] As Name, F.[PageId], F.[ViewId], F.[FieldTypeId], F.[CheckCodeAfter] As ControlAfterCheckCode, F.[CheckCodeBefore] As ControlBeforeCheckCode,  " +
@@ -1059,7 +1056,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view"></param>
         /// <returns></returns>
-        public DataTable GetFieldsAsDataTable(View view)
+        public new DataTable GetFieldsAsDataTable(View view)
         {
             string tableName = "metaFields";
             DataTable dataTable = _dataSet.Tables[tableName];
@@ -1084,7 +1081,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view">View</param>
         /// <returns>A DataTable containing [ColumnNames.NAME],[ColumnNames.FIELD_TYPE_ID],[ColumnNames.DATA_TABLE_NAME]</returns>
-        public DataTable GetFieldMetadataSync(View view)
+        public new DataTable GetFieldMetadataSync(View view)
         {
             try
             {
@@ -1115,7 +1112,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view">View</param>
         /// <returns>A DataTable containing [ColumnNames.NAME],[ColumnNames.FIELD_TYPE_ID],[ColumnNames.DATA_TABLE_NAME]</returns>
-        public DataTable GetFieldMetadataSync(int pageId)
+        public new DataTable GetFieldMetadataSync(int pageId)
         {
             try
             {
@@ -1146,7 +1143,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view">A view object</param>
         /// <returns>A collection of fields</returns>
-        public virtual FieldCollectionMaster GetFields(View view)
+        public new virtual FieldCollectionMaster GetFields(View view)
         {
             FieldCollectionMaster fields = new FieldCollectionMaster();
             try
@@ -1281,7 +1278,7 @@ namespace Epi.Data.Services
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 
             }
@@ -1293,7 +1290,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field"></param>
         /// <returns></returns>
-        public List<GridColumnBase> GetGridColumnCollection(GridField field)
+        public new List<GridColumnBase> GetGridColumnCollection(GridField field)
         {
             List<GridColumnBase> columns = new List<GridColumnBase>();
             DataTable table = GetGridColumns(field.Id);
@@ -1346,7 +1343,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="fieldId">Id of the grid control</param>
         /// <returns>Datatable containing column info</returns>
-        public DataTable GetGridColumns(int fieldId)
+        public new DataTable GetGridColumns(int fieldId)
         {
             try
             {
@@ -1379,7 +1376,7 @@ namespace Epi.Data.Services
         /// <param name="viewId">The id of the field's view</param>
         /// <param name="pageId">The id of the page the field belongs to</param>
         /// <returns>Integer of tab index</returns>
-        public int GetFieldTabIndex(int fieldId, int viewId, int pageId)
+        public new int GetFieldTabIndex(int fieldId, int viewId, int pageId)
         {
             Query selectQuery = db.CreateQuery("select TabIndex from metaFields where PageId = @pageId and ViewId = @viewId and FieldId = @fieldId");
             selectQuery.Parameters.Add(new QueryParameter("@pageId", DbType.Int32, pageId));
@@ -1400,7 +1397,7 @@ namespace Epi.Data.Services
         /// Gets all field types
         /// </summary>
         /// <returns>Datatable containing field type info</returns>
-        public DataTable GetFieldTypes()
+        public new DataTable GetFieldTypes()
         {
             try
             {
@@ -1420,7 +1417,7 @@ namespace Epi.Data.Services
         /// Gets all stored map layers
         /// </summary>
         /// <returns>Datatable</returns>
-        public MapMetadata.metaLayersDataTable GetLayers()
+        public new MapMetadata.metaLayersDataTable GetLayers()
         {
             try
             {
@@ -1440,7 +1437,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="mapLayerId">Map Layer Id</param>
         /// <returns>MapLayersRow</returns>
-        public MapMetadata.metaMapLayersRow GetMapLayer(int mapLayerId)
+        public new MapMetadata.metaMapLayersRow GetMapLayer(int mapLayerId)
         {
             try
             {
@@ -1468,7 +1465,7 @@ namespace Epi.Data.Services
         /// Gets all the maps of a project
         /// </summary>
         /// <returns>MapsDataTable</returns>
-        public MapMetadata.metaMapsDataTable GetMaps()
+        public new MapMetadata.metaMapsDataTable GetMaps()
         {
             try
             {
@@ -1488,7 +1485,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="mapId">Map Id</param>
         /// <returns>MapsDataTable</returns>
-        public MapMetadata.metaMapsDataTable GetMap(int mapId)
+        public new MapMetadata.metaMapsDataTable GetMap(int mapId)
         {
             try
             {
@@ -1510,7 +1507,7 @@ namespace Epi.Data.Services
         /// <param name="name">Name of the map</param>
         /// <param name="description">Description of the map</param>
         /// <returns>The map's ID</returns>
-        public int CreateMap(string name, string description)
+        public new int CreateMap(string name, string description)
         {
             try
             {
@@ -1533,7 +1530,7 @@ namespace Epi.Data.Services
         /// <param name="gmlSchema">GML schema document</param>
         /// <param name="layerName">Name of the layer</param>
         /// <returns>The layer's ID</returns>
-        public int CreateLayer(string gml, string gmlSchema, string layerName)
+        public new int CreateLayer(string gml, string gmlSchema, string layerName)
         {
             Query insertQuery = db.CreateQuery("insert into metaLayers ([Gml], [GmlSchema], [Name]) values (@Gml, @GmlSchema, @Name)");
             insertQuery.Parameters.Add(new QueryParameter("@Gml", DbType.String, gml));
@@ -1548,7 +1545,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="fileName">Shapefile name</param>
         /// <returns>The layer's ID</returns>
-        public int CreateLayer(string fileName)
+        public new int CreateLayer(string fileName)
         {
             Query insertQuery = db.CreateQuery("insert into metaLayers ([FileName], [Name]) values (@FileName, @Name)");
             insertQuery.Parameters.Add(new QueryParameter("@FileName", DbType.String, fileName));
@@ -1562,7 +1559,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="mapId">Map Id</param>
         /// <returns>Map Layers Datatable</returns>
-        public MapMetadata.metaMapLayersDataTable GetMapLayers(int mapId)
+        public new MapMetadata.metaMapLayersDataTable GetMapLayers(int mapId)
         {
             try
             {
@@ -1587,7 +1584,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="mapId">Map Id</param>
         /// <returns>Map Points Datatable</returns>
-        public MapMetadata.metaMapPointsDataTable GetMapPoints(int mapId)
+        public new MapMetadata.metaMapPointsDataTable GetMapPoints(int mapId)
         {
             try
             {
@@ -1608,7 +1605,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="layerId">MapLayerId</param>
         /// <returns>GML</returns>
-        public MapMetadata.metaLayersRow GetLayer(int layerId)
+        public new MapMetadata.metaLayersRow GetLayer(int layerId)
         {
             try
             {
@@ -1636,7 +1633,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="mapId">Map Id</param>
         /// <param name="layerId">Layer Id</param>
-        public void AddLayerToMap(int mapId, int layerId)
+        public new void AddLayerToMap(int mapId, int layerId)
         {
             try
             {
@@ -1656,7 +1653,7 @@ namespace Epi.Data.Services
         /// Gets all field types for grid columns
         /// </summary>
         /// <returns>Datatable containing field type info</returns>
-        public DataTable GetGridFieldTypes()
+        public new DataTable GetGridFieldTypes()
         {
             try
             {
@@ -1677,7 +1674,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">Id of the page</param>
         /// <returns>Datatable containing group info</returns>
-        public DataTable GetGroupsForPage(int pageId)
+        public new DataTable GetGroupsForPage(int pageId)
         {
             try
             {
@@ -1706,7 +1703,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId"></param>
         /// <returns></returns>
-        public int GetCollectedFieldCount(int viewId)
+        public new int GetCollectedFieldCount(int viewId)
         {
             try
             {
@@ -1743,7 +1740,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="page">The page the field group belongs to</param>
         /// <returns>FieldGroup</returns>
-        public NamedObjectCollection<GroupField> GetGroupFields(Page page)
+        public new NamedObjectCollection<GroupField> GetGroupFields(Page page)
         {
             NamedObjectCollection<GroupField> groups = new NamedObjectCollection<GroupField>();
             try
@@ -1767,11 +1764,9 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">The ID of the related view</param>
         /// <returns>The View object of the parent view</returns>
-        public View GetParentView(int viewId)
+        public new View GetParentView(int viewId)
         {
             View RetVal = null;
-            Query query = null;
-
             IEnumerable<DataRow> joinRows =
                 from view in _dataSet.Tables["metaViews"].AsEnumerable()
                 join field in _dataSet.Tables["metaFields"].AsEnumerable()
@@ -1793,7 +1788,7 @@ namespace Epi.Data.Services
         /// Get Patterns in metaPatterns table.
         /// </summary>
         /// <returns>DataTable of pattern information from metaPatterns table.</returns>
-        public DataTable GetPatterns()
+        public new DataTable GetPatterns()
         {
             try
             {
@@ -1819,7 +1814,7 @@ namespace Epi.Data.Services
         /// <param name="viewId">Id of View in Epi.Project.</param>
         /// <param name="pageId">Id of Page in Epi.View in Epi.Project.</param>
         /// <returns>Names and field ids of all text fields in a Page of an Epi.View.</returns>
-        public DataTable GetTextFieldsForPage(int viewId, int pageId)
+        public new DataTable GetTextFieldsForPage(int viewId, int pageId)
         {
             try
             {
@@ -1870,7 +1865,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">The page Id</param>
         /// <returns>A data table containing tab order info</returns>
-        public DataSets.TabOrders.TabOrderDataTable GetTabOrderForFields(int pageId)
+        public new DataSets.TabOrders.TabOrderDataTable GetTabOrderForFields(int pageId)
         {
             try
             {
@@ -1901,7 +1896,7 @@ namespace Epi.Data.Services
         /// Gets a nonview table as a <see cref="System.Data.DataTable"/>
         /// </summary>
         /// <returns></returns>
-        public virtual DataTable GetNonViewTablesAsDataTable()
+        public new virtual DataTable GetNonViewTablesAsDataTable()
         {
             try
             {
@@ -1931,7 +1926,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewFullName">Name of the view.</param>
         /// <returns>A view object.</returns>
-        public View GetViewByFullName(string viewFullName)
+        public new View GetViewByFullName(string viewFullName)
         {
             if (string.IsNullOrEmpty(viewFullName)) throw new ArgumentNullException("View Full Name");
 
@@ -1953,7 +1948,7 @@ namespace Epi.Data.Services
         /// Gets all the programs saved in a project
         /// </summary>
         /// <returns>DataTable containing a list of all programs in a project</returns>
-        public virtual DataTable GetPgms()
+        public new virtual DataTable GetPgms()
         {
             try
             {
@@ -1980,7 +1975,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="dataTableName">Name of the data table.</param>
         /// <returns>List of names of all <see cref="Epi.View"/>s in the data table.</returns>
-        public List<string> GetViewsOfDataTable(string dataTableName)
+        public new List<string> GetViewsOfDataTable(string dataTableName)
         {
             string queryString = "select distinct (v.Name) from metaFields F inner join metaViews V on F.ViewId = V.ViewId where F.DataTableName = @dataTableName";
             Query query = db.CreateQuery(queryString);
@@ -2000,7 +1995,7 @@ namespace Epi.Data.Services
         /// Returns all data tables used by metadata.
         /// </summary>
         /// <returns>List of data table names.</returns>
-        public List<string> GetDataTableList()
+        public new List<string> GetDataTableList()
         {
             try
             {
@@ -2025,7 +2020,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId"></param>
         /// <returns>a DataTable containing all the data table names.</returns>
-        public DataTable GetDataTableNames(int viewId)
+        public new DataTable GetDataTableNames(int viewId)
         {
             try
             {
@@ -2046,7 +2041,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the <see cref="Epi.View"/></param>
         /// <returns>The data table name of the view</returns>
-        public string GetDataTableName(int viewId)
+        public new string GetDataTableName(int viewId)
         {
             if (viewId <= 0) throw new ArgumentException(SharedStrings.INVALID_VIEW_ID + ": \n" + viewId.ToString());
 
@@ -2070,7 +2065,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the <see cref="Epi.View"/></param>
         /// <returns>string</returns>
-        public string GetTableColumnNames(int viewId)
+        public new string GetTableColumnNames(int viewId)
         {
             try
             {
@@ -2123,7 +2118,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <old-param name="isrelatedview">Whether or not this view is a related (child) view</old-param>
         /// <old-param name="viewname">Name of the view</old-param>
-        public void InsertView(View view)
+        public new void InsertView(View view)
         {
             #region Input Validation
             if (view == null)
@@ -2169,7 +2164,7 @@ namespace Epi.Data.Services
         /// <old-param name="pageposition">Position of the page</old-param>
         /// <old-param name="viewid">Id of the view</old-param>
         /// <old-param name="pagename">Name of the page</old-param>
-        public void InsertPage(Page page)
+        public new void InsertPage(Page page)
         {
             try
             {
@@ -2207,7 +2202,7 @@ namespace Epi.Data.Services
         /// <old-param name="pageposition">Position of the page</old-param>
         /// <old-param name="viewid">Id of the view</old-param>
         /// <old-param name="pagename">Name of the page</old-param>
-        public void InsertFields(DataTable fields)
+        public new void InsertFields(DataTable fields)
         {
             try
             {
@@ -2250,7 +2245,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Unique Key field.</param>
         /// <returns>Returns the Id of the last UniqueKeyField added.</returns>
-        public int CreateField(UniqueKeyField field)
+        public new int CreateField(UniqueKeyField field)
         {
             try
             {
@@ -2283,7 +2278,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Unique Key field.</param>
         /// <returns>Returns the Id of the last UniqueIdentifierField added.</returns>
-        public int CreateField(UniqueIdentifierField field)
+        public new int CreateField(UniqueIdentifierField field)
         {
             try
             {
@@ -2316,7 +2311,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">GlobalRecordIdField</param>
         /// <returns>Returns the Id of the last GlobalRecordIdField added.</returns>
-        public int CreateField(GlobalRecordIdField field)
+        public new int CreateField(GlobalRecordIdField field)
         {
             try
             {
@@ -2349,7 +2344,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">RecStatus field.</param>
         /// <returns>Returns the Id of the last RecStatusField added.</returns>
-        public int CreateField(RecStatusField field)
+        public new int CreateField(RecStatusField field)
         {
             try
             {
@@ -2387,7 +2382,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Foreign Key field of a Unique Key.</param>
         /// <returns>Returns the Id of the last ForeignKeyField added.</returns>
-        public int CreateField(ForeignKeyField field)
+        public new int CreateField(ForeignKeyField field)
         {
             try
             {
@@ -2424,7 +2419,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Checkbox field.</param>
         /// <returns>Returns the Id of the last CheckBoxField added.</returns>
-        public int CreateField(CheckBoxField field)
+        public new int CreateField(CheckBoxField field)
         {
             try
             {
@@ -2626,7 +2621,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Command button field.</param>
         /// <returns>Returns the Id of the last CommandButtonField added.</returns>
-        public int CreateField(CommandButtonField field)
+        public new int CreateField(CommandButtonField field)
         {
             try
             {
@@ -2679,7 +2674,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Date text field.</param>
         /// <returns>Returns the Id of the last DateField added.</returns>
-        public int CreateField(DateField field)
+        public new int CreateField(DateField field)
         {
             try
             {
@@ -2763,7 +2758,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Date and time text field.</param>
         /// <returns>Returns the Id of the last DateTimeField added.</returns>
-        public int CreateField(DateTimeField field)
+        public new int CreateField(DateTimeField field)
         {
             try
             {
@@ -2831,7 +2826,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Dropdown list field of codes.</param>
         /// <returns>Returns the Id of the last DDLFieldOfCodes added.</returns>
-        public int CreateField(DDLFieldOfCodes field)
+        public new int CreateField(DDLFieldOfCodes field)
         {
             try
             {
@@ -2900,7 +2895,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Dropdown list field of codes.</param>
         /// <returns>Returns the Id of the last DDLFieldOfCodes added.</returns>
-        public int CreateField(DDListField field)
+        public new int CreateField(DDListField field)
         {
             try
             {
@@ -2968,7 +2963,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Dropdown list field of legal comments.</param>
         /// <returns>Returns the Id of the last DDLFieldOfCommentLegal added.</returns>
-        public int CreateField(DDLFieldOfCommentLegal field)
+        public new int CreateField(DDLFieldOfCommentLegal field)
         {
             try
             {
@@ -3032,7 +3027,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Dropdown list field of legal values.</param>
         /// <returns>Returns the Id of the last DDLFieldOfLegalValues added.</returns>
-        public int CreateField(DDLFieldOfLegalValues field)
+        public new int CreateField(DDLFieldOfLegalValues field)
         {
             try
             {
@@ -3097,7 +3092,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Grid field.</param>
         /// <returns>Returns the Id of the last GridField added.</returns>
-        public int CreateField(GridField field)
+        public new int CreateField(GridField field)
         {
             try
             {
@@ -3150,7 +3145,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">GUID field.</param>
         /// <returns>Returns the Id of the last GUID added.</returns>
-        public int CreateField(GUIDField field)
+        public new int CreateField(GUIDField field)
         {
             try
             {
@@ -3221,7 +3216,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Image field.</param>
         /// <returns>Returns the Id of the last ImageField added.</returns>
-        public int CreateField(ImageField field)
+        public new int CreateField(ImageField field)
         {
             try
             {
@@ -3280,7 +3275,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Label field.</param>
         /// <returns>Returns the Id of the last SingleLineTextField added.</returns>
-        public int CreateField(LabelField field)
+        public new int CreateField(LabelField field)
         {
             try
             {
@@ -3327,7 +3322,7 @@ namespace Epi.Data.Services
         /// Insert a GroupField record into the metaFields table.
         /// </summary>
         /// <param name="field">Group Filed</param>
-        public int CreateField(GroupField field)
+        public new int CreateField(GroupField field)
         {
             try
             {
@@ -3373,7 +3368,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Mirror field.</param>
         /// <returns>Returns the Id of the last MirrorField added.</returns>
-        public int CreateField(MirrorField field)
+        public new int CreateField(MirrorField field)
         {
             try
             {
@@ -3441,7 +3436,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Multiline text field.</param>
         /// <returns>Returns the Id of the last MultiLineTextField added.</returns>
-        public int CreateField(MultilineTextField field)
+        public new int CreateField(MultilineTextField field)
         {
             try
             {
@@ -3510,7 +3505,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Number field.</param>
         /// <returns>Returns the Id of the last NumberField added.</returns>
-        public int CreateField(NumberField field)
+        public new int CreateField(NumberField field)
         {
             try
             {
@@ -3597,7 +3592,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Option button field.</param>
         /// <returns>Returns the Id of the last OptionField added.</returns>
-        public int CreateField(OptionField field)
+        public new int CreateField(OptionField field)
         {
             try
             {
@@ -3655,7 +3650,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Phone Number field.</param>
         /// <returns>Returns the Id of the last PhoneNumberField added.</returns>
-        public int CreateField(PhoneNumberField field)
+        public new int CreateField(PhoneNumberField field)
         {
             try
             {
@@ -3725,7 +3720,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Related view field.</param>
         /// <returns>Returns the Id of the last RelatedViewField added.</returns>
-        public int CreateField(RelatedViewField field)
+        public new int CreateField(RelatedViewField field)
         {
             try
             {
@@ -3792,7 +3787,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Single line text field.</param>
         /// <returns>Returns the Id of the last SingleLineTextField added.</returns>
-        public int CreateField(SingleLineTextField field)
+        public new int CreateField(SingleLineTextField field)
         {
             try
             {
@@ -3857,7 +3852,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Time field.</param>
         /// <returns>Returns the Id of the last TimeField added.</returns>
-        public int CreateField(TimeField field)
+        public new int CreateField(TimeField field)
         {
             try
             {
@@ -3926,7 +3921,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Upper-case text field.</param>
         /// <returns>Returns the Id of the last UpperCaseTextField added.</returns>
-        public int CreateField(UpperCaseTextField field)
+        public new int CreateField(UpperCaseTextField field)
         {
             try
             {
@@ -3995,7 +3990,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Yes No field.</param>
         /// <returns>Returns the Id of the last YesNoField added.</returns>
-        public int CreateField(YesNoField field)
+        public new int CreateField(YesNoField field)
         {
             try
             {
@@ -4054,7 +4049,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(GlobalRecordIdColumn column)
+        public new int CreateGridColumn(GlobalRecordIdColumn column)
         {
             try
             {
@@ -4096,7 +4091,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(UniqueRowIdColumn column)
+        public new int CreateGridColumn(UniqueRowIdColumn column)
         {
             try
             {
@@ -4138,7 +4133,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public void AddGridColumn(DataRow gridColumnRow)
+        public new void AddGridColumn(DataRow gridColumnRow)
         {
             try
             {
@@ -4192,7 +4187,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.UniqueKeyColumn"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(UniqueKeyColumn column)
+        public new int CreateGridColumn(UniqueKeyColumn column)
         {
             try
             {
@@ -4234,7 +4229,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column">A RecStatusColumn object</param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(RecStatusColumn column)
+        public new int CreateGridColumn(RecStatusColumn column)
         {
             try
             {
@@ -4277,7 +4272,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.ForeignKeyColumn"/></param>
         /// <returns>Id of the newly created ForeignKey column.</returns>
-        public int CreateGridColumn(ForeignKeyColumn column)
+        public new int CreateGridColumn(ForeignKeyColumn column)
         {
             try
             {
@@ -4319,7 +4314,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.NumberColumn"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(NumberColumn column)
+        public new int CreateGridColumn(NumberColumn column)
         {
             try
             {
@@ -4379,7 +4374,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.DateColumn"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(ContiguousColumn column)
+        public new int CreateGridColumn(ContiguousColumn column)
         {
             try
             {
@@ -4439,7 +4434,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.PhoneNumberColumn"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(PhoneNumberColumn column)
+        public new int CreateGridColumn(PhoneNumberColumn column)
         {
             try
             {
@@ -4483,7 +4478,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.TextColumn"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(TextColumn column)
+        public new int CreateGridColumn(TextColumn column)
         {
             try
             {
@@ -4520,7 +4515,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.DDLColumnOfCommentLegal"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(DDLColumnOfCommentLegal column)
+        public new int CreateGridColumn(DDLColumnOfCommentLegal column)
         {
             try
             {
@@ -4559,7 +4554,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="column"><see cref="Epi.Fields.DDLColumnOfLegalValues"/></param>
         /// <returns>Id of the newly created column.</returns>
-        public int CreateGridColumn(DDLColumnOfLegalValues column)
+        public new int CreateGridColumn(DDLColumnOfLegalValues column)
         {
             try
             {
@@ -4602,7 +4597,7 @@ namespace Epi.Data.Services
         /// <param name="leftPosition">Horizontal coordinate of the label</param>
         /// <param name="font">Font of the label's text</param>
         /// <param name="fontSize">Font size of the label's text</param>
-        public void CreateLabel(int fieldId, string labelText, double topPosition, double leftPosition, string font, decimal fontSize)
+        public new void CreateLabel(int fieldId, string labelText, double topPosition, double leftPosition, string font, decimal fontSize)
         {
             try
             {
@@ -4671,7 +4666,7 @@ namespace Epi.Data.Services
         /// <param name="isRetainImgSize">Is image size retained?</param>
         /// <param name="tabOrder">Tab order of the control</param>
         /// <returns>Id of the newly created control</returns>
-        public int CreateControl(int fieldId, double topPosition, double leftPosition, double height, double width, bool isRepeatLast, bool isRequired, bool isReadOnly, bool isRetainImgSize, int tabOrder)
+        public new int CreateControl(int fieldId, double topPosition, double leftPosition, double height, double width, bool isRepeatLast, bool isRequired, bool isReadOnly, bool isRetainImgSize, int tabOrder)
         {
             try
             {
@@ -4737,7 +4732,7 @@ namespace Epi.Data.Services
         /// Saves a view reocrd to database
         /// </summary>
         /// <param name="view"></param>
-        public void UpdateView(View view)
+        public new void UpdateView(View view)
         {
             try
             {
@@ -4773,7 +4768,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <param name="checkCode">Text of the check code</param>
-        public void CreateCheckCodeVariableDefinition(int viewId, string checkCode)
+        public new void CreateCheckCodeVariableDefinition(int viewId, string checkCode)
         {
             try
             {
@@ -4824,7 +4819,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <param name="checkCode">Text of the check code</param>
-        public void CreateViewBeforeCheckCode(int viewId, string checkCode)
+        public new void CreateViewBeforeCheckCode(int viewId, string checkCode)
         {
             try
             {
@@ -4861,7 +4856,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <param name="checkCode">Text of the check code</param>
-        public void CreateViewAfterCheckCode(int viewId, string checkCode)
+        public new void CreateViewAfterCheckCode(int viewId, string checkCode)
         {
             try
             {
@@ -4898,7 +4893,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <param name="checkCode">Text of the check code</param>
-        public void CreateRecordBeforeCheckCode(int viewId, string checkCode)
+        public new void CreateRecordBeforeCheckCode(int viewId, string checkCode)
         {
             try
             {
@@ -4936,7 +4931,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the view</param>
         /// <param name="checkCode">Text of the check code</param>
-        public void CreateRecordAfterCheckCode(int viewId, string checkCode)
+        public new void CreateRecordAfterCheckCode(int viewId, string checkCode)
         {
             try
             {
@@ -4995,7 +4990,7 @@ namespace Epi.Data.Services
         /// Updates a page in the database.
         /// </summary>
         /// <param name="page">Current <see cref="Epi.Page"/>.</param>
-        public void UpdatePage(Page page)
+        public new void UpdatePage(Page page)
         {
             #region Input Validation
             
@@ -5044,7 +5039,7 @@ namespace Epi.Data.Services
         /// <param name="pageId">Id of the page</param>
         /// <param name="checkCode">Text of the check code</param>
         /// <param name="view">Current view.</param>
-        public void CreatePageBeforeCheckCode(int pageId, string checkCode, View view)
+        public new void CreatePageBeforeCheckCode(int pageId, string checkCode, View view)
         {
             try
             {
@@ -5083,7 +5078,7 @@ namespace Epi.Data.Services
         /// <param name="pageId">Id of the page</param>
         /// <param name="checkCode">Text of the check code</param>
         /// <param name="view">Current view.</param>
-        public void CreatePageAfterCheckCode(int pageId, string checkCode, View view)
+        public new void CreatePageAfterCheckCode(int pageId, string checkCode, View view)
         {
             try
             {
@@ -5122,7 +5117,7 @@ namespace Epi.Data.Services
         /// <param name="fieldId">Id of the field</param>
         /// <param name="checkCode">Text of the check code</param>
         /// <param name="view">Current view.</param>
-        public void CreateControlBeforeCheckCode(int fieldId, string checkCode, View view)
+        public new void CreateControlBeforeCheckCode(int fieldId, string checkCode, View view)
         {
             try
             {
@@ -5163,7 +5158,7 @@ namespace Epi.Data.Services
         /// <param name="fieldId">Id of the control</param>
         /// <param name="checkCode">Text of the check code</param>
         /// <param name="view">Current view.</param>
-        public void CreateControlAfterCheckCode(int fieldId, string checkCode, View view)
+        public new void CreateControlAfterCheckCode(int fieldId, string checkCode, View view)
         {
             try
             {
@@ -5202,7 +5197,7 @@ namespace Epi.Data.Services
         /// <param name="tableName">Name of the code table</param>
         /// <param name="columnNames">Column names of the code table</param>
         /// <param name="columnData">Data for each column</param>
-        public void CreateCodeTableRecord(string tableName, string[] columnNames, string[] columnData)
+        public new void CreateCodeTableRecord(string tableName, string[] columnNames, string[] columnData)
         {
             Query insertQuery;
             StringBuilder sb = null;
@@ -5274,7 +5269,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Create Image Table
         /// </summary>
-        public void CreateImagesTable()
+        public new void CreateImagesTable()
         {
             List<TableColumn> columns = new List<TableColumn>();
             columns.Add(new TableColumn("ImageId", GenericDbColumnType.Int32, false, true, true));
@@ -5289,7 +5284,7 @@ namespace Epi.Data.Services
         /// <param name="dataTable">DataTable containg data to be saved</param>
         /// <param name="tableName">Name of the code table</param>
         /// <param name="columnName">Column name of the code table</param>
-        public void SaveCodeTableData(DataTable dataTable, string tableName, string columnName)
+        public new void SaveCodeTableData(DataTable dataTable, string tableName, string columnName)
         {
             try
             {
@@ -5314,7 +5309,7 @@ namespace Epi.Data.Services
         /// 
         /// </summary>
         /// <returns></returns>
-        public Dictionary<string, int> DuplicateFieldNames()
+        public new Dictionary<string, int> DuplicateFieldNames()
         {
             return new Dictionary<string, int>();
         }
@@ -5325,7 +5320,7 @@ namespace Epi.Data.Services
         /// <param name="dataTable">Code table data.</param>
         /// <param name="tableName">Code table name.</param>
         /// <param name="columnNames">Code table name columns.</param>
-        public void InsertCodeTableData(DataTable dataTable, string tableName, string[] columnNames)
+        public new void InsertCodeTableData(DataTable dataTable, string tableName, string[] columnNames)
         {
             Query insertQuery;
             bool reportProgress = false;
@@ -5443,7 +5438,7 @@ namespace Epi.Data.Services
         /// <param name="dataTable">Code table data.</param>
         /// <param name="tableName">Code table name.</param>
         /// <param name="columnNames">Code table column names.</param>
-        public void SaveCodeTableData(DataTable dataTable, string tableName, string[] columnNames)
+        public new void SaveCodeTableData(DataTable dataTable, string tableName, string[] columnNames)
         {
             Query insertQuery;
             StringBuilder sb = null;
@@ -5578,7 +5573,7 @@ namespace Epi.Data.Services
             }
         }
 
-        public bool TableExists(string tableName)
+        public new bool TableExists(string tableName)
         {
             return db.TableExists(tableName);
         }
@@ -5589,7 +5584,7 @@ namespace Epi.Data.Services
         /// <param name="tableName">Name of the code table</param>
         /// <param name="columnNames">Column names of the code table</param>
         /// <returns>A value indicating whether or not the code table was created</returns>
-        public bool CreateCodeTable(string tableName, string[] columnNames)
+        public new bool CreateCodeTable(string tableName, string[] columnNames)
         {
             bool Retval = false;
 
@@ -5663,7 +5658,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="tableName">Name of the code table</param>
         /// <param name="columnName">Column name of the code table</param>
-        public void CreateCodeTable(string tableName, string columnName)
+        public new void CreateCodeTable(string tableName, string columnName)
         {
             try
             {
@@ -5689,7 +5684,7 @@ namespace Epi.Data.Services
         /// <param name="comment"></param>
         /// <param name="author"></param>
         /// <returns></returns>
-        public virtual void InsertPgm(string name, string content, string comment, string author)
+        public new virtual void InsertPgm(string name, string content, string comment, string author)
         {
             try
             {
@@ -5722,7 +5717,7 @@ namespace Epi.Data.Services
         /// Delete a View by Name from current database
         /// </summary>
         /// <param name="viewName"></param>
-        public void DeleteView(string viewName)
+        public new void DeleteView(string viewName)
         {
             try
             {
@@ -5751,7 +5746,7 @@ namespace Epi.Data.Services
         /// Deletes a page from the database
         /// </summary>
         /// <param name="page">Id of the page</param>
-        public void DeletePage(Page page)
+        public new void DeletePage(Page page)
         {
             try
             {
@@ -5777,7 +5772,7 @@ namespace Epi.Data.Services
         /// Deletes a field from the database
         /// </summary>
         /// <param name="field">A field object</param>
-        public void DeleteField(string fieldName, int viewId)
+        public new void DeleteField(string fieldName, int viewId)
         {
             try
             {
@@ -5796,7 +5791,7 @@ namespace Epi.Data.Services
         /// Deletes a field from the database
         /// </summary>
         /// <param name="field">A field object</param>
-        public void DeleteField(Field field)
+        public new void DeleteField(Field field)
         {
             try
             {
@@ -5814,7 +5809,7 @@ namespace Epi.Data.Services
         /// DeleteCodeTable
         /// </summary>
         /// <param name="tableName"></param>
-        public void DeleteCodeTable(string tableName)
+        public new void DeleteCodeTable(string tableName)
         {
             try
             {
@@ -5831,7 +5826,7 @@ namespace Epi.Data.Services
         /// Deletes a grid column from the database.
         /// </summary>
         /// <param name="column">A grid column.</param>
-        public void DeleteGridColumn(GridColumnBase column)
+        public new void DeleteGridColumn(GridColumnBase column)
         {
             try
             {
@@ -5851,7 +5846,7 @@ namespace Epi.Data.Services
         /// Deletes fields on a page from the database
         /// </summary>
         /// <param name="page"></param>
-        public void DeleteFields(Page page)
+        public new void DeleteFields(Page page)
         {
             try
             {
@@ -5870,7 +5865,7 @@ namespace Epi.Data.Services
         /// Deletes a program from the database
         /// </summary>
         /// <param name="pgmId">Id of the program to be deleted</param>
-        public void DeletePgm(int pgmId)
+        public new void DeletePgm(int pgmId)
         {
             try
             {
@@ -5898,7 +5893,7 @@ namespace Epi.Data.Services
         /// Deletes a program from the database
         /// </summary>
         /// <param name="pgmName">Name of the program to be deleted</param>
-        public virtual void DeletePgm(string pgmName)
+        public new virtual void DeletePgm(string pgmName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -5913,7 +5908,7 @@ namespace Epi.Data.Services
         /// <param name="FieldsTabOrder">A sorted table containing newly assigned tab order indices</param>
         /// <param name="view">The fields's view</param>
         /// <param name="currentPage">The field's page</param>
-        public void UpdateTabOrder(DataTable FieldsTabOrder, View view, Page currentPage)
+        public new void UpdateTabOrder(DataTable FieldsTabOrder, View view, Page currentPage)
         {
             foreach (DataRow row in FieldsTabOrder.Rows)
             {
@@ -5931,7 +5926,7 @@ namespace Epi.Data.Services
         /// Resets the tab indexes for fields on a page
         /// </summary>
         /// <param name="page">A page object</param>
-        public void ResetTabIndexes(Page page)
+        public new void ResetTabIndexes(Page page)
         {
             try
             {
@@ -5963,7 +5958,7 @@ namespace Epi.Data.Services
         /// Updates the prompt position
         /// </summary>
         /// <param name="field">Field prompt to update.</param>
-        public void UpdatePromptPosition(FieldWithSeparatePrompt field)
+        public new void UpdatePromptPosition(FieldWithSeparatePrompt field)
         {
             try
             {
@@ -5989,7 +5984,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">the field</param>
         // public void UpdateControlPosition(int fieldId, double xCoordinate, double yCoordinate)
-        public void UpdateControlPosition(RenderableField field) //int fieldId, double xCoordinate, double yCoordinate)
+        public new void UpdateControlPosition(RenderableField field) //int fieldId, double xCoordinate, double yCoordinate)
         {
             try
             {
@@ -6010,7 +6005,7 @@ namespace Epi.Data.Services
         /// Updates the control size
         /// </summary>
         /// <param name="field">field</param>
-        public void UpdateControlSize(RenderableField field)
+        public new void UpdateControlSize(RenderableField field)
         {
             try
             {
@@ -6035,7 +6030,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">Epi.Fields.Field to be changed</param>
         /// <param name="fieldType">the fields new MetaFieldType</param>
-        public void UpdateFieldType(Epi.Fields.Field field, Epi.MetaFieldType fieldType)
+        public new void UpdateFieldType(Epi.Fields.Field field, Epi.MetaFieldType fieldType)
         {
             try
             {
@@ -6055,7 +6050,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId"></param>
         /// <param name="tableName"></param>
-        public void UpdateDataTableName(int viewId, string tableName)
+        public new void UpdateDataTableName(int viewId, string tableName)
         {
             try
             {
@@ -6080,7 +6075,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">Id of the page</param>
         /// <param name="newPageName">New name of the page</param>
-        public void RenamePage(int pageId, string newPageName)
+        public new void RenamePage(int pageId, string newPageName)
         {
             try
             {
@@ -6117,7 +6112,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view">The View to be synchronized</param>
         /// <param name="page">The Page that was just inserted</param>	
-        public void SynchronizePageNumbersOnInsert(View view, Page page)
+        public new void SynchronizePageNumbersOnInsert(View view, Page page)
         {
             try
             {
@@ -6150,7 +6145,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="view">The View to be synchronized</param>
         /// <param name="position">Position of the newly inserted page</param>		
-        public void SynchronizePageNumbersOnDelete(View view, int position)
+        public new void SynchronizePageNumbersOnDelete(View view, int position)
         {
             try
             {
@@ -6184,7 +6179,7 @@ namespace Epi.Data.Services
         /// <param name="relatedViewId">Id of the view the field is related to</param>
         /// <param name="relateCondition">Conditions to show the related view</param>
         /// <param name="shouldReturnToParent">Whether or not the related view returns to parent</param>
-        public void RelateFieldToView(Guid uniqueId, int relatedViewId, string relateCondition, bool shouldReturnToParent)
+        public new void RelateFieldToView(Guid uniqueId, int relatedViewId, string relateCondition, bool shouldReturnToParent)
         {
             try
             {
@@ -6232,7 +6227,7 @@ namespace Epi.Data.Services
         /// Update Checkbox field.
         /// </summary>
         /// <param name="field">Checkbox field to update.</param>
-        public void UpdateField(CheckBoxField field)
+        public new void UpdateField(CheckBoxField field)
         {
             try
             {
@@ -6289,7 +6284,7 @@ namespace Epi.Data.Services
         /// Update Command button field.
         /// </summary>
         /// <param name="field">Command button field to update.</param>
-        public void UpdateField(CommandButtonField field)
+        public new void UpdateField(CommandButtonField field)
         {
             try
             {
@@ -6338,7 +6333,7 @@ namespace Epi.Data.Services
         /// Update Date field.
         /// </summary>
         /// <param name="field">Date field to update.</param>
-        public void UpdateField(DateField field)
+        public new void UpdateField(DateField field)
         {
             try
             {
@@ -6425,7 +6420,7 @@ namespace Epi.Data.Services
         /// Update Date-time field.
         /// </summary>
         /// <param name="field">Date-time field to update.</param>
-        public void UpdateField(DateTimeField field)
+        public new void UpdateField(DateTimeField field)
         {
             try
             {
@@ -6495,7 +6490,7 @@ namespace Epi.Data.Services
         /// Update Codes dropdown list field.
         /// </summary>
         /// <param name="field">Codes dropdown list field to update.</param>
-        public void UpdateField(DDLFieldOfCodes field)
+        public new void UpdateField(DDLFieldOfCodes field)
         {
             try
             {
@@ -6561,7 +6556,7 @@ namespace Epi.Data.Services
         /// Update Codes dropdown list field.
         /// </summary>
         /// <param name="field">Codes dropdown list field to update.</param>
-        public void UpdateField(DDListField field)
+        public new void UpdateField(DDListField field)
         {
             try
             {
@@ -6626,7 +6621,7 @@ namespace Epi.Data.Services
         /// Update Comment legal dropdown list field.
         /// </summary>
         /// <param name="field">Comment legal dropdown list field to update.</param>
-        public void UpdateField(DDLFieldOfCommentLegal field)
+        public new void UpdateField(DDLFieldOfCommentLegal field)
         {
             try
             {
@@ -6690,7 +6685,7 @@ namespace Epi.Data.Services
         /// Update Legal values dropdown list field.
         /// </summary>
         /// <param name="field">Legal values dropdown list field to update.</param>
-        public void UpdateField(DDLFieldOfLegalValues field)
+        public new void UpdateField(DDLFieldOfLegalValues field)
         {
             try
             {
@@ -6755,7 +6750,7 @@ namespace Epi.Data.Services
         /// Update Grid field.
         /// </summary>
         /// <param name="field">Grid field to update.</param>
-        public void UpdateField(GridField field)
+        public new void UpdateField(GridField field)
         {
             try
             {
@@ -6812,7 +6807,7 @@ namespace Epi.Data.Services
         /// Update GUID field.
         /// </summary>
         /// <param name="field">GUID field to update.</param>
-        public void UpdateField(GUIDField field)
+        public new void UpdateField(GUIDField field)
         {
             try
             {
@@ -6884,7 +6879,7 @@ namespace Epi.Data.Services
         /// Update Image field.
         /// </summary>
         /// <param name="field">Image field to update.</param>
-        public void UpdateField(ImageField field)
+        public new void UpdateField(ImageField field)
         {
             try
             {
@@ -6943,7 +6938,7 @@ namespace Epi.Data.Services
         /// Update Label field.
         /// </summary>
         /// <param name="field">Label field to update.</param>
-        public void UpdateField(LabelField field)
+        public new void UpdateField(LabelField field)
         {
             try
             {
@@ -6990,7 +6985,7 @@ namespace Epi.Data.Services
         /// Update Group field.
         /// </summary>
         /// <param name="field">Group field to update.</param>
-        public void UpdateField(GroupField field)
+        public new void UpdateField(GroupField field)
         {
             try
             {
@@ -7037,7 +7032,7 @@ namespace Epi.Data.Services
         /// Update Mirror field.
         /// </summary>
         /// <param name="field">Mirror field to update.</param>
-        public void UpdateField(MirrorField field)
+        public new void UpdateField(MirrorField field)
         {
             try
             {
@@ -7092,7 +7087,7 @@ namespace Epi.Data.Services
         /// Update Multiline text field.
         /// </summary>
         /// <param name="field">Multiline text field to update.</param>
-        public void UpdateField(MultilineTextField field)
+        public new void UpdateField(MultilineTextField field)
         {
             try
             {
@@ -7163,7 +7158,7 @@ namespace Epi.Data.Services
         /// Update Number field.
         /// </summary>
         /// <param name="field">Number field to update.</param>
-        public void UpdateField(NumberField field)
+        public new void UpdateField(NumberField field)
         {
             try
             {
@@ -7258,7 +7253,7 @@ namespace Epi.Data.Services
         /// Update Option field.
         /// </summary>
         /// <param name="field">Option field to update.</param>
-        public void UpdateField(OptionField field)
+        public new void UpdateField(OptionField field)
         {
             try
             {
@@ -7322,7 +7317,7 @@ namespace Epi.Data.Services
         /// Update Phone number field.
         /// </summary>
         /// <param name="field">Phone number field to update.</param>
-        public void UpdateField(PhoneNumberField field)
+        public new void UpdateField(PhoneNumberField field)
         {
             try
             {
@@ -7398,7 +7393,7 @@ namespace Epi.Data.Services
         /// Update Related View field.
         /// </summary>
         /// <param name="field">Related View field to update.</param>
-        public void UpdateField(RelatedViewField field)
+        public new void UpdateField(RelatedViewField field)
         {
             try
             {
@@ -7457,7 +7452,7 @@ namespace Epi.Data.Services
         /// Update Single line text field.
         /// </summary>
         /// <param name="field">Single line text field to update.</param>
-        public void UpdateField(SingleLineTextField field)
+        public new void UpdateField(SingleLineTextField field)
         {
             try
             {
@@ -7524,7 +7519,7 @@ namespace Epi.Data.Services
         /// Update Time field.
         /// </summary>
         /// <param name="field">Time field to update.</param>
-        public void UpdateField(TimeField field)
+        public new void UpdateField(TimeField field)
         {
             try
             {
@@ -7594,7 +7589,7 @@ namespace Epi.Data.Services
         /// Update Uppercase text field.
         /// </summary>
         /// <param name="field">Uppercase text field to update.</param>
-        public void UpdateField(UpperCaseTextField field)
+        public new void UpdateField(UpperCaseTextField field)
         {
             try
             {
@@ -7665,7 +7660,7 @@ namespace Epi.Data.Services
         /// Update Yes/No field.
         /// </summary>
         /// <param name="field">Yes/No field to update.</param>
-        public void UpdateField(YesNoField field)
+        public new void UpdateField(YesNoField field)
         {
             try
             {
@@ -7724,7 +7719,7 @@ namespace Epi.Data.Services
         /// <param name="content">Content of the program</param>
         /// <param name="comment">Comment for the program</param>
         /// <param name="author">Author of the program</param>
-        public void UpdatePgm(int programId, string name, string content, string comment, string author)
+        public new void UpdatePgm(int programId, string name, string content, string comment, string author)
         {
             try
             {
@@ -7768,7 +7763,7 @@ namespace Epi.Data.Services
         /// <param name="sourceFieldId">Unique source field Id number.</param>
         /// <param name="codeColumnName">Code column name.</param>
         /// <param name="sourceTableName">Source table name.</param>
-        public void UpdateCodesFieldSources(int fieldId, int sourceFieldId, string codeColumnName, string sourceTableName)
+        public new void UpdateCodesFieldSources(int fieldId, int sourceFieldId, string codeColumnName, string sourceTableName)
         {
             try
             {
@@ -7815,7 +7810,7 @@ namespace Epi.Data.Services
         /// Updates a date column saved in the database
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(ContiguousColumn column)
+        public new void UpdateGridColumn(ContiguousColumn column)
         {
             #region InputValidation
             if (column == null)
@@ -7878,7 +7873,7 @@ namespace Epi.Data.Services
         /// Updates a date column saved in the database
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(PhoneNumberColumn column)
+        public new void UpdateGridColumn(PhoneNumberColumn column)
         {
             #region InputValidation
             if (column == null)
@@ -7927,7 +7922,7 @@ namespace Epi.Data.Services
         /// Updates a date column saved in the database
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(NumberColumn column)
+        public new void UpdateGridColumn(NumberColumn column)
         {
             #region InputValidation
             if (column == null)
@@ -7991,7 +7986,7 @@ namespace Epi.Data.Services
         /// Updates a date column saved in the database
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(TextColumn column)
+        public new void UpdateGridColumn(TextColumn column)
         {
             #region InputValidation
             if (column == null)
@@ -8034,7 +8029,7 @@ namespace Epi.Data.Services
         /// Updates a DDLColumnOfCommentLegal saved in the database.
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(DDLColumnOfCommentLegal column)
+        public new void UpdateGridColumn(DDLColumnOfCommentLegal column)
         {
             #region InputValidation
             if (column == null)
@@ -8080,7 +8075,7 @@ namespace Epi.Data.Services
         /// Updates a DDLColumnOfLegalValues saved in the database.
         /// </summary>
         /// <param name="column">Column to be updated</param>
-        public void UpdateGridColumn(DDLColumnOfLegalValues column)
+        public new void UpdateGridColumn(DDLColumnOfLegalValues column)
         {
             #region InputValidation
             if (column == null)
@@ -8128,7 +8123,7 @@ namespace Epi.Data.Services
         /// Returns the latest view instered into the Database.
         /// </summary>
         /// <returns>Newest View.</returns>
-        public View GetLatestViewInserted()
+        public new View GetLatestViewInserted()
         {
             return GetViewById(GetMaxViewId());
         }
@@ -8137,7 +8132,7 @@ namespace Epi.Data.Services
         /// Returns the Id of the last view added
         /// </summary>
         /// <returns>Maximum View Id.</returns>
-        public int GetMaxViewId()
+        public new int GetMaxViewId()
         {
             Query selectQuery = db.CreateQuery("select MAX(ViewId) from metaViews");
             return (int)db.ExecuteScalar(selectQuery);
@@ -8148,7 +8143,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Unique View Id.</param>
         /// <returns>Maximum unique Page Id.</returns>
-        public int GetMaxPageId(int viewId)
+        public new int GetMaxPageId(int viewId)
         {
             Query selectQuery = db.CreateQuery("select MAX(PageId) from metaPages where ViewId = @ViewId");
             selectQuery.Parameters.Add(new QueryParameter("@ViewId", DbType.Int32, viewId));
@@ -8168,7 +8163,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Unique View Id.</param>
         /// <returns>Maximum unique field Id.</returns>
-        public int GetMaxFieldId(int viewId)
+        public new int GetMaxFieldId(int viewId)
         {
             Query selectQuery = db.CreateQuery("select MAX(FieldId) from metaFields where ViewId = @ViewId");
             selectQuery.Parameters.Add(new QueryParameter("@ViewId", DbType.Int32, viewId));
@@ -8187,13 +8182,13 @@ namespace Epi.Data.Services
             return (int)db.ExecuteScalar(selectQuery);
         }
 
-        public int GetMaxBackgroundId()
+        public new int GetMaxBackgroundId()
         {
             Query selectQuery = db.CreateQuery("select MAX(BackgroundId) from metaBackgrounds" );
             return (int)db.ExecuteScalar(selectQuery);
         }
 
-        public int GetMaxImageId()
+        public new int GetMaxImageId()
         {
             Query selectQuery = db.CreateQuery("select MAX(ImageId) from metaImages");
             return (int)db.ExecuteScalar(selectQuery);
@@ -8204,7 +8199,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="gridFieldId"></param>
         /// <returns>The maximum grid column Id</returns>
-        public int GetMaxGridColumnId(int gridFieldId)
+        public new int GetMaxGridColumnId(int gridFieldId)
         {
             Query selectQuery = db.CreateQuery("select MAX(GridColumnId) from metaGridColumns where FieldId = @gridFieldId");
             selectQuery.Parameters.Add(new QueryParameter("@gridFieldId", DbType.Int32, gridFieldId));
@@ -8217,7 +8212,7 @@ namespace Epi.Data.Services
         /// <param name="pageId">The page id</param>
         /// <param name="viewId">The view id</param>
         /// <returns>The maximum tab index</returns>
-        public double GetMaxTabIndex(int pageId, int viewId, bool? includeReadOnly = null)
+        public new double GetMaxTabIndex(int pageId, int viewId, bool? includeReadOnly = null)
         {
             //Query selectQuery = db.CreateQuery("select MAX(TabIndex) from metaFields where PageId = @pageId and ViewId = @viewId and [FieldTypeId] not in (2,15,21,25) and @hasTabStop = [hasTabStop]");
             //selectQuery.Parameters.Add(new QueryParameter("@pageId", DbType.Int32, pageId));
@@ -8249,7 +8244,7 @@ namespace Epi.Data.Services
         /// <param name="view">The view</param>
         /// <param name="currentTabIndex">The current control's tab index</param>
         /// <returns>The next tab index</returns>
-        public double GetNextTabIndex(Page page, View view, double currentTabIndex)
+        public new double GetNextTabIndex(Page page, View view, double currentTabIndex)
         {
             Query selectQuery = db.CreateQuery("select min(TabIndex) From metaFields where PageId = @pageId and ViewId = @viewId and TabIndex > @currentTabIndex and [FieldTypeId] not in (2,15,21) and @hasTabStop = [hasTabStop]");
             selectQuery.Parameters.Add(new QueryParameter("@pageId", DbType.Int32, page.Id));
@@ -8273,7 +8268,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">The view id</param>
         /// <returns>The maximum page position</returns>
-        public int GetMaxViewPagesPosition(int viewId)
+        public new int GetMaxViewPagesPosition(int viewId)
         {
             Query selectQuery = db.CreateQuery("select MAX(metaPages.[Position]) From metaPages where ViewId = @viewId");
             selectQuery.Parameters.Add(new QueryParameter("@viewId", DbType.Int32, viewId));
@@ -8294,7 +8289,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewId">Id of the <see cref="Epi.View"/></param>
         /// <returns>string</returns>
-        public DataTable GetMetaFieldsSchema(int viewId)
+        public new DataTable GetMetaFieldsSchema(int viewId)
         {
             try
             {
@@ -8316,7 +8311,7 @@ namespace Epi.Data.Services
         /// <param name="pageId">The page id</param>
         /// <param name="viewId">The view id</param>
         /// <returns>The minimum tab index; -1 is none exists</returns>
-        public double GetMinTabIndex(int pageId, int viewId)
+        public new double GetMinTabIndex(int pageId, int viewId)
         {
             Query selectQuery = db.CreateQuery("select min(TabIndex) from metaFields where PageId = @pageId and ViewId = @viewId and [FieldTypeId] not in (2,15,21) and HasTabStop = @hasTabStop");
             selectQuery.Parameters.Add(new QueryParameter("@pageId", DbType.Int32, pageId));
@@ -8342,7 +8337,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="tableName">Name of code table</param>
         /// <returns>Contents of the code table</returns>
-        public virtual DataTable GetCodeTable(string tableName)
+        public new virtual DataTable GetCodeTable(string tableName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8351,7 +8346,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewTableName">Name of view table</param>
         /// <returns>DataTable containing view relations</returns>
-        public virtual DataTable GetViewRelations(string viewTableName)
+        public new virtual DataTable GetViewRelations(string viewTableName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8361,7 +8356,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewName">Name of view table</param>
         /// <returns>DataTable containing checkcode variables</returns>
-        public virtual DataTable GetCheckCodeVariableDefinitions(string viewName)
+        public new virtual DataTable GetCheckCodeVariableDefinitions(string viewName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8371,7 +8366,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="viewName">Name of view table</param>
         /// <returns>DataTable containing view check code</returns>
-        public virtual DataTable GetViewCheckCode(string viewName)
+        public new virtual DataTable GetViewCheckCode(string viewName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8382,7 +8377,7 @@ namespace Epi.Data.Services
         /// <param name="fieldName">Name of the mirror field</param>
         /// <param name="viewName">Name of the view</param>
         /// <returns>Name of the source field</returns>
-        public virtual string GetSourceFieldName(string fieldName, string viewName)
+        public new virtual string GetSourceFieldName(string fieldName, string viewName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8392,7 +8387,7 @@ namespace Epi.Data.Services
         /// <param name="viewName">Name of the view table</param>
         /// <param name="pageNumber">Page number</param>
         /// <returns>DataTable containing fields</returns>
-        public virtual DataTable GetFieldsOnPageAsDataTable(string viewName, int pageNumber)
+        public new virtual DataTable GetFieldsOnPageAsDataTable(string viewName, int pageNumber)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8402,7 +8397,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="gridTableName">Name of grid table</param>
         /// <returns>DataTable containing grid columns</returns>
-        public virtual DataTable GetGridColumns(string gridTableName)
+        public new virtual DataTable GetGridColumns(string gridTableName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8413,7 +8408,7 @@ namespace Epi.Data.Services
         /// <param name="viewTableName">Name of the view table</param>
         /// <param name="tableVariableName">Variable in the 3.x database containing code table information</param>
         /// <returns>DataTable containing the code table's name</returns>
-        public virtual DataTable GetCodeTableName(string viewTableName, string tableVariableName)
+        public new virtual DataTable GetCodeTableName(string viewTableName, string tableVariableName)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8425,7 +8420,7 @@ namespace Epi.Data.Services
         /// <param name="content">Content of the program</param>
         /// <param name="comment">Comment for the program</param>
         /// <param name="author">Author of the program</param>
-        public virtual void UpdatePgm(string name, string content, string comment, string author)
+        public new virtual void UpdatePgm(string name, string content, string comment, string author)
         {
             throw new System.ApplicationException("Not implemented");
         }
@@ -8433,7 +8428,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Creates metadata tables
         /// </summary>
-        public void CreateMetadataTables()
+        public new void CreateMetadataTables()
         {
             CreateTables();
             PopulateTables();
@@ -8448,7 +8443,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="db">Database driver</param>
         /// <returns>True/False on test of EI7 Metadata.</returns>
-        public static bool IsEpi7Metadata(IDbDriver db)
+        public new static bool IsEpi7Metadata(IDbDriver db)
         {
             #region Input Validation
             if (db == null)
@@ -8764,7 +8759,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Create Background Table
         /// </summary>
-        public void CreateBackgroundsTable()
+        public new void CreateBackgroundsTable()
         {
             List<TableColumn> columns = new List<TableColumn>();
             columns.Add(new TableColumn("BackgroundId", GenericDbColumnType.Int32, false, true, true));
@@ -9008,7 +9003,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="fieldRow">Field Row with prompt font data.</param>
         /// <returns>Font family name, size, and style.</returns>
-        public Font ExtractPromptFont(DataRow fieldRow)
+        public new Font ExtractPromptFont(DataRow fieldRow)
         {
             string fontFamilyName = Defaults.FontFamilyName;
             float fontSize = Defaults.FontSize; ;
@@ -9045,7 +9040,7 @@ namespace Epi.Data.Services
         /// <param name="view">The view the page belongs to</param>        
         /// <param name="name">The name of the page</param>
         /// <param name="position">The position of the page</param>
-        public Page CreatePage(View view, string name, int position)
+        public new Page CreatePage(View view, string name, int position)
         {
             return null;
         }
@@ -9056,7 +9051,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A check box field</param>
         /// <param name="fieldNode">XML node for check box field.</param>
-        public void GetFieldData(CheckBoxField field, XmlNode fieldNode)
+        public new void GetFieldData(CheckBoxField field, XmlNode fieldNode)
         {
         }
 
@@ -9065,7 +9060,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A command button field</param>
         /// <param name="fieldNode">XML node for command button field.</param>
-        public void GetFieldData(CommandButtonField field, XmlNode fieldNode)
+        public new void GetFieldData(CommandButtonField field, XmlNode fieldNode)
         {
         }
 
@@ -9074,7 +9069,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A date field </param>
         /// <param name="fieldNode">XML node for date field.</param>
-        public void GetFieldData(DateField field, XmlNode fieldNode)
+        public new void GetFieldData(DateField field, XmlNode fieldNode)
         {
         }
 
@@ -9083,7 +9078,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A date time field</param>
         /// <param name="fieldNode">XML node for date time field.</param>
-        public void GetFieldData(DateTimeField field, XmlNode fieldNode)
+        public new void GetFieldData(DateTimeField field, XmlNode fieldNode)
         {
         }
 
@@ -9092,7 +9087,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A DDL Field of Codes</param>
         /// <param name="fieldNode">XML node for DDL Field of Codes.</param>
-        public void GetFieldData(DDLFieldOfCodes field, XmlNode fieldNode)
+        public new void GetFieldData(DDLFieldOfCodes field, XmlNode fieldNode)
         {
         }
 
@@ -9102,7 +9097,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A DDL Field of Codes</param>
         /// <param name="fieldNode">XML node for DDL Field of Codes.</param>
-        public void GetFieldData(DDListField field, XmlNode fieldNode)
+        public new void GetFieldData(DDListField field, XmlNode fieldNode)
         {
         }
 
@@ -9111,7 +9106,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A DDL Field of Comment Legal</param>
         /// <param name="fieldNode">XML node for DDL Field of Comment Legal.</param>
-        public void GetFieldData(DDLFieldOfCommentLegal field, XmlNode fieldNode)
+        public new void GetFieldData(DDLFieldOfCommentLegal field, XmlNode fieldNode)
         {
         }
 
@@ -9120,7 +9115,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A DDL Field of Legal Values</param>
         /// <param name="fieldNode">XML node for DDL Field of Legal Values.</param>
-        public void GetFieldData(DDLFieldOfLegalValues field, XmlNode fieldNode)
+        public new void GetFieldData(DDLFieldOfLegalValues field, XmlNode fieldNode)
         {
         }
 
@@ -9129,7 +9124,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A foreign key field.</param>
         /// <param name="fieldNode">XML node for a foreign field.</param>
-        public void GetFieldData(ForeignKeyField field, XmlNode fieldNode)
+        public new void GetFieldData(ForeignKeyField field, XmlNode fieldNode)
         {
         }
 
@@ -9138,7 +9133,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A grid field.</param>
         /// <param name="fieldNode">XML node for grid field.</param>
-        public void GetFieldData(GridField field, XmlNode fieldNode)
+        public new void GetFieldData(GridField field, XmlNode fieldNode)
         {
         }
 
@@ -9147,7 +9142,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A GUID field.</param>
         /// <param name="fieldNode">XML node for GUID field.</param>
-        public void GetFieldData(GUIDField field, XmlNode fieldNode)
+        public new void GetFieldData(GUIDField field, XmlNode fieldNode)
         {
         }
 
@@ -9156,7 +9151,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">An image field</param>
         /// <param name="fieldNode">XML node for image field.</param>
-        public void GetFieldData(ImageField field, XmlNode fieldNode)
+        public new void GetFieldData(ImageField field, XmlNode fieldNode)
         {
         }
 
@@ -9165,7 +9160,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A label field</param>
         /// <param name="fieldNode">XML node for label field.</param>
-        public void GetFieldData(LabelField field, XmlNode fieldNode)
+        public new void GetFieldData(LabelField field, XmlNode fieldNode)
         {
         }
 
@@ -9174,7 +9169,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A mirror field.</param>
         /// <param name="fieldNode">XML node for mirror field.</param>
-        public void GetFieldData(MirrorField field, XmlNode fieldNode)
+        public new void GetFieldData(MirrorField field, XmlNode fieldNode)
         {
         }
 
@@ -9183,7 +9178,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A multiline text field.</param>
         /// <param name="fieldNode">XML node for multiline field.</param>
-        public void GetFieldData(MultilineTextField field, XmlNode fieldNode)
+        public new void GetFieldData(MultilineTextField field, XmlNode fieldNode)
         {
         }
 
@@ -9192,7 +9187,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A number field.</param>
         /// <param name="fieldNode">XML node for number field.</param>
-        public void GetFieldData(NumberField field, XmlNode fieldNode)
+        public new void GetFieldData(NumberField field, XmlNode fieldNode)
         {
         }
 
@@ -9201,7 +9196,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">An option field.</param>
         /// <param name="fieldNode">XML node for option field.</param>
-        public void GetFieldData(OptionField field, XmlNode fieldNode)
+        public new void GetFieldData(OptionField field, XmlNode fieldNode)
         {
         }
 
@@ -9210,7 +9205,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A phone number field.</param>
         /// <param name="fieldNode">XML node for phone number field.</param>
-        public void GetFieldData(PhoneNumberField field, XmlNode fieldNode)
+        public new void GetFieldData(PhoneNumberField field, XmlNode fieldNode)
         {
         }
 
@@ -9219,7 +9214,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A rec status field.</param>
         /// <param name="fieldNode">XML node for rec status field.</param>
-        public void GetFieldData(RecStatusField field, XmlNode fieldNode)
+        public new void GetFieldData(RecStatusField field, XmlNode fieldNode)
         {
         }
 
@@ -9228,7 +9223,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A related view field.</param>
         /// <param name="fieldNode">XML node for related view field.</param>
-        public void GetFieldData(RelatedViewField field, XmlNode fieldNode)
+        public new void GetFieldData(RelatedViewField field, XmlNode fieldNode)
         {
         }
 
@@ -9237,7 +9232,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A single line text field.</param>
         /// <param name="fieldNode">XML node for single line text field.</param>
-        public void GetFieldData(SingleLineTextField field, XmlNode fieldNode)
+        public new void GetFieldData(SingleLineTextField field, XmlNode fieldNode)
         {
         }
 
@@ -9246,7 +9241,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A time field.</param>
         /// <param name="fieldNode">XML node for time field.</param>
-        public void GetFieldData(TimeField field, XmlNode fieldNode)
+        public new void GetFieldData(TimeField field, XmlNode fieldNode)
         {
         }
 
@@ -9255,7 +9250,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A unique key field.</param>
         /// <param name="fieldNode">XML node for unique key field.</param>
-        public void GetFieldData(UniqueKeyField field, XmlNode fieldNode)
+        public new void GetFieldData(UniqueKeyField field, XmlNode fieldNode)
         {
         }
 
@@ -9264,7 +9259,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A unique key field.</param>
         /// <param name="fieldNode">XML node for unique key field.</param>
-        public void GetFieldData(UniqueIdentifierField field, XmlNode fieldNode)
+        public new void GetFieldData(UniqueIdentifierField field, XmlNode fieldNode)
         {
         }
 
@@ -9273,7 +9268,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">An upper case text field.</param>
         /// <param name="fieldNode">XML node for upper case text field.</param>
-        public void GetFieldData(UpperCaseTextField field, XmlNode fieldNode)
+        public new void GetFieldData(UpperCaseTextField field, XmlNode fieldNode)
         {
         }
 
@@ -9303,7 +9298,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="field">A yes no field</param>
         /// <param name="fieldNode">XML node for yes no field.</param>
-        public void GetFieldData(YesNoField field, XmlNode fieldNode)
+        public new void GetFieldData(YesNoField field, XmlNode fieldNode)
         {
         }
 
@@ -9312,7 +9307,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="page">page</param>
         /// <returns>DataTable</returns>
-        public DataTable GetPageBackgroundData(Page page)
+        public new DataTable GetPageBackgroundData(Page page)
         {
             DataTable returnTable = new DataTable();
             returnTable.Columns.Add("BackgroundId", System.Type.GetType("System.Int32"));
@@ -9385,7 +9380,7 @@ namespace Epi.Data.Services
         /// Get Background Data
         /// </summary>
         /// <returns>DataTable</returns>
-        public DataTable GetBackgroundData()
+        public new DataTable GetBackgroundData()
         {
             DataTable dt=null;
             Query selectQuery = db.CreateQuery("select * from [metaBackgrounds]");
@@ -9398,7 +9393,7 @@ namespace Epi.Data.Services
         /// Get Data Dictionary
         /// </summary>
         /// <returns>DataTable</returns>
-        public DataTable GetDataDictionary(View view)
+        public new DataTable GetDataDictionary(View view)
         {
             DataTable fieldsTable = null;
             Query fieldsQuery = db.CreateQuery("SELECT " +
@@ -9432,7 +9427,7 @@ namespace Epi.Data.Services
         /// <param name="imageId">primary key of metaImages</param>
         /// <param name="imageLayout">image layout type</param>
         /// <param name="color">color</param>
-        public void InsertPageBackgroundData(Page page, Int32 imageId, string imageLayout, Int32 color)
+        public new void InsertPageBackgroundData(Page page, Int32 imageId, string imageLayout, Int32 color)
         {
             Query insertQuery = db.CreateQuery
             (
@@ -9456,7 +9451,7 @@ namespace Epi.Data.Services
         /// <param name="imagePath">file path of the image</param>
         /// <param name="imageLayout">image layout</param>
         /// <param name="color">color</param>
-        public void UpdatePageBackgroundData(Page page, string imagePath, string imageLayout, int color)
+        public new void UpdatePageBackgroundData(Page page, string imagePath, string imageLayout, int color)
         {
             byte[] imageAsBytes;
             int imageId = -1;
@@ -9476,7 +9471,7 @@ namespace Epi.Data.Services
                     }
                 }
             }
-            catch (System.ArgumentException e){}
+            catch (System.ArgumentException){}
             
             StringBuilder queryString = new StringBuilder();
             queryString.Append("update [metaBackgrounds] set ");
@@ -9507,7 +9502,7 @@ namespace Epi.Data.Services
         /// <param name="orientation">Orientation: Protrait/Landscape</param>
         /// <param name="labelAlign">The label-field alignment.</param>
         /// <param name="targetMedium">The target viewing medium of the questionare: Paper/Monitor</param>
-        public void UpdatePageSetupData(View view, int width, int height, string orientation, string labelAlign, string targetMedium)
+        public new void UpdatePageSetupData(View view, int width, int height, string orientation, string labelAlign, string targetMedium)
         {
             string queryString = "update metaViews set [Width]=@Width, [Height]=@Height, [Orientation]=@Orientation, [LabelAlign]=@LabelAlign where [ViewId]=@ViewId";
             Query updateQuery = db.CreateQuery(queryString);
@@ -9524,14 +9519,14 @@ namespace Epi.Data.Services
         /// Get Page Setup Data
         /// </summary>
         /// <returns>DataTable</returns>
-        public DataRow GetPageSetupData(View view)
+        public new DataRow GetPageSetupData(View view)
         {
             string tableName = "metaViews";
             DataTable dataTable = _dataSet.Tables[tableName];
             return dataTable.Select(string.Format("ViewId = {0}", view.Id))[0];
         }
 
-        public Int32 InsertMetaImage(byte[] image)
+        public new Int32 InsertMetaImage(byte[] image)
         {
             Query insertQuery = db.CreateQuery
             (
@@ -9545,7 +9540,7 @@ namespace Epi.Data.Services
             return GetMaxImageId();
         }
 
-        public Int32 InsertMetaImage(string imagePath)
+        public new Int32 InsertMetaImage(string imagePath)
         {
             byte[] imageAsBytes;
             int imageId = -1;
@@ -9615,7 +9610,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="db">Database driver.</param>
         /// <returns>List of code tables.</returns>
-        public TableSchema.TablesDataTable GetCodeTableList(IDbDriver db)
+        public new TableSchema.TablesDataTable GetCodeTableList(IDbDriver db)
         {
             //return db.GetCodeTableList(db);
             try
@@ -9634,7 +9629,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="project"><see cref="Epi.Project"/></param>
         /// <returns>Names of code tables in a <see cref="System.Data.DataTable"/>.</returns>
-        public DataTable GetCodeTableNamesForProject(Project project)
+        public new DataTable GetCodeTableNamesForProject(Project project)
         {
             return this.db.GetCodeTableNamesForProject(project);
         }
@@ -9643,7 +9638,7 @@ namespace Epi.Data.Services
         /// Identifies which database system is in use.
         /// </summary>
         /// <returns>Friendly name of DBMS.</returns>
-        public string IdentifyDatabase()
+        public new string IdentifyDatabase()
         {
             return this.db.IdentifyDatabase();
         }

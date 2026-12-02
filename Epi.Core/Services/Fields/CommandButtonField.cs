@@ -20,8 +20,6 @@ namespace Epi.Fields
         private string checkCodeAfter = string.Empty;
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion
 
 		#region Public Events

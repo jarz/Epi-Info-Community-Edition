@@ -110,7 +110,7 @@ namespace Epi.Data.SqlServer
                 {
                     adapter.FillSchema(dataTable, SchemaType.Source);
                 }
-                catch (ArgumentException ex)
+                catch (ArgumentException)
                 {
                     // do nothing
                 }
@@ -1043,7 +1043,7 @@ namespace Epi.Data.SqlServer
                     tableName = splits[splits.Length - 1];
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }
@@ -2248,7 +2248,7 @@ namespace Epi.Data.SqlServer
                         cmdSqL.ExecuteNonQuery();
                         rowCount++;
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         skippedRows++;                        
                         continue;

@@ -18,8 +18,6 @@ namespace Epi.Fields
         private string upper = string.Empty;
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion  Private Members
 		
 		#region Constructors
@@ -79,7 +77,7 @@ namespace Epi.Fields
             upper = row[ColumnNames.UPPER].ToString();
         }
 
-        public NumberField Clone()
+        public new NumberField Clone()
         {
             NumberField clone = (NumberField)this.MemberwiseClone();
             base.AssignMembers(clone);

@@ -23,8 +23,6 @@ namespace Epi.Data.Services
     /// </summary>
     public class MetadataDbProvider : IMetadataProvider
     {
-        private bool isWebMode;
-
         #region MetadataProvider Database Members
 
         /// <summary>
@@ -1379,7 +1377,7 @@ namespace Epi.Data.Services
                 }
 
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //
             }

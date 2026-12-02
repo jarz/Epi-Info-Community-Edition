@@ -19,8 +19,6 @@ namespace Epi.Fields
         private string _upper = string.Empty;
         private DateTime _lowerDateTime;
         private DateTime _upperDateTime;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
         private const string ISO8601 = "YYYY-MM-DD"; 
         //-EI-111
         private bool _notfuturedate;
@@ -102,7 +100,7 @@ namespace Epi.Fields
             UpperDate = GetRange(_upper);
         }
         
-        public DateTimeField Clone()
+        public new DateTimeField Clone()
         {
             DateTimeField clone = (DateTimeField)this.MemberwiseClone();
             base.AssignMembers(clone);

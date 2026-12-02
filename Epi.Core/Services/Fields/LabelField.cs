@@ -21,8 +21,6 @@ namespace Epi.Fields
 		// private DragableLabel label;
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion Private Members
 
 		#region Constructors

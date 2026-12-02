@@ -43,7 +43,7 @@ namespace Epi.Data.EpiWeb.Wrappers
                 OrgId = Guid.Parse(ConfigInfo[1].ToString());
 
             }
-            catch (CryptographicException ce)
+            catch (CryptographicException)
             {
                 Epi.Windows.MsgBox.ShowError("Invalid org key or certificate file");
             }
@@ -68,7 +68,7 @@ namespace Epi.Data.EpiWeb.Wrappers
             {
                 conn.Open();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -93,7 +93,7 @@ namespace Epi.Data.EpiWeb.Wrappers
 
                     Response = Client.GetAllSurveysByOrgKey(OrgId.ToString());
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                     WebSurveyOptions dialog1 = new WebSurveyOptions();
@@ -124,7 +124,7 @@ namespace Epi.Data.EpiWeb.Wrappers
                    
                     EWEResponse = EWEClient.GetAllSurveysByOrgKey(OrgId.ToString());
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                     WebSurveyOptions dialog1 = new WebSurveyOptions();
@@ -175,12 +175,12 @@ namespace Epi.Data.EpiWeb.Wrappers
             return names;
         }
 
-        public async Task<DataTable> GetDataTableAsync(string collectionName)
+        public Task<DataTable> GetDataTableAsync(string collectionName)
         {
             DataTable dataTable = new DataTable("Table1");
 
             if (expired)
-                return dataTable;
+                return Task.FromResult(dataTable);
             var SurveyId = collectionName.Split('_').Last();
             string json = "";
             if (this.system == "epiweb://Epi Info Web Survey")
@@ -191,7 +191,7 @@ namespace Epi.Data.EpiWeb.Wrappers
 
                     json = Client.GetJsonResponseAll(SurveyId, "", "");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                     WebSurveyOptions dialog1 = new WebSurveyOptions();
@@ -228,7 +228,7 @@ namespace Epi.Data.EpiWeb.Wrappers
 
                     json = EWEClient.GetJsonResponseAll(SurveyId, "", "");
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
 
                     WebSurveyOptions dialog1 = new WebSurveyOptions();
@@ -265,7 +265,7 @@ namespace Epi.Data.EpiWeb.Wrappers
             //        }
             //    }
             //}
-            return dataTable;
+            return Task.FromResult(dataTable);
         }
 
         public DataTable GetFirstDataRow(string collectionName)
@@ -359,7 +359,7 @@ namespace Epi.Data.EpiWeb.Wrappers
 
                 return dt;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return dt;
             }

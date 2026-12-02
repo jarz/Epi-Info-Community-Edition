@@ -27,7 +27,7 @@ namespace Epi.ServiceClient
                         {
                             _EWEServiceEndpointAddress = value;
                         }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceEndpointAddress = "";
 
@@ -42,7 +42,7 @@ namespace Epi.ServiceClient
                         try{
                         _EWEServiceBindingMode = value; 
                           }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceBindingMode = "BASIC";
 
@@ -58,7 +58,7 @@ namespace Epi.ServiceClient
                        try{ 
                         _EWEServiceAuthMode = value; 
                       }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceAuthMode = 0;
 
@@ -77,7 +77,7 @@ namespace Epi.ServiceClient
                         _EWEServiceMaxBufferPoolSize = value;
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceMaxBufferPoolSize = 524288;
 
@@ -94,7 +94,7 @@ namespace Epi.ServiceClient
                         _EWEServiceMaxReceivedMessageSize = value;
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceMaxReceivedMessageSize = 999999999;
 
@@ -112,7 +112,7 @@ namespace Epi.ServiceClient
                         
                         _EWEServiceReaderMaxDepth = value; 
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxDepth = 32;
 
@@ -131,7 +131,7 @@ namespace Epi.ServiceClient
                         _EWEServiceReaderMaxStringContentLength = value; 
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxStringContentLength = 2048000;
 
@@ -148,7 +148,7 @@ namespace Epi.ServiceClient
                         try{
                         _EWEServiceReaderMaxArrayLength = value; 
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxArrayLength = 16384;
 
@@ -164,7 +164,7 @@ namespace Epi.ServiceClient
                         _EWEServiceReaderMaxBytesPerRead = value;
                     
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxBytesPerRead = 4096;
 
@@ -179,7 +179,7 @@ namespace Epi.ServiceClient
                         try{
                         _EWEServiceReaderMaxNameTableCharCount = value; 
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxNameTableCharCount = 16384;
 
@@ -197,7 +197,7 @@ namespace Epi.ServiceClient
                         {
                             _EWEServiceEndpointAddress = _config.Settings.EWEServiceEndpointAddress;
                         }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceEndpointAddress = "";
 
@@ -208,7 +208,7 @@ namespace Epi.ServiceClient
                         try{
                             EWEServiceBindingMode = _config.Settings.EWEServiceBindingMode;
                           }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceBindingMode = "BASIC";
 
@@ -219,7 +219,7 @@ namespace Epi.ServiceClient
                        try{
                            EWEServiceAuthMode = _config.Settings.EWEServiceAuthMode;
                       }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceAuthMode = 0;
 
@@ -231,7 +231,7 @@ namespace Epi.ServiceClient
                             EWEServiceMaxBufferPoolSize = _config.Settings.EWEServiceMaxBufferPoolSize;
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceMaxBufferPoolSize = 524288;
 
@@ -243,7 +243,7 @@ namespace Epi.ServiceClient
                             EWEServiceMaxReceivedMessageSize = _config.Settings.EWEServiceMaxReceivedMessageSize;
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceMaxReceivedMessageSize = 999999999;
 
@@ -255,7 +255,7 @@ namespace Epi.ServiceClient
 
                             EWEServiceReaderMaxDepth = _config.Settings.EWEServiceReaderMaxDepth;
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxDepth = 32;
 
@@ -269,7 +269,7 @@ namespace Epi.ServiceClient
                            EWEServiceReaderMaxStringContentLength = _config.Settings.EWEServiceReaderMaxStringContentLength;
                     
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxStringContentLength = 2048000;
 
@@ -280,7 +280,7 @@ namespace Epi.ServiceClient
                         try{
                             EWEServiceReaderMaxArrayLength = _config.Settings.EWEServiceReaderMaxArrayLength;
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxArrayLength = 16384;
 
@@ -291,7 +291,7 @@ namespace Epi.ServiceClient
                           EWEServiceReaderMaxBytesPerRead = _config.Settings.EWEServiceReaderMaxBytesPerRead;
                     
                     }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxBytesPerRead = 4096;
 
@@ -301,7 +301,7 @@ namespace Epi.ServiceClient
                         try{
                             EWEServiceReaderMaxNameTableCharCount = _config.Settings.EWEServiceReaderMaxNameTableCharCount;
                      }
-                        catch(Exception ex)
+                        catch(Exception)
                         {
                             _config.Settings.EWEServiceReaderMaxNameTableCharCount = 16384;
 

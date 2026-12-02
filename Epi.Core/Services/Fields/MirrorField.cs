@@ -32,8 +32,6 @@ namespace Epi.Fields
         /// IDataField - the field being mirrored.
         /// </summary>
         private IDataField sourceField;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		
         #endregion Private Members
 

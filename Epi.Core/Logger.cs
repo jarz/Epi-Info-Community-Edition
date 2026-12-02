@@ -33,7 +33,7 @@ namespace Epi
                     tw.Close();
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 //absorb exception
             }

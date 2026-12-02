@@ -24,8 +24,6 @@ namespace Epi.Fields
 
         private string condition = string.Empty;
         private bool shouldReturnToParent;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
         #endregion Private Members
 
         #region Constructors

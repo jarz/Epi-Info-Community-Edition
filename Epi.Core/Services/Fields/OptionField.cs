@@ -26,8 +26,6 @@ namespace Epi.Fields
         private string pattern = string.Empty;
         private string locations = string.Empty;
         private List<string> options = null;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
         #endregion
 

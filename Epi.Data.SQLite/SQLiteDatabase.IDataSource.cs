@@ -143,7 +143,7 @@ namespace Epi.Data.SQLite
 
                 result = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

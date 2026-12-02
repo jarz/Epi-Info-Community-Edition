@@ -87,7 +87,7 @@ namespace Epi.Fields
                 throw new GeneralException("Prompt for Foreign key is pre-defined");
             }
         }
-        public string Prompt { get { return SharedStrings.FOREIGN_KEY; } set { return; } }
+        public new string Prompt { get { return SharedStrings.FOREIGN_KEY; } set { return; } }
 
 
         /// <summary>
@@ -108,7 +108,7 @@ namespace Epi.Fields
         /// <summary>
         /// Returns/sets the  is required flag.
         /// </summary>
-        public  bool IsRequired
+        public new bool IsRequired
         {
             get
             {

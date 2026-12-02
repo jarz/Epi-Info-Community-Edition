@@ -126,7 +126,7 @@ namespace Epi.Data.REDCap
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }

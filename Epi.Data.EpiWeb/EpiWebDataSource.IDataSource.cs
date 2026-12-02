@@ -123,7 +123,7 @@ namespace Epi.Data.EpiWeb
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }

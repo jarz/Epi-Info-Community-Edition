@@ -14,7 +14,7 @@ namespace Epi.Data.MongoDB
         public MongoDBTransaction(MongoDBConnection connection, IsolationLevel isolationLevel) { }
 
         public override IsolationLevel IsolationLevel { get; }
-        public MongoDBConnection Connection { get; }
+        public new MongoDBConnection Connection { get; }
         protected override DbConnection DbConnection { get; }
 
         public override void Commit() { }

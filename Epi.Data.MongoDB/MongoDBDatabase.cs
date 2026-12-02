@@ -1591,7 +1591,7 @@ namespace Epi.Data.MongoDB
                         wrapper.Insert(document, tableName);
                         rowCount++;
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         skippedRows++;
                         continue;

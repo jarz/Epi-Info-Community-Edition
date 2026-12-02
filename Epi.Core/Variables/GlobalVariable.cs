@@ -30,7 +30,7 @@ namespace Epi
             }
         }
 
-        public EpiInfo.Plugin.DataType DataType { get { return (EpiInfo.Plugin.DataType)this.dataType; } set { return; } }
+        public new EpiInfo.Plugin.DataType DataType { get { return (EpiInfo.Plugin.DataType)this.dataType; } set { return; } }
         public EpiInfo.Plugin.VariableScope VariableScope { get { return EpiInfo.Plugin.VariableScope.Global; } set { return; } }
         public string Namespace { get { return "global"; } set { return; } }
         public string Prompt { get { return this.Name; } set { return; } }

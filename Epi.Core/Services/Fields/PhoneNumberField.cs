@@ -17,8 +17,6 @@ namespace Epi.Fields
         private XmlElement viewElement;
         private XmlNode fieldNode;
 		private string pattern = string.Empty;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
 		#endregion
 		
@@ -81,7 +79,7 @@ namespace Epi.Fields
             pattern = row[ColumnNames.PATTERN].ToString();
         }
         
-        public PhoneNumberField Clone()
+        public new PhoneNumberField Clone()
         {
             PhoneNumberField clone = (PhoneNumberField)this.MemberwiseClone();
             base.AssignMembers(clone);

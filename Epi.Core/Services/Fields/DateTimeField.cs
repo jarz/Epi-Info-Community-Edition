@@ -16,8 +16,6 @@ namespace Epi.Fields
 		#region Private Members
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion Private members
 		
 		#region Constructors
@@ -83,7 +81,7 @@ namespace Epi.Fields
             base.LoadFromRow(row);
         }
 
-        public DateTimeField Clone()
+        public new DateTimeField Clone()
         {
             DateTimeField clone = (DateTimeField)this.MemberwiseClone();
             base.AssignMembers(clone);
@@ -195,7 +193,7 @@ namespace Epi.Fields
         /// Returns the string value that is reflected my a mirror field.
         /// </summary>
         /// <returns>reflected value string</returns>
-        public virtual string GetReflectedValue()
+        public new virtual string GetReflectedValue()
         {
             return this.CurrentRecordValueObject.ToString();
         }

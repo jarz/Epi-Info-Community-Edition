@@ -116,7 +116,7 @@ namespace Epi.Data.PostgreSQL
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }

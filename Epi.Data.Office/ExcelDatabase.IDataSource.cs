@@ -21,7 +21,7 @@ namespace Epi.Data.Office
             {
                 result = (System.Data.IDataReader)this.ExecuteReader(this.CreateQuery(pSQL));
             }
-            catch (Exception e)
+            catch (Exception)
             {
                 Configuration config0 = Configuration.GetNewInstance();
                 string wd = config0.Directories.Working;
@@ -128,7 +128,7 @@ namespace Epi.Data.Office
                     if (!result)
                         result = driver.TableExists(pTableName);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -192,7 +192,7 @@ namespace Epi.Data.Office
                             result = true;
                         }
                     }
-                    catch (Exception ex)
+                    catch (Exception)
                     {
                         // do nothing
                     }

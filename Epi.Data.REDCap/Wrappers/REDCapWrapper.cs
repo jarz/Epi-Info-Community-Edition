@@ -37,11 +37,11 @@ namespace Epi.Data.REDCap.Wrappers
 				redcapuri = certFile;
 				redcapapikey = key;
 			}
-			catch (CryptographicException ce)
+			catch (CryptographicException)
             {
                 Epi.Windows.MsgBox.ShowError("Invalid org key or certificate file");
             }
-            catch (JsonSerializationException je)
+            catch (JsonSerializationException)
             {
                 Epi.Windows.MsgBox.ShowError("Certificate file is malformed. Please ask your Epi Info administrator for a new certificate file.");
             }
@@ -62,7 +62,7 @@ namespace Epi.Data.REDCap.Wrappers
             {
                 conn.Open();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -115,13 +115,14 @@ namespace Epi.Data.REDCap.Wrappers
 
         public async Task<DataTable> GetDataTableAsync(string collectionName)
         {
+
             DataTable dataTable = new DataTable("Table1");
 			var red_cap_api = new RedcapApi(redcapuri);
-			var ExportRecordsAsync = red_cap_api.ExportRecordsAsync(redcapapikey, Content.Record).Result;
+			var ExportRecordsAsync = await red_cap_api.ExportRecordsAsync(redcapapikey, Content.Record);
 			var ExportRecordsAsyncData = JsonConvert.DeserializeObject(ExportRecordsAsync);
 			dataTable = JsonConvert.DeserializeObject<System.Data.DataTable>(ExportRecordsAsyncData.ToString());
 			numberOfRows = dataTable.Rows.Count;
-			var ExportMetaDataAsync = red_cap_api.ExportMetaDataAsync(redcapapikey, Content.MetaData, ReturnFormat.json, null, null, OnErrorFormat.json).Result;
+			var ExportMetaDataAsync = await red_cap_api.ExportMetaDataAsync(redcapapikey, Content.MetaData, ReturnFormat.json, null, null, OnErrorFormat.json);
 			var ExportMetaDataAsyncData = JsonConvert.DeserializeObject(ExportMetaDataAsync);
 			DataTable metaDataTable =
 				JsonConvert.DeserializeObject<System.Data.DataTable>(ExportMetaDataAsyncData.ToString());
@@ -201,29 +202,6 @@ namespace Epi.Data.REDCap.Wrappers
 				return dataTableClonedCloned;
 			}
 			return dataTableCloned;
-
-			if (expired)
-                return dataTable;
-
-            string surveyId = collectionName.Substring(collectionName.IndexOf("{{") + 2, 36);
-            using (SqlConnection connection = new SqlConnection(certInfo.ConnectionString))
-            {
-                await connection.OpenAsync();
-                string commandString = "select ResponseJson from SurveyResponse where ResponseJson is not null and surveyid = '" + surveyId + "'";
-                using (SqlCommand command = new SqlCommand(commandString, connection))
-                {
-                    using (SqlDataReader reader = await command.ExecuteReaderAsync())
-                    {
-
-                        while (await reader.ReadAsync())
-                        {
-                            string json = reader.GetFieldValue<string>(0);
-                            dataTable = GetDataTableFromJson(dataTable, json);
-                        }
-                    }
-                }
-            }
-            return dataTable;
         }
 
         public DataTable GetFirstDataRow(string collectionName)
@@ -254,32 +232,12 @@ namespace Epi.Data.REDCap.Wrappers
             return dataTable;
         }
 
-        public async Task<long> GetCollectionSize(string collectionName)
+        public Task<long> GetCollectionSize(string collectionName)
         {
 
             if (expired)
-                return 0;
-			return numberOfRows;
-
-            string surveyId = collectionName;
-
-            using (SqlConnection connection = new SqlConnection(certInfo.ConnectionString))
-            {
-                await connection.OpenAsync();
-                string commandString = "select count(*) from SurveyResponse where ResponseJson is not null and surveyid = '" + surveyId + "'";
-                using (SqlCommand command = new SqlCommand(commandString, connection))
-                {
-                    using (SqlDataReader reader = await command.ExecuteReaderAsync())
-                    {
-
-                        if (await reader.ReadAsync())
-                        {
-                            return reader.GetFieldValue<int>(0);
-                        }
-                    }
-                }
-            }
-            return 0;
+                return Task.FromResult(0L);
+			return Task.FromResult((long)numberOfRows);
         }
 
         private class Message
@@ -317,7 +275,7 @@ namespace Epi.Data.REDCap.Wrappers
 
                 return dt;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return dt;
             }

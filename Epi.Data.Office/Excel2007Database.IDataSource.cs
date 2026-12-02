@@ -116,7 +116,7 @@ namespace Epi.Data.Office
                     if (!result)
                         result = driver.TableExists(pTableName);
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -156,7 +156,7 @@ namespace Epi.Data.Office
 
                 result = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

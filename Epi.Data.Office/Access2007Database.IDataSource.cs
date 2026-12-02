@@ -113,7 +113,7 @@ namespace Epi.Data.Office
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -153,7 +153,7 @@ namespace Epi.Data.Office
 
                 result = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

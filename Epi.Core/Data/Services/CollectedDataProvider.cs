@@ -1995,7 +1995,9 @@ namespace Epi.Data.Services
 
                         if (searchFieldItemTypes[i].Equals("YesNo"))
                         {
-                            if (searchFieldValues[i] == null || searchFieldValues[i] == "(.)" || searchFieldValues[i] == config.Settings.RepresentationOfMissing)
+                            if (searchFieldValues[i] == null
+                                || string.Equals(searchFieldValues[i] as string, "(.)", StringComparison.Ordinal)
+                                || string.Equals(searchFieldValues[i] as string, config.Settings.RepresentationOfMissing, StringComparison.Ordinal))
                             {
                                 sb.Append(searchFields[i]);
                                 sb.Append(StringLiterals.SPACE);

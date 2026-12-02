@@ -135,7 +135,7 @@ namespace Epi.Data.Office
                         result = System.IO.File.Exists(jsonpath + "\\" + tableNames[0]);
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -175,7 +175,7 @@ namespace Epi.Data.Office
 
                 result = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

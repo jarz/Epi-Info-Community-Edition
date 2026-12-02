@@ -635,11 +635,11 @@ namespace Epi.Core.ServiceClient
                 }
                 
             }
-            catch (System.ServiceModel.EndpointNotFoundException epnf)
+            catch (System.ServiceModel.EndpointNotFoundException)
             {
                 return IsValidOrganizationKeyEnum.EndPointNotFound;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return IsValidOrganizationKeyEnum.GeneralException;
             }

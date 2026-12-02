@@ -20,7 +20,7 @@ namespace Epi.Data.Office
             {
                 result = (System.Data.IDataReader)this.ExecuteReader(this.CreateQuery(pSQL));
             }
-            catch (ApplicationException apex)
+            catch (ApplicationException)
             {
                 Configuration config0 = Configuration.GetNewInstance();
                 string wd = config0.Directories.Working;
@@ -128,7 +128,7 @@ namespace Epi.Data.Office
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -168,7 +168,7 @@ namespace Epi.Data.Office
 
                 result = true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }

@@ -133,7 +133,7 @@
 
 			#region IEnumerable Members
 
-			public System.Collections.IEnumerator GetEnumerator()
+			public new System.Collections.IEnumerator GetEnumerator()
 			{
 				throw new System.NotImplementedException();
 			}
@@ -161,7 +161,7 @@
 
 			#region IEnumerable Members
 
-			public System.Collections.IEnumerator GetEnumerator()
+			public new System.Collections.IEnumerator GetEnumerator()
 			{
 				throw new System.NotImplementedException();
 			}
@@ -246,7 +246,7 @@
 
 			#region IEnumerable Members
 
-			public System.Collections.IEnumerator GetEnumerator()
+			public new System.Collections.IEnumerator GetEnumerator()
 			{
 				throw new System.NotImplementedException();
 			}

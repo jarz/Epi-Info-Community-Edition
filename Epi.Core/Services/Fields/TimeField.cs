@@ -13,8 +13,6 @@ namespace Epi.Fields
 	/// </summary>
 	public class TimeField : DateTimeField
 	{
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
 		#region Constructors
 		

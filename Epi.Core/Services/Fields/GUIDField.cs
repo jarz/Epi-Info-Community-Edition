@@ -29,8 +29,6 @@ namespace Epi.Fields
         private XmlNode fieldNode;
         private int sourceFieldId;
         private XmlElement viewElement;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
         #endregion
 
@@ -308,7 +306,7 @@ namespace Epi.Fields
             }
         }
 
-        public GUIDField Clone()
+        public new GUIDField Clone()
         {
             GUIDField clone = (GUIDField)this.MemberwiseClone();
             base.AssignMembers(clone);

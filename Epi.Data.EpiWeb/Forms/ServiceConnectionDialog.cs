@@ -88,7 +88,7 @@ namespace Epi.Data.EpiWeb.Forms
             {
                 Guid.Parse(txtOrgKey.Text);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 Epi.Windows.MsgBox.ShowError("Invalid org key");
                 return;

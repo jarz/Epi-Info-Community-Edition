@@ -111,7 +111,7 @@ namespace Epi.Fields
         /// <summary>
         /// Returns a string representation of Current Record Value
         /// </summary>
-        public virtual string CurrentRecordValueString
+        public new virtual string CurrentRecordValueString
         {
             get
             {

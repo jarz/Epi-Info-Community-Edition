@@ -237,7 +237,7 @@ namespace Epi
                     {
                         project.Save();
                     }
-                    catch (UnauthorizedAccessException ex)
+                    catch (UnauthorizedAccessException)
                     {
                         return null;
                     }
@@ -304,7 +304,7 @@ namespace Epi
                     {
                         project.Save();
                     }
-                    catch (UnauthorizedAccessException ex)
+                    catch (UnauthorizedAccessException)
                     {
                         return null;
                     }
@@ -377,7 +377,7 @@ namespace Epi
                 {
                     project.Save();
                 }
-                catch (UnauthorizedAccessException ex)
+                catch (UnauthorizedAccessException)
                 {
                     return null;
                 }

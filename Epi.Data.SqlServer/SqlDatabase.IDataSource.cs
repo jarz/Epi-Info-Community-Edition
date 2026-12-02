@@ -114,7 +114,7 @@ namespace Epi.Data.SqlServer
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }
@@ -182,7 +182,7 @@ namespace Epi.Data.SqlServer
 
 
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }

@@ -19,12 +19,12 @@ namespace Epi.Data.MongoDB
         public override bool IsNullable { get; set; }
         public override ParameterDirection Direction { get; set; }
         public override object Value { get; set; }
-        public byte Scale { get; set; }
+        public new byte Scale { get; set; }
         public override DbType DbType { get; set; }
         public override string ParameterName { get; set; }
         public MongoDBType OleDbType { get; set; }
         public override bool SourceColumnNullMapping { get; set; }
-        public byte Precision { get; set; }
+        public new byte Precision { get; set; }
         public override DataRowVersion SourceVersion { get; set; }
 
         public override void ResetDbType()

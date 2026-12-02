@@ -20,8 +20,6 @@ namespace Epi.Fields
         private string checkCodeValue = string.Empty;
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
         private bool _boxOnRight = false;
 		// private DragableCheckBox checkbox;
 

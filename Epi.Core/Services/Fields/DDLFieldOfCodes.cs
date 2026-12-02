@@ -25,11 +25,8 @@ namespace Epi.Fields
         private string associatedFieldInformation = string.Empty;
         private string sourceTableName;
         private string fieldName;
-        private DataTable codeTable;
         private Dictionary<string, int> pairAssociated = new Dictionary<string, int>();
         private Dictionary<string, Control> observerControls = new Dictionary<string, Control>();
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
         private string _cascadeFilter;
 
         #endregion Private Members
@@ -180,7 +177,7 @@ namespace Epi.Fields
 
         #region Public Methods
 
-        public DDLFieldOfCodes Clone()
+        public new DDLFieldOfCodes Clone()
         {
             DDLFieldOfCodes clone = (DDLFieldOfCodes)this.MemberwiseClone();
             base.AssignMembers(clone);

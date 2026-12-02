@@ -484,56 +484,13 @@ namespace Epi.Data.REDCap
         /// <returns>A data table object</returns>
         public override DataTable Select(Query selectQuery, DataTable dataTable)
         {
+
 			int openBracketIndex = selectQuery.SqlStatement.IndexOf("[");
 			string tablePlusCloseBracket = selectQuery.SqlStatement.Substring(openBracketIndex + 1);
 			int closeBracketIndex = tablePlusCloseBracket.IndexOf("]");
 			string tableNameWithoutBrackets = tablePlusCloseBracket.Substring(0, closeBracketIndex);
 			dataTable = GetTableData(tableNameWithoutBrackets, "", "");
 			return dataTable;
-            /*#region Input Validation
-            if (selectQuery == null)
-            {
-                throw new ArgumentNullException("selectQuery");
-            }
-            if (dataTable == null)
-            {
-                throw new ArgumentNullException("dataTable");
-            }
-            #endregion Input Validation
-
-            if (selectQuery.SqlStatement.Contains("TOP 2"))
-            {
-                selectQuery = CreateQuery(selectQuery.SqlStatement.Replace("TOP 2 ", string.Empty).Replace(";", string.Empty) + " LIMIT 2");
-            }
-
-            IDbConnection connection = GetConnection(connectionString);
-            REDCapDataAdapter adapter = new REDCapDataAdapter();
-            adapter.SelectCommand = (REDCapCommand)GetCommand(selectQuery.SqlStatement, connection, selectQuery.Parameters);
-
-            try
-            {
-                //Logger.Log(selectQuery);
-                adapter.Fill(dataTable.DataSet);
-                adapter.FillSchema(dataTable.DataSet, SchemaType.Source);
-                return dataTable;
-            }
-            catch (Exception ex)
-            {
-                throw new System.ApplicationException("Error executing select query against the database.", ex);
-            }*/
-
-            string tableName = selectQuery.SqlStatement.Substring(selectQuery.SqlStatement.IndexOf("{{"), 40);
-
-            if (selectQuery.SqlStatement.ToLower().Contains("top 2") || selectQuery.SqlStatement.ToLower().Contains("limit 2"))
-            {
-                dataTable.Merge(new REDCapWrapper(connectionString).GetFirstDataRow(tableName));
-            }
-            else
-            {
-                dataTable.Merge(new REDCapWrapper(connectionString).GetDataTableAsync(tableName).Result);
-            }
-
-            return dataTable;
         }
 
         /// <summary>

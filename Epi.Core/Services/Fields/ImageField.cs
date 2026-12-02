@@ -30,8 +30,6 @@ namespace Epi.Fields
         /// Xml Node representation of ImageField.
         /// </summary>
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion Private Members
 
 		#region Public Events

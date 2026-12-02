@@ -121,7 +121,7 @@ namespace Epi.Data.MongoDB
                         result = true;
                     }
                 }
-                catch (Exception ex)
+                catch (Exception)
                 {
                     // do nothing
                 }

@@ -16,8 +16,6 @@ namespace Epi.Fields
 
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
         #endregion  //Private Data Members
 
@@ -127,7 +125,7 @@ namespace Epi.Fields
             return GetProject().CollectedData.GetDatabase().GetDbSpecificColumnType(genericDbColumnType);
         }
 
-        public MultilineTextField Clone()
+        public new MultilineTextField Clone()
         {
             MultilineTextField clone = (MultilineTextField)this.MemberwiseClone();
             base.AssignMembers(clone);

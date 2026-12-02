@@ -154,7 +154,7 @@ namespace Epi.Data.Office
 
                 return dataTable;
             }
-            catch (OleDbException oleDbException)
+            catch (OleDbException)
             {
                 Configuration config0 = Configuration.GetNewInstance();
                 string wd = config0.Directories.Working;
@@ -1816,7 +1816,7 @@ namespace Epi.Data.Office
                         {
                             param.Value = pDataReader[FieldName];
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             param.Value = DBNull.Value;
                         }
@@ -1847,7 +1847,7 @@ namespace Epi.Data.Office
                                 truncatedCellCount++;
                             }
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             p2.Value = DBNull.Value;
                         }

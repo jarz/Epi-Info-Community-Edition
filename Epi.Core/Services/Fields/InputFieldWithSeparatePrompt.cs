@@ -233,7 +233,7 @@ namespace Epi.Fields
 		/// <summary>
 		/// Required field flag.
 		/// </summary>
-        public bool IsRequired
+        public new bool IsRequired
 		{
 			get
 			{

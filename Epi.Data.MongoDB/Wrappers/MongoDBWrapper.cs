@@ -78,7 +78,7 @@ namespace Epi.Data.MongoDB.Wrappers
                 var names = client.ListDatabaseNames();
                 return true;
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return false;
             }
@@ -92,7 +92,7 @@ namespace Epi.Data.MongoDB.Wrappers
                 var database = client.GetDatabase(databaseName);
                 return database.ListCollectionNames().ToList();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return null;
             }
@@ -105,7 +105,7 @@ namespace Epi.Data.MongoDB.Wrappers
                 var client = new MongoClient(connectionString);
                 return client.ListDatabaseNames().ToList();
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return null;
             }
@@ -119,7 +119,7 @@ namespace Epi.Data.MongoDB.Wrappers
                 var database = client.GetDatabase(databaseName);
                 await database.CreateCollectionAsync(collectionName);
             }
-            catch (Exception ex)
+            catch (Exception)
             {
 
             }
@@ -142,7 +142,7 @@ namespace Epi.Data.MongoDB.Wrappers
             DataTable dt = new DataTable(collectionName);
 
             await collection.Find(new BsonDocument())
-                .ForEachAsync(async (document) =>
+                .ForEachAsync((document) =>
                 {
                     dt = GetDataTableFromBson(dt, document);
                 });

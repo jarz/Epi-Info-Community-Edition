@@ -72,7 +72,7 @@ namespace Epi.Fields
 
         #region Public Methods
 
-        public SingleLineTextField Clone()
+        public new SingleLineTextField Clone()
         {
             SingleLineTextField clone = (SingleLineTextField) this.MemberwiseClone();
             base.AssignMembers(clone);

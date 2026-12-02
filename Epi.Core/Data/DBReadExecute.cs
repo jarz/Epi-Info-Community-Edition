@@ -141,7 +141,7 @@ namespace Epi.Data
                 {
                     retval = driver.ExecuteScalar(driver.CreateQuery(pSQL));
                 }
-                catch(OleDbException oledbex)
+                catch(OleDbException)
                 {
                     Configuration config0 = Configuration.GetNewInstance();
                     string wd = config0.Directories.Working;
@@ -149,7 +149,7 @@ namespace Epi.Data
                     retval = driver.ExecuteScalar(driver.CreateQuery(pSQL));
                     return retval;
                 }
-                catch (ApplicationException apex)
+                catch (ApplicationException)
                 {
                     Configuration config0 = Configuration.GetNewInstance();
                     string wd = config0.Directories.Working;
@@ -440,7 +440,7 @@ namespace Epi.Data
 
                 }
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 // do nothing for now
             }

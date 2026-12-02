@@ -16,8 +16,6 @@ namespace Epi.Fields
 
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
         /// <summary>
         /// Check Code After

@@ -12,10 +12,6 @@ namespace Epi.Core.ServiceClient
     public class EWEServiceClient
     {
 
-        private static Configuration ConfigFile;
-        
-        
-
         public enum IsValidOrganizationKeyEnum
         {
             Yes,

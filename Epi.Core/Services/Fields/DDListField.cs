@@ -28,8 +28,6 @@ namespace Epi.Fields
         //pairAssociated contains the information for the associated controls
         public Dictionary<string, int> pairAssociated = new Dictionary<string, int>();
         private Dictionary<string, Control> observerControls = new Dictionary<string, Control>();
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 
         #endregion Private Members
 

@@ -19,8 +19,6 @@ namespace Epi.Fields
         private XmlNode fieldNode;
         private System.Drawing.Color backgroundColor;
         private string childFieldNames;
-        private BackgroundWorker _updater;
-        private BackgroundWorker _inserter;
 		#endregion Private Members
 
 		#region Constructors

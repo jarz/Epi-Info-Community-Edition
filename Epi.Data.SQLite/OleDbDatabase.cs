@@ -1943,7 +1943,7 @@ namespace Epi.Data.SQLite
                         {
                             param.Value = pDataReader[FieldName];
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             param.Value = DBNull.Value;
                         }
@@ -1974,7 +1974,7 @@ namespace Epi.Data.SQLite
                                 truncatedCellCount++;
                             }
                         }
-                        catch (Exception ex)
+                        catch (Exception)
                         {
                             p2.Value = DBNull.Value;
                         }
