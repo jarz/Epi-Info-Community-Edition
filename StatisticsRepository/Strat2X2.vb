@@ -728,7 +728,7 @@
 
         For k = 0 To a.Length - 1
             For i = 0 To Math.Min(b(k), d(k))
-                section1(k) = section1(k) + ((choosey(a(k) + b(k), a(k) + i)) * (choosey(c(k) + d(k), c(k) - i))) / choosey(a(k) + b(k) + c(k) + d(k), a(k) + c(k))
+                section1(k) = section1(k) + (CDbl(choosey(a(k) + b(k), a(k) + i)) * CDbl(choosey(c(k) + d(k), c(k) - i))) / CDbl(choosey(a(k) + b(k) + c(k) + d(k), a(k) + c(k)))
             Next
         Next
         Return section1(1)
@@ -751,7 +751,7 @@
         ltp = 0.0
         lep = 0.0
         'eqp = choosey(n, x) * p ^ x * (1 - p) ^ (n - x)
-        eqp = chooseyforlep(n, x, p)
+        eqp = CDbl(chooseyforlep(n, x, p))
         gep = 0.0
         gtp = 0.0
         ptt = 0.0
@@ -760,19 +760,19 @@
 
         For i = 1 To x
             'ltp = ltp + choosey(n, x - i) * p ^ (x - i) * (1 - p) ^ (n - (x - i))
-            ltp = ltp + chooseyforlep(n, x - i, p)
+            ltp = ltp + CDbl(chooseyforlep(n, x - i, p))
         Next
         For i = 0 To x
             'lep = lep + choosey(n, x - i) * p ^ (x - i) * (1 - p) ^ (n - (x - i))
-            lep = lep + chooseyforlep(n, x - i, p)
+            lep = lep + CDbl(chooseyforlep(n, x - i, p))
         Next
         For i = 0 To n - x
             'gep = gep + choosey(n, x + i) * p ^ (x + i) * (1 - p) ^ (n - (x + i))
-            gep = gep + chooseyforlep(n, x + i, p)
+            gep = gep + CDbl(chooseyforlep(n, x + i, p))
         Next
         For i = 1 To n - x
             'gtp = gtp + choosey(n, x + i) * p ^ (x + i) * (1 - p) ^ (n - (x + i))
-            gtp = gtp + chooseyforlep(n, x + i, p)
+            gtp = gtp + CDbl(chooseyforlep(n, x + i, p))
         Next
         ptt = Math.Min(2 * Math.Min(lep, gep), 1)
 
@@ -790,7 +790,7 @@
         If x > 0 Then
             While b - a > 0.00001
                 pp = (a + b) / 2.0
-                pvalue = ribetafunction(pp, x, n - x + 1, True)
+                pvalue = CDbl(ribetafunction(pp, x, n - x + 1, True))
                 If pvalue > LowerDesiredPValue Then
                     b = pp
                 Else
@@ -920,7 +920,7 @@
         functionadd = 0.0
 
         For j = alpha To alpha + beta - 1
-            functionadd = chooseyforbeta(alpha + beta - 1, j, p, j)
+            functionadd = CDbl(chooseyforbeta(alpha + beta - 1, j, p, j))
             functionvalue = functionvalue + functionadd
         Next
 
