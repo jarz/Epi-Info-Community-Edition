@@ -156,10 +156,10 @@ namespace Epi
             Construct(filePath);
         }
 
-        public bool IsShpFile(string input, IEnumerable<string> searchItems)
         /// <summary>
         /// Method <c>IsShpFile</c> allows user to check to see if prj file is ESRI SHP file.
         /// </summary>        
+        public bool IsShpFile(string input, IEnumerable<string> searchItems)
         {
             try
             {

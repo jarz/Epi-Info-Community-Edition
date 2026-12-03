@@ -50,7 +50,7 @@ namespace Epi
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="table">Name of table.</param>
+        /// <param name="view">Name of view.</param>
         public ViewNotFoundException(string view)
         {
             #region Input validation

@@ -33,7 +33,7 @@ namespace Epi.Fields
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="grid">Grid Field that contains Dropdown column.</param>
+        /// <param name="gridField">Grid Field that contains Dropdown column.</param>
         public TableBasedDropDownColumn(GridField gridField)
             : base(gridField)
         {
@@ -42,8 +42,8 @@ namespace Epi.Fields
         /// <summary>
         /// Constructor
         /// </summary>
-        /// <param name="gridRow">DataRow of column attributes</param>
-        /// <param name="grid">Grid Field that contains Dropdown column.</param>
+        /// <param name="gridDataRow">DataRow of column attributes</param>
+        /// <param name="gridField">Grid Field that contains Dropdown column.</param>
         public TableBasedDropDownColumn(DataRow gridDataRow, GridField gridField)
             : base(gridDataRow, gridField)
         {

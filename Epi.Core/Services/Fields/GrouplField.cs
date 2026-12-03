@@ -33,6 +33,7 @@ namespace Epi.Fields
         /// <summary>
         /// Constructor
         /// </summary>
+        /// <param name="row">The field metadata row</param>
         /// <param name="page">The page the field belongs to</param>
         public GroupField(DataRow row, Page page)
             : base(page)

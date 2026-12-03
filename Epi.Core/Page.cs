@@ -430,7 +430,7 @@ namespace Epi
         /// <summary>
         /// Checks the name of a page to make sure the syntax is valid.
         /// </summary>
-        /// <param name="projectName">The name of the page to validate</param>
+        /// <param name="pageName">The name of the page to validate</param>
         /// <param name="validationStatus">The message that is passed back to the calling method regarding the status of the validation attempt</param>
         /// <returns>Whether or not the name passed validation; true for a valid name, false for an invalid name</returns>
         public static bool IsValidPageName(string pageName, ref string validationStatus)
