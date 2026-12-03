@@ -28,12 +28,7 @@ namespace Epi.Core
         /// <returns>List of controls</returns>
         System.Collections.Generic.List<System.Windows.Forms.Control> GetFieldControls(Epi.Fields.Field field, System.Drawing.Size canvasSize);
 
-        /// <summary>
-        /// GetFieldGroupControl
-        /// </summary>
-        /// <param name="group">group</param>
-        /// <param name="canvasSize">canvas size</param>
-        /// <returns>Control</returns>
+        // GetFieldGroupControl
   //    System.Windows.Forms.Control GetFieldGroupControl(Epi.Fields.GroupField group, System.Drawing.Size canvasSize);
 
         /// <summary>

@@ -259,7 +259,7 @@ namespace Epi
     /// <summary>
     /// The delegate that handles setting a progress bar's max value
     /// </summary>
-    /// <param name="progress">The maximum attainable progress</param>
+    /// <param name="maxProgress">The maximum attainable progress</param>
     public delegate void SetMaxProgressBarValueDelegate(double maxProgress);
 
     /// <summary>

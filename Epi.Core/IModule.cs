@@ -29,10 +29,7 @@ namespace Epi
 		/// Method used to ask module to unload itself
 		/// </summary>
 		void Unload();
-        /// <summary>
-        /// Get Epi Info application module memory region.
-        /// </summary>
-        /// <returns></returns>
+        // Get Epi Info application module memory region.
         //IMemoryRegion GetMemoryRegion();
         #endregion Methods
 	}
