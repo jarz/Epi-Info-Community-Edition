@@ -18,8 +18,6 @@ namespace Epi.Windows.Enter
         private EnterMainForm form = null;
         private Container container = null;
         private IModuleManager moduleManager;
-        private string ProjectFilePath = null;
-        private string SelectedView = null;
         #endregion Private Attributes
 
         #region Constructors
@@ -251,8 +249,6 @@ namespace Epi.Windows.Enter
             this.form = null;
             this.container = null;
             this.moduleManager = null;
-            this.ProjectFilePath = null;
-            this.SelectedView = null;
         }
 
     } 

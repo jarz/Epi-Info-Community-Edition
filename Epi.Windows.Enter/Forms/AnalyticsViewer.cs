@@ -18,9 +18,6 @@ namespace Epi.Windows.Enter
         private EpiDashboard.DashboardControl dashboard;
         private ElementHost host;
         private EnterMainForm enterMainForm;
-        private View currentView;
-        private IDbDriver db;
-        private Epi.EnterCheckCodeEngine.RunTimeView loadedRuntimeView;
 
         public AnalyticsViewer(EnterMainForm enterMainForm)
         {
@@ -54,9 +51,6 @@ namespace Epi.Windows.Enter
             this.dashboard = null;
             this.host = null;
             this.enterMainForm = null;
-            this.currentView = null;
-            this.db = null;
-            this.loadedRuntimeView = null;
         }
 
         public void Render(Epi.View view)

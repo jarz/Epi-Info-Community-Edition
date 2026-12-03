@@ -18,7 +18,6 @@ namespace Epi.Windows.Enter
         private View currentView;
         private EnterMainForm enterMainForm;
         private IDbDriver db;
-        private string fields;
         private Epi.EnterCheckCodeEngine.RunTimeView runTimeView;
         private SNAViewer sna;
 
@@ -223,7 +222,6 @@ namespace Epi.Windows.Enter
                 if (!e.View.IsRelatedView)
                 {
                     this.currentView = e.View;
-                    this.fields = null;
                     db = DBReadExecute.GetDataDriver(e.View.Project.FilePath);
                     CreateFromGrid();
                     CreateToGrid();
