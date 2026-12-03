@@ -220,7 +220,7 @@ namespace Epi
         /// </summary>
         public const string GOTOFORM = "GOTOFORM";
         /// <summary>
-        /// <summary>
+        /// Creates a graph.
         /// </summary>
         public const string GRAPH = "GRAPH";
 		/// <summary>
@@ -469,9 +469,9 @@ namespace Epi
         /// </summary>
         public const string ROUND = "ROUND";
 
+        /// <summary>Routes output to a file.</summary>
         /// <remarks>If no output is selected Epi Info will create a new file with a sequential number.</remarks>
         /// <example>ROUTEOUT 'D:\EPIInfo\Monthly_Report.htm' REPLACE</example>
-        /// </summary>
         public const string ROUTEOUT = "ROUTEOUT";
         /// <summary>
         /// Runs an existing program
@@ -597,11 +597,12 @@ namespace Epi
         /// SYSTEMTIME system function
         /// </summary>
         public const string SYSTEMTIME = "SYSTEMTIME";
+        /// <summary>
         /// FIRSTSAVETIME system function
         /// </summary>
-        /// --123
         public const string FIRSTSAVETIME = "FIRSTSAVETIME";
-        ///LASTSAVETIME system function
+        /// <summary>
+        /// LASTSAVETIME system function
         /// </summary>
         public const string LASTSAVETIME = "LASTSAVETIME";
         //---
