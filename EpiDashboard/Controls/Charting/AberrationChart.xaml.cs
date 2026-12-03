@@ -24,7 +24,6 @@ namespace EpiDashboard.Controls.Charting
     /// </summary>
     public partial class AberrationChart : UserControl
     {
-        private AberrationDetectionChartParameters _abChartParameters;
         public AberrationChart()
         {
             InitializeComponent();

@@ -33,9 +33,7 @@ namespace EpiDashboard.Controls
         public event EventHandler FilterRequested;
         public event EventHandler EditRequested;
         private EpiDashboard.Mapping.PointLayerProvider provider;
-        private SimpleMarkerSymbol.SimpleMarkerStyle style;
         private EpiDashboard.Mapping.StandaloneMapControl mapControl;
-        private IMapControl imapcontrol;
         private PointLayerProperties layerprop;
         private Brush colorselected;
         private RowFilterControl rowfiltercontrol;
