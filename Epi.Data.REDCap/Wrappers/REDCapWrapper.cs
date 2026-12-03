@@ -254,9 +254,6 @@ namespace Epi.Data.REDCap.Wrappers
         private class CertInfo
         {
             public string OrganizationId;
-            public string OrganizationName;
-            public DateTime ExpirationDate;
-            public int DataSourceType;
             public string ConnectionString;
         }
 

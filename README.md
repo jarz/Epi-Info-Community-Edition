@@ -87,11 +87,11 @@ treated as errors in both CI builds. Other existing compiler and MSBuild
 warnings remain visible; their cleanup and broader warning gates are still
 outstanding.
 
-The latest local clean `Release|x86` rebuild reports 465 warning-log lines;
+The latest local clean `Release|x86` rebuild reports 461 warning-log lines;
 this includes repeated WPF diagnostics from temporary and primary builds.
 The breakdown is
 `BC40000` (18), `CS0067` (211), `CS0414` (22), `CS0612` (12),
-`CS0618` (77), `CS0649` (21), `MSB3305` (101), and `MSB3884` (3). These
+`CS0618` (77), `CS0649` (17), `MSB3305` (101), and `MSB3884` (3). These
 warnings have not been blanket-suppressed: obsolete compatibility APIs,
 potentially public events, serialized data fields, UI state, external COM
 type-library conversions, and missing legacy rulesets require individual

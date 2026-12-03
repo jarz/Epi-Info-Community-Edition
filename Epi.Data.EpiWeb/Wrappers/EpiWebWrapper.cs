@@ -328,7 +328,6 @@ namespace Epi.Data.EpiWeb.Wrappers
             public string OrganizationId;
             public string OrganizationName;
             public DateTime ExpirationDate;
-            public int DataSourceType;
             public string ConnectionString;
         }
 
