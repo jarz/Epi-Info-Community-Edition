@@ -985,7 +985,6 @@ namespace EpiDashboard
 
         private string customOutputHeading;
         private string customOutputDescription;
-        private string customOutputCaption;
 
         public override string CustomOutputHeading
         {

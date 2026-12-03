@@ -40,11 +40,6 @@ namespace EpiDashboard
         private string customOutputDescription;
 
         /// <summary>
-        /// A custom caption to use for this gadget's table/image output, if applicable
-        /// </summary>
-        private string customOutputCaption;
-
-        /// <summary>
         /// Whether the main variable is a drop-down list field
         /// </summary>
         private bool isDropDownList = false;
@@ -64,16 +59,6 @@ namespace EpiDashboard
         /// </summary>
         private bool isRecoded = false;
                 
-        /// <summary>
-        /// A data structure used for storing the 95% confidence intervals
-        /// </summary>
-        private struct ConfLimit
-        {
-            public string Value;
-            public double Upper;
-            public double Lower;
-        }
-
         #endregion // Private Members
 
         #region Delegates
