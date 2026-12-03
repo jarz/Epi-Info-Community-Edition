@@ -72,7 +72,6 @@ namespace EpiDashboard.Mapping
         private Navigation nav;
         private string defaultMapPath = string.Empty;
         private MapBackgroundType defaultBackgroundType = MapBackgroundType.Satellite;
-        private bool bypassInternetCheck;
         private Brush defaultBackgroundColor = Brushes.White;
         private bool hidePanels = false;
         private PointofInterestProperties pointofinterestproperties;
@@ -180,11 +179,6 @@ namespace EpiDashboard.Mapping
                 this.defaultBackgroundColor = value;
                 SetBackgroundColor(value);
             }
-        }
-
-        void btnBypass_Click(object sender, RoutedEventArgs e)
-        {
-            bypassInternetCheck = true;
         }
 
         void myMap_Loaded(object sender, RoutedEventArgs e)
