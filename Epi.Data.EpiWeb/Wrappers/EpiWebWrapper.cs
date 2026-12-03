@@ -323,17 +323,6 @@ namespace Epi.Data.EpiWeb.Wrappers
             return 0;
         }
 
-        private class Message
-        {
-            public string ResponseId;
-            public string FormId;
-            public string FormName;
-            public string ParentResponseId;
-            public string ParentFormId;
-            public string OKey;
-            public object ResponseQA;
-        }
-
         private class CertInfo
         {
             public string OrganizationId;
@@ -347,12 +336,6 @@ namespace Epi.Data.EpiWeb.Wrappers
         {
             try
             {
-                //Message msg = JsonConvert.DeserializeObject<Message>(json);
-
-                //if (msg.ResponseQA.ToString().Length < 5)
-                //    return dt;
-
-                //DataSet dataSet = JsonConvert.DeserializeObject<DataSet>("{'Table1': [" + msg.ResponseQA.ToString() + "]}");
                 DataSet dataSet = JsonConvert.DeserializeObject<DataSet>("{'Table1': [" + json + "]}");
                 DataTable dataTable = dataSet.Tables["Table1"];
                 dt.Merge(dataTable);
