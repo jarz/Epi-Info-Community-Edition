@@ -59,12 +59,12 @@ namespace Microsoft.Samples.EntityDataReader
   /// of entities in a anonymous type projection before wrapping it in an EntityDataReader.
   /// 
   /// Instead of 
-  /// IEnumerable<Order> orders;
+  /// IEnumerable&lt;Order&gt; orders;
   /// ...
   /// IDataReader dr = orders.AsDataReader();
   /// 
   /// do
-  /// IEnumerable<Order> orders;
+  /// IEnumerable&lt;Order&gt; orders;
   /// ...
   /// var q = from o in orders
   ///         select new 
@@ -105,7 +105,7 @@ namespace Microsoft.Samples.EntityDataReader
       readonly Func<T, object> ValueAccessor;
 
       /// <summary>
-      /// Uses Lamda expressions to create a Func<T,object> that invokes the given property getter.
+      /// Uses Lamda expressions to create a Func&lt;T,object&gt; that invokes the given property getter.
       /// The property value will be extracted and cast to type TProperty
       /// </summary>
       /// <typeparam name="TObject">The type of the object declaring the property.</typeparam>
@@ -915,6 +915,8 @@ namespace Microsoft.Samples.EntityDataReader
     /// </summary>
     /// <typeparam name="T"></typeparam>
     /// <param name="collection"></param>
+    /// <param name="exposeNullableColumns">Whether nullable types are exposed as column types.</param>
+    /// <param name="flattenRelatedObjects">Whether to include properties of related objects.</param>
     /// <returns></returns>
     public static IDataReader AsDataReader<T>(this IEnumerable<T> collection, bool exposeNullableColumns, bool flattenRelatedObjects)
     {
@@ -947,7 +949,7 @@ namespace Microsoft.Samples.EntityDataReader
     /// </summary>
     /// <typeparam name="T">The element type of the collection.</typeparam>
     /// <param name="collection">A collection to wrap in a DataReader</param>
-    /// <param name="cx">The Entity Framework ObjectContext, used for metadata access</param>
+    /// <param name="context">The Entity Framework ObjectContext, used for metadata access</param>
     /// <returns>A DbDataReader wrapping the collection.</returns>
     public static IDataReader AsDataReader<T>(this IEnumerable<T> collection, ObjectContext context) where T: EntityObject 
     {
@@ -963,10 +965,10 @@ namespace Microsoft.Samples.EntityDataReader
     /// </summary>
     /// <typeparam name="T">The element type of the collectin.</typeparam>
     /// <param name="collection">A collection to wrap in a DataReader</param>
+    /// <param name="context">The Entity Framework ObjectContext, used for metadata access</param>
     /// <param name="detachObjects">Option to detach each object in the collection from the ObjectContext.  This can reduce memory usage for queries returning large numbers of objects.</param>
-    /// <param name="prefixReladObjectColumns">If True, qualify the related object keys, if False don't</param>
+    /// <param name="prefixRelatedObjectColumns">If True, qualify the related object keys, if False don't</param>
     /// <returns>A DbDataReader wrapping the collection.</returns>
-    /// <summary>
     public static IDataReader AsDataReader<T>(this IEnumerable<T> collection, ObjectContext context, bool detachObjects, bool prefixRelatedObjectColumns) where T : EntityObject
     {
       EntityDataReaderOptions options = EntityDataReaderOptions.Default;
@@ -993,7 +995,7 @@ namespace Microsoft.Samples.EntityDataReader
     /// </summary>
     /// <typeparam name="T">The element type of the collection.</typeparam>
     /// <param name="collection">The collection to copy to a DataTable</param>
-    /// <param name="cx">The Entity Framework ObjectContext, used for metadata access</param>
+    /// <param name="context">The Entity Framework ObjectContext, used for metadata access</param>
     /// <returns>A DataTable containing the scalar projection of the collection.</returns>
     public static DataTable ToDataTable<T>(this IEnumerable<T> collection, ObjectContext context) where T: EntityObject 
     {
