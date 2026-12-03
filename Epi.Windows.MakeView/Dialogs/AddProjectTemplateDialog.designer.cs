@@ -163,10 +163,7 @@ namespace Epi.Windows.MakeView.Dialogs
 
 
         private System.Windows.Forms.Button btnOK;
-		private System.Windows.Forms.Button Button1;
 		private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.ColorDialog colorDialog1;
-        private System.Windows.Forms.OpenFileDialog openFileDialog1;
         private System.Windows.Forms.TextBox textBoxTemplateName;
         private System.Windows.Forms.Label labelTemplateName;
         private System.Windows.Forms.TextBox textBoxDescription;

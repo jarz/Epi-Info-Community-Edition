@@ -174,7 +174,6 @@ namespace Epi.Windows.MakeView.Dialogs.FieldDefinitionDialogs
 		}
 		#endregion
 
-		private System.Windows.Forms.Button btnLabelFont;
         private System.Windows.Forms.Button btnColor;
     }
 }
