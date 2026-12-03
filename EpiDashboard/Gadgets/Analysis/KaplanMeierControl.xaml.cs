@@ -32,25 +32,8 @@ namespace EpiDashboard
     {
         #region Private Variables
 
-        private struct VariableRow 
-        {
-            public string variableName;
-            public double oddsRatio;
-            public double ninetyFivePercent;
-            public double ci;
-            public double coefficient;
-            public double se;
-            public double Z;
-            public double P;
-        }
-
         private struct RegressionResults
         {
-            public List<VariableRow> variables;
-            public string convergence;
-            public int iterations;
-            public double finalLikelihood;
-            public int casesIncluded;
             public double scoreStatistic;
             public double scoreDF;
             public double scoreP;
@@ -58,7 +41,6 @@ namespace EpiDashboard
             public double LRDF;
             public double LRP;
             public string errorMessage;
-            public StatisticsRepository.LogisticRegression.LogisticRegressionResults regressionResults;            
         }
         #endregion // Private Variables
 
@@ -485,7 +467,6 @@ namespace EpiDashboard
                         }
                         else
                         {
-                            StatisticsRepository.LogisticRegression logisticRegression = new StatisticsRepository.LogisticRegression();
 							StatisticsRepository.EIKaplanMeierSurvival kmSurvival = new StatisticsRepository.EIKaplanMeierSurvival();
 							IAnalysisStatisticContext contexxt = new Object() as IAnalysisStatisticContext;
 							kmSurvival.contextInputVariableList = inputVariableList;
@@ -557,37 +538,13 @@ namespace EpiDashboard
 							this.Dispatcher.BeginInvoke(new SetChartDataDelegate(SetChartData), dataList, treatmentStartIndexes, treatmentNames);
 							//                            Array logRegressionResults = Epi.Statistics.SharedResources.LogRegressionWithR(regressTable);
 
-							results.casesIncluded = 0;
-                            results.convergence = results.regressionResults.convergence;
-                            results.finalLikelihood = 0;
-                            results.iterations = 0;
                             results.errorMessage = "";
-                            results.variables = new List<VariableRow>();
 
                             if (!string.IsNullOrEmpty(results.errorMessage))
                             {
                                 throw new ApplicationException(results.errorMessage);
 
                             }
-                            if (results.regressionResults.variables != null)
-                            {
-                                foreach (StatisticsRepository.LogisticRegression.VariableRow vrow in results.regressionResults.variables)
-                                {
-                                    VariableRow nrow = new VariableRow();
-                                    nrow.coefficient = vrow.coefficient;
-                                    nrow.ci = vrow.ci;
-                                    nrow.P = vrow.P;
-                                    nrow.ninetyFivePercent = vrow.ninetyFivePercent;
-                                    nrow.oddsRatio = vrow.oddsRatio;
-                                    nrow.se = vrow.se;
-                                    nrow.variableName = vrow.variableName;
-                                    nrow.Z = vrow.Z;
-                                    results.variables.Add(nrow);
-                                }
-
-                                
-                            }
-
                         }
 
                         this.Dispatcher.BeginInvoke(new RenderGridDelegate(RenderRegressionResults), results);
@@ -634,7 +591,7 @@ namespace EpiDashboard
             waitPanel.Visibility = System.Windows.Visibility.Collapsed;
             btnRun.IsEnabled = true;
 
-            if (!string.IsNullOrEmpty(results.errorMessage) || results.variables == null)
+            if (!string.IsNullOrEmpty(results.errorMessage))
             {                
                 grdParameters.Visibility = System.Windows.Visibility.Hidden;
             }

@@ -58,7 +58,6 @@ namespace EpiDashboard
             public double LRDF;
             public double LRP;
             public string errorMessage;
-            public StatisticsRepository.LogisticRegression.LogisticRegressionResults regressionResults;            
         }
         #endregion // Private Variables
 
@@ -590,7 +589,6 @@ namespace EpiDashboard
 							this.Dispatcher.BeginInvoke(new SetChartDataDelegate(SetChartData), dataList, treatmentStartIndexes, treatmentNames);
 							
 							results.casesIncluded = 0;
-                            results.convergence = results.regressionResults.convergence;
                             results.finalLikelihood = 0;
                             results.iterations = 0;
                             results.errorMessage = "";
