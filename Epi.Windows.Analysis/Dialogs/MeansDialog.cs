@@ -72,7 +72,6 @@ namespace Epi.Windows.Analysis.Dialogs
         private string strMeansOf = "*";
         private string strCrossTab = "";
         private string strWeight = "";
-        private string strStrata = "";
 
         #endregion Private Properties
 

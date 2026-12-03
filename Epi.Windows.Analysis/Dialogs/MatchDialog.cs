@@ -42,7 +42,6 @@ namespace Epi.Windows.Analysis.Dialogs
 
         string strExposure = "";
         string strOutcome = "";
-        string strWeight = "";
 
         #endregion Private Properties
 
