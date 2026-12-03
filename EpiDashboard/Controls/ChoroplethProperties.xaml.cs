@@ -58,7 +58,6 @@ namespace EpiDashboard.Controls
         public RowFilterControl rowFilterControl { get; set; }
         public DataFilters datafilters { get; set; }
 
-        private System.Xml.XmlElement currentElement;
         private string shapeFilePath;
 
         public ListLegendTextDictionary ListLegendText = new ListLegendTextDictionary();
@@ -2022,43 +2021,6 @@ namespace EpiDashboard.Controls
                 }
             }
 
-            if (currentElement != null)
-            {
-                foreach (System.Xml.XmlElement child in currentElement.ChildNodes)
-                {
-                    if (child.Name.Equals("dataKey"))
-                    {
-                        cmbDataKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("shapeKey"))
-                    {
-                        cmbShapeKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("value"))
-                    {
-                        cmbValue.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotValue"))
-                    {
-                        // txtDotValue.Text = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotColor"))
-                    {
-                        //rctDotColor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(child.InnerText));
-                    }
-                }
-
-                legTitle.Text = LayerProvider.LegendText;
-                
-                if (LayerProvider.ShowPolyLabels == true)
-                {
-                    showPolyLabels.IsChecked = true;
-                }
-                else
-                {
-                    showPolyLabels.IsChecked = false;
-                }
-            }
         }
 
         void choroKMLprovider_FeatureLoaded(string serverName, IDictionary<string, object> featureAttributes)
@@ -2078,33 +2040,6 @@ namespace EpiDashboard.Controls
                 }
             }
             
-            if (currentElement != null)
-            {
-                foreach (System.Xml.XmlElement child in currentElement.ChildNodes)
-                {
-                    if (child.Name.Equals("dataKey"))
-                    {
-                        cmbDataKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("shapeKey"))
-                    {
-                        cmbShapeKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("value"))
-                    {
-                        cmbValue.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotValue"))
-                    {
-                        //txtDotValue.Text = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotColor"))
-                    {
-                        //rctDotColor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(child.InnerText));
-                    }
-                }
-                // RenderMap();
-            }
         }
 
 

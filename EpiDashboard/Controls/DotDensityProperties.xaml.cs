@@ -37,7 +37,6 @@ namespace EpiDashboard.Controls
         //public RowFilterControl rowFilterControl { get; protected set; }                  
         public RowFilterControl rowFilterControl { get; set; }  
         public DataFilters dataFilters;
-        private System.Xml.XmlElement currentElement;
         public event EventHandler MapGenerated;
         public event EventHandler FilterRequested;
         public event EventHandler EditRequested;
@@ -790,33 +789,6 @@ namespace EpiDashboard.Controls
                     }
                  }
             }
-            if (currentElement != null)
-            {
-                foreach (System.Xml.XmlElement child in currentElement.ChildNodes)
-                {
-                    if (child.Name.Equals("dataKey"))
-                    {
-                        cmbDataKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("shapeKey"))
-                    {
-                       cmbShapeKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("value"))
-                    {
-                        cmbValue.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotValue"))
-                    {
-                        txtDotValue.Text = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotColor"))
-                    {
-                       rctDotColor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(child.InnerText));
-                    }
-                }
-              //  RenderMap();
-            }
         }
 
         void KMLprovider_FeatureLoaded(string serverName, IDictionary<string, object> featureAttributes)
@@ -834,33 +806,6 @@ namespace EpiDashboard.Controls
                         kmllayerprop.cbxShapeKey.Items.Add(key);
                     }
                  }
-            }
-            if (currentElement != null)
-            {
-                foreach (System.Xml.XmlElement child in currentElement.ChildNodes)
-                {
-                    if (child.Name.Equals("dataKey"))
-                    {
-                        cmbDataKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("shapeKey"))
-                    {
-                        cmbShapeKey.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("value"))
-                    {
-                        cmbValue.SelectedItem = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotValue"))
-                    {
-                        txtDotValue.Text = child.InnerText;
-                    }
-                    if (child.Name.Equals("dotColor"))
-                    {
-                        rctDotColor.Fill = new SolidColorBrush((Color)ColorConverter.ConvertFromString(child.InnerText));
-                    }
-                }
-             //   RenderMap();
             }
         }
 
