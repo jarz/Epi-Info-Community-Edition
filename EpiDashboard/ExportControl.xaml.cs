@@ -41,7 +41,6 @@ namespace EpiDashboard
         private List<string> exportFields;
         private bool allFieldsSelected = true;
         private bool useTabOrder;
-        private bool useFieldPrompts;
         private const string SEPARATOR = StringLiterals.COMMA;
         private bool loadingCombos = false;
         #endregion // Private Members
@@ -1091,11 +1090,6 @@ namespace EpiDashboard
             {
                 allFieldsSelected = false;
             }
-
-            if (checkboxUsePrompts.IsChecked == true)
-                useFieldPrompts = true;
-            else
-                useFieldPrompts = false;
 
             if (checkboxTabOrder.IsChecked == true)
                 useTabOrder = true;

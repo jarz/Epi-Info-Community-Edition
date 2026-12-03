@@ -47,10 +47,6 @@ namespace EpiDashboard
         private int rowCount = 1;
         private int columnCount = 1;
         private Dictionary<string, string> inputVariableList;
-        private bool exposureIsDropDownList = false;
-        private bool exposureIsCommentLegal = false;
-        private bool exposureIsOptionField = false;
-        private bool outcomeIsNumeric = false;
         private bool smartTable = true;
        // private bool showPercents = true;
         private bool? isRunningGrouped2x2 = null;

@@ -23,8 +23,6 @@ namespace EpiDashboard.Controls.GadgetProperties
     {
         private const int MAX_ROW_LIMIT = 2000;
 
-        bool _numerDistinct = true;
-        bool _denomDistinct = true;
         DataFilters _numerFilter = null;
         DataFilters _denomFilter = null;
 

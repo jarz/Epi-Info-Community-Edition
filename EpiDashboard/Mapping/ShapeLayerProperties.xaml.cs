@@ -31,8 +31,6 @@ namespace EpiDashboard.Mapping
         public event EventHandler EditRequested;
         private bool flagrunedit;
 
-        private bool isReadOnlyMode;
-
         public ShapeLayerProperties(ESRI.ArcGIS.Client.Map myMap)
         {
             InitializeComponent();
@@ -104,7 +102,6 @@ namespace EpiDashboard.Mapping
         public void MakeReadOnly()
         {
             grdMain.Width = 700;
-            isReadOnlyMode = true;
         }
 
         public StackPanel LegendStackPanel

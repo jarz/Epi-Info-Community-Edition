@@ -69,7 +69,6 @@ namespace EpiDashboard.Controls
         private string mruSelectedDatabaseName;
         private Project selectedProject;
         private object selectedDataSource;
-        private bool ignoreDataFormatIndexChange = false;
         private string savedConnectionStringDescription = string.Empty;
         private string sqlQuery = string.Empty;
         private Configuration config;
@@ -186,26 +185,18 @@ namespace EpiDashboard.Controls
         /// </summary>
         private void PopulateDataSourcePlugIns()
         {
-            try
+            if (cmbDatabaseType.Items.Count == 0)
             {
-                ignoreDataFormatIndexChange = true;
-                if (cmbDatabaseType.Items.Count == 0)
+                cmbDatabaseType.Items.Clear();
+
+                cmbDatabaseType.Items.Add(new ComboBoxItem(null, "Epi Info 7 Project", null));
+
+                foreach (Epi.DataSets.Config.DataDriverRow row in config.DataDrivers)
                 {
-                    cmbDatabaseType.Items.Clear();
-
-                    cmbDatabaseType.Items.Add(new ComboBoxItem(null, "Epi Info 7 Project", null));
-
-                    foreach (Epi.DataSets.Config.DataDriverRow row in config.DataDrivers)
-                    {
-                        cmbDatabaseType.Items.Add(new ComboBoxItem(row.Type, row.DisplayName, null));
-                    }
+                    cmbDatabaseType.Items.Add(new ComboBoxItem(row.Type, row.DisplayName, null));
                 }
-                cmbDatabaseType.SelectedIndex = 0;
             }
-            finally
-            {
-                ignoreDataFormatIndexChange = false;
-            }
+            cmbDatabaseType.SelectedIndex = 0;
         }
 
         /// <summary>
