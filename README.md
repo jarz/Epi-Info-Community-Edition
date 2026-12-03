@@ -120,6 +120,9 @@ Isolated `Debug|AnyCPU` rebuilds of the Enter check-code engine and menu
 command plugin also pass with level 4 enabled and prebuilt dependencies. Both
 report a missing `AllRules.ruleset` (`MSB3884`); the menu plugin additionally
 reports an unassigned field in an incomplete parser rule (`CS0649`).
+The legacy `Tests` project also passes an isolated `Debug|AnyCPU` rebuild
+with level 4 enabled and prebuilt `EpiDashboard` output, with no compiler
+diagnostics in the project probe.
 
 The remaining diagnostics are retained for specific reasons: `BC40000` is
 from legacy Visual Basic compatibility layout calls whose output has not been
