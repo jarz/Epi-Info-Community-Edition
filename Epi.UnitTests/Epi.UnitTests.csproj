@@ -91,6 +91,10 @@
       <Project>{80BCBF83-6ED7-414E-97AB-F8E2972C8600}</Project>
       <Name>Epi.Data.Office</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Epi.ImportExport\Epi.ImportExport.csproj">
+      <Project>{B5F72DDF-5349-4C03-9285-AE35110BA6CD}</Project>
+      <Name>Epi.ImportExport</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Epi.Statistics\Epi.Statistics.csproj">
       <Project>{86B1B837-AE10-4833-97E5-DAEC7748F852}</Project>
       <Name>Epi.Statistics</Name>
@@ -124,6 +128,7 @@
     <Compile Include="AdvancedAnalysisTests.cs" />
     <Compile Include="AnalysisTest.cs" />
     <Compile Include="CommandBlockTests.cs" />
+    <Compile Include="RowFilterConditionTests.cs" />
     <Compile Include="CheckCode\CheckCodeExecutionTests.cs" />
     <Compile Include="CheckCode\CheckCodeGrammarTests.cs" />
     <Compile Include="CheckCode\CheckCodeTestSupport.cs" />
