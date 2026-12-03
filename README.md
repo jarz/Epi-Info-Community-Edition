@@ -86,3 +86,45 @@ not assigned on every path), `BC42020` (implicit `Object` local), and `BC42099`
 treated as errors in both CI builds. Other existing compiler and MSBuild
 warnings remain visible; their cleanup and broader warning gates are still
 outstanding.
+
+The latest local clean `Release|x86` rebuild reports 472 warning-log lines;
+this includes repeated WPF diagnostics from temporary and primary builds and
+was run with uncommitted survey, CheckCode, and map changes. The breakdown is
+`BC40000` (18), `CS0067` (211), `CS0414` (22), `CS0612` (12),
+`CS0618` (77), `CS0649` (28), `MSB3305` (101), and `MSB3884` (3). These
+warnings have not been blanket-suppressed: obsolete compatibility APIs,
+potentially public events, serialized data fields, UI state, external COM
+type-library conversions, and missing legacy rulesets require individual
+review. Stale, unassigned logistic-regression result fields were removed from
+the Kaplan-Meier and Cox proportional-hazards paths; those controls use their
+survival-analysis result arrays. The unused `GuiMediator` dirty flag,
+unread record-permission flags, and dead test-result fields were also removed.
+`Epi.UnitTests` builds for x86 and reports 60 passed, 3 skipped, with no
+test-project compiler warnings; rebuilding its dependencies still reports the
+missing legacy ruleset warning.
+`Tests` compiles with no warnings when its project references are prebuilt;
+rebuilding its dependency graph as `Release|AnyCPU` reports 3,128 warning-log
+lines, mostly XML-documentation warnings in referenced projects. That legacy
+map test has a developer-specific path and no assertions. The wider solution
+matrix remains unvalidated; the Silverlight 5 client cannot build without its
+missing targets, and the installer project requires unavailable Visual Studio
+installer tooling.
+
+For `Epi.Core` alone, an isolated `Debug|AnyCPU` rebuild using a prebuilt
+Debug plugin dependency produced one warning (`CS0067` for the public
+`ConfigurationUpdated` event), down from 160 warning-log lines when normal
+warning level 4 was first enabled. This probe does not validate the full
+Debug solution or its dependency graph. Other project configurations still
+have warning level 0 and need separate review.
+
+The remaining diagnostics are retained for specific reasons: `BC40000` is
+from legacy Visual Basic compatibility layout calls whose output has not been
+verified against replacements; `CS0067` and `CS0414` cover compatibility
+events, callbacks, and access state that may be externally observed;
+`CS0612` and `CS0618` cover legacy dashboard and data APIs that need targeted
+migration; `CS0649` includes provider response/certificate state and an
+incomplete legacy rule; `MSB3305` comes from Windows Portable Device COM
+type-library signatures that the importer cannot marshal directly; and
+`MSB3884` comes from three projects referencing a Visual Studio 2010 ruleset
+not installed with the current toolchain. These warnings remain visible
+rather than being suppressed.
