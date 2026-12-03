@@ -126,6 +126,10 @@ diagnostics in the project probe.
 `Epi.Analysis.Statistics` also passes an isolated `Debug|AnyCPU` rebuild with
 level 4 enabled and prebuilt Debug dependencies, with no compiler diagnostics
 in the project probe.
+`Epi.Data.SqlServer` also passes an isolated `Debug|AnyCPU` rebuild with level
+4 enabled. XML documentation mismatches in `SqlDatabase` and `SqlDBFactory`
+were corrected; the only remaining project diagnostic is the missing
+`AllRules.ruleset` (`MSB3884`).
 
 The remaining diagnostics are retained for specific reasons: `BC40000` is
 from legacy Visual Basic compatibility layout calls whose output has not been
