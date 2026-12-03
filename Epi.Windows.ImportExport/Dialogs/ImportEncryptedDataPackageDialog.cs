@@ -24,9 +24,7 @@ namespace Epi.Windows.ImportExport.Dialogs
     public partial class ImportEncryptedDataPackageDialog : Form
     {
         #region Private Members
-        private Project sourceProject;
         private readonly Project destinationProject;
-        private IDbDriver sourceProjectDataDriver;
         private readonly View destinationView;
         private Configuration config;        
         private BackgroundWorker importWorker;
@@ -139,12 +137,6 @@ namespace Epi.Windows.ImportExport.Dialogs
                     rdbAppend.Checked = true;
                     break;
             }
-        }
-
-        private IDbDriver SetupSourceProject()
-        {
-            sourceProjectDataDriver = DBReadExecute.GetDataDriver(sourceProject.FilePath);
-            return sourceProjectDataDriver;
         }
 
         private void btnBrowse_Click(object sender, EventArgs e)

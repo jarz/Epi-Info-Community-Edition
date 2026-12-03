@@ -34,7 +34,6 @@ namespace Epi.Windows.ImportExport.Dialogs
         private BackgroundWorker packageWorker;
         private static object syncLock = new object();
         private Stopwatch stopwatch;
-        private bool packageFinished = false;
         private string FormName = "";
         private Query selectQuery;
         private string customSalt = "";
@@ -510,8 +509,6 @@ namespace Epi.Windows.ImportExport.Dialogs
             btnRowFilter.Enabled = true;
             btnFormDataRemoval.Enabled = true;
             btnGridDataRemoval.Enabled = true;
-
-            packageFinished = true;
 
             this.Cursor = Cursors.Default;
 
