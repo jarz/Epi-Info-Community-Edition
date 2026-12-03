@@ -242,13 +242,13 @@ namespace Epi.Data.REDCap.Wrappers
 
         private class Message
         {
-            public string ResponseId;
-            public string FormId;
-            public string FormName;
-            public string ParentResponseId;
-            public string ParentFormId;
-            public string OKey;
-            public object ResponseQA;
+            public string ResponseId { get; set; }
+            public string FormId { get; set; }
+            public string FormName { get; set; }
+            public string ParentResponseId { get; set; }
+            public string ParentFormId { get; set; }
+            public string OKey { get; set; }
+            public object ResponseQA { get; set; }
         }
 
         private class CertInfo

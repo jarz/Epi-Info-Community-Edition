@@ -87,8 +87,9 @@ treated as errors in both CI builds. Other existing compiler and MSBuild
 warnings remain visible; their cleanup and broader warning gates are still
 outstanding.
 
-The latest local clean `Release|x86` rebuild reports 459 warning-log lines;
-this includes repeated WPF diagnostics from temporary and primary builds.
+The last fully validated clean `Release|x86` solution rebuild, before the
+latest focused warning fixes, reported 459 warning-log lines; this includes
+repeated WPF diagnostics from temporary and primary builds.
 The breakdown is
 `BC40000` (18), `CS0067` (211), `CS0414` (22), `CS0612` (12),
 `CS0618` (77), `CS0649` (15), `MSB3305` (101), and `MSB3884` (3). These
@@ -102,6 +103,11 @@ unread record-permission flags, and dead test-result fields were also removed.
 `Epi.UnitTests` builds for x86 and reports 60 passed, 3 skipped, with no
 test-project compiler warnings; rebuilding its dependencies still reports the
 missing legacy ruleset warning.
+Subsequent isolated dashboard and REDCap Release builds removed six obsolete
+dashboard-parameter warning lines and all seven never-assigned-field warnings
+from the REDCap JSON message model. A before/after Newtonsoft probe confirmed
+that each payload member, including `ResponseQA`, still deserializes. A full
+solution rebuild has not yet verified the new aggregate warning count.
 `Tests` compiles with no warnings when its project references are prebuilt;
 rebuilding its dependency graph as `Release|AnyCPU` reports 3,128 warning-log
 lines, mostly XML-documentation warnings in referenced projects. That legacy
