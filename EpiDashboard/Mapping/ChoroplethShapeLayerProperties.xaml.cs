@@ -39,7 +39,7 @@ namespace EpiDashboard.Mapping
             get { return _colorRampType; }
         }
 
-        private bool _useCustomColors;
+        private bool _useCustomColors = false;
         public bool UseCustomColors
         {
             get { return _useCustomColors; }

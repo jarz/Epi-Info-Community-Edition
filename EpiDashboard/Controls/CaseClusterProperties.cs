@@ -34,13 +34,11 @@ namespace EpiDashboard.Controls
         public event EventHandler EditRequested;
 
         private EpiDashboard.Mapping.ClusterLayerProvider provider;
-        private SimpleMarkerSymbol.SimpleMarkerStyle style;
+        private SimpleMarkerSymbol.SimpleMarkerStyle style = default(SimpleMarkerSymbol.SimpleMarkerStyle);
         private EpiDashboard.Mapping.StandaloneMapControl mapControl;
-        private IMapControl imapcontrol;
         public ClusterLayerProperties layerprop;
         private Brush colorselected;
         private RowFilterControl rowfiltercontrol;
-        private DataFilters datafilters;
 
         public CaseClusterProperties(EpiDashboard.Mapping.StandaloneMapControl mapControl, ESRI.ArcGIS.Client.Map myMap, ClusterLayerProperties clusterprop)
         {
