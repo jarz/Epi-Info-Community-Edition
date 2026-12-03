@@ -78,8 +78,6 @@ namespace Epi.Windows.Enter.PresentationLogic
         private System.Drawing.Printing.PrintDocument printDocument;
         private List<Control> controlsList;
         private Dictionary<Field, Control> fieldControls;
-        private bool autoSearchMessageDisplayed;
-        private bool dirty;
         private bool isNewRecord;
         public EnterCheckCodeEngine.CheckCodeEngine EnterCheckCodeEngine;
         private Configuration config;
@@ -186,7 +184,6 @@ namespace Epi.Windows.Enter.PresentationLogic
                 {
                     return false;
                 }
-                // return dirty;
             }
             set
             {
@@ -306,7 +303,6 @@ namespace Epi.Windows.Enter.PresentationLogic
         /// </summary>
         public void ResetVariables()
         {
-            this.autoSearchMessageDisplayed = false;
             this.canvas.EnableTabToNextControl = false;
         }
 

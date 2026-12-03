@@ -1199,7 +1199,6 @@ namespace Epi.Windows.Enter.PresentationLogic
                     DialogResult result = dialog.ShowDialog();
                     if (result == DialogResult.OK && false == ShowContinueNewDialog)
                     {
-                        this.dirty = false;
                         this.view.IsDirty = false;
                         this.GoToRecordHandler(this, new GoToRecordEventArgs(this.MainForm.RecordId));
                     }
@@ -1343,7 +1342,6 @@ namespace Epi.Windows.Enter.PresentationLogic
                     DialogResult result = dialog.ShowDialog();
                     if (result == DialogResult.OK && false == ShowContinueNewDialog)
                     {
-                        this.dirty = false;
                         this.view.IsDirty = false;
                         this.GoToRecordHandler(this, new GoToRecordEventArgs(this.MainForm.RecordId));
                     }
