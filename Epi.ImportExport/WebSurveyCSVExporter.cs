@@ -17,7 +17,6 @@ namespace Epi.ImportExport
         private Guid surveyKey;
         private Guid orgKey;
         private Guid secToken;
-        private int rowsExported;
         private Configuration config;
         private SurveyManagerService.ManagerServiceClient client;
         private List<WebFieldData> wfList;
@@ -49,7 +48,6 @@ namespace Epi.ImportExport
             this.secToken = pSecurityToken;
             this.orgKey = pOrganizationKey;
             this.surveyKey = pSurveyKey;
-            this.rowsExported = 0;
             Construct();
         }
         #endregion // Constructors
@@ -75,7 +73,6 @@ namespace Epi.ImportExport
         {
             OnSetStatusMessage(ImportExportSharedStrings.WEB_CSV_EXPORT_CONNECTING);
 
-            rowsExported = 0;
             WordBuilder wb = new WordBuilder(SEPARATOR);
             StreamWriter sw = null;
 
@@ -152,7 +149,6 @@ namespace Epi.ImportExport
                 }
 
                 sw.WriteLine(wb.ToString());
-                rowsExported = 0;
 
 
                 foreach (SurveyManagerService.SurveyAnswerResponse R in Results)
