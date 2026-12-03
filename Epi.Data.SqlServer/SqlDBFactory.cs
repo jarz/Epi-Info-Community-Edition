@@ -167,6 +167,7 @@ namespace Epi.Data.SqlServer
         /// </summary>
         /// <remarks>In the case of SQL Server, it is not possible to build a default connection string using just a database name. You also need to provide a default server.</remarks>
         /// <param name="databaseName">Name of the database</param>
+        /// <param name="projectName">Optional project name used by providers that support project-specific defaults.</param>
         /// <returns>A connection string</returns>
         public DbConnectionStringBuilder RequestDefaultConnection(string databaseName, string projectName = "")
         {

@@ -1068,8 +1068,8 @@ namespace Epi.Data.SqlServer
         }
 
         /// <summary>
-        /// Compact the database
-        /// << may only apply to Access databases >>
+        /// Compact the database.
+        /// This operation is only applicable to database types that support compaction.
         /// </summary>
         public override bool CompactDatabase()
         {
@@ -1624,6 +1624,7 @@ namespace Epi.Data.SqlServer
         /// Executes a query and returns a stream of rows
         /// </summary>
         /// <param name="selectQuery">The query to be executed against the database</param>
+        /// <param name="commandBehavior">Options for executing the command and returning rows.</param>
         /// <returns>A data reader object</returns>
         public override IDataReader ExecuteReader(Query selectQuery, CommandBehavior commandBehavior)
         {
