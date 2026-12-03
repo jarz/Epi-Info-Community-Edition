@@ -48,7 +48,6 @@ namespace Epi.Core.EnterInterpreter
     public class EpiInterpreterParser : IEnterInterpreter
     {
         private const string name = "EpiEnterInterpreter";
-        private bool IsExecuteMode = false;
         private IEnterInterpreterHost host = null;
         private LALRParser parser;
         private IEnterInterpreterHost EnterCheckCodeInterface = null;
@@ -228,7 +227,6 @@ namespace Epi.Core.EnterInterpreter
                 this.RuleContext.CommandVariableCheck = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
                 this.commandText = source;
-                this.IsExecuteMode = false;
                 parser.TrimReductions = true;
                 parser.Parse(source);
 
@@ -252,7 +250,6 @@ namespace Epi.Core.EnterInterpreter
                     IsExecuteError = false;
                     this.RuleContext.CommandVariableCheck = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
                     this.commandText = source;
-                    this.IsExecuteMode = true;
                     parser.TrimReductions = true;
                     parser.Parse(source);
                     this.RuleContext.CommandVariableCheck = null;
