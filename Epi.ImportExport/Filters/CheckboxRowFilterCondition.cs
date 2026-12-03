@@ -19,9 +19,9 @@ namespace Epi.ImportExport
         /// <summary>
         /// Constructor
         /// </summary>
-        public CheckboxRowFilterCondition(string sql, string columnName, string paramName, object value) :
-            base(sql, columnName, paramName, value)
+        public CheckboxRowFilterCondition(string sql, string columnName, string paramName, object value)
         {
+            InitializeLegacy(sql, columnName, paramName, value);
         }
         #endregion // Constructors
 

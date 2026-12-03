@@ -19,9 +19,9 @@ namespace Epi.ImportExport
         /// <summary>
         /// Constructor
         /// </summary>
-        public DateTimeRowFilterCondition(string sql, string columnName, string paramName, object value) :
-            base(sql, columnName, paramName, value)
+        public DateTimeRowFilterCondition(string sql, string columnName, string paramName, object value)
         {
+            InitializeLegacy(sql, columnName, paramName, value);
         }
         #endregion // Constructors
 

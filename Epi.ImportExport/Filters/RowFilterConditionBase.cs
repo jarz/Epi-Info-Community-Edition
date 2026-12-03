@@ -29,6 +29,11 @@ namespace Epi.ImportExport
         [Obsolete("Passing in SQL directly should no longer be done. Use other constructor that builds the SQL from the inputs.", false)]
         public RowFilterConditionBase(string sql, string columnName, string paramName, object value)
         {
+            InitializeLegacy(sql, columnName, paramName, value);
+        }
+
+        protected void InitializeLegacy(string sql, string columnName, string paramName, object value)
+        {
             this.Sql = sql;
             this.ColumnName = columnName;
             this.ParameterName = paramName;
