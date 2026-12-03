@@ -2816,8 +2816,8 @@ Global
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x64.ActiveCfg = Release|Any CPU
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x64.Build.0 = Release|Any CPU
-		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x86.ActiveCfg = Release|Any CPU
-		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x86.Build.0 = Release|Any CPU
+		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x86.ActiveCfg = Release|x86
+		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Release|x86.Build.0 = Release|x86
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Setup (Release)|Any CPU.ActiveCfg = Release|Any CPU
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Setup (Release)|Any CPU.Build.0 = Release|Any CPU
 		{B7DDC22F-4E01-4795-81F5-7019B3C4E3B0}.Setup (Release)|ARM.ActiveCfg = Release|Any CPU
@@ -2983,8 +2983,8 @@ Global
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x64.ActiveCfg = Release|Any CPU
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x64.Build.0 = Release|Any CPU
-		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x86.ActiveCfg = Release|Any CPU
-		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x86.Build.0 = Release|Any CPU
+		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x86.ActiveCfg = Release|x86
+		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Release|x86.Build.0 = Release|x86
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Setup (Release)|Any CPU.ActiveCfg = Release|Any CPU
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Setup (Release)|Any CPU.Build.0 = Release|Any CPU
 		{2BF30720-78CF-4600-A28A-FF1A6756FE3F}.Setup (Release)|ARM.ActiveCfg = Release|Any CPU
@@ -3067,8 +3067,8 @@ Global
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|Mixed Platforms.Build.0 = Release|Any CPU
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x64.ActiveCfg = Release|Any CPU
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x64.Build.0 = Release|Any CPU
-		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x86.ActiveCfg = Release|Any CPU
-		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x86.Build.0 = Release|Any CPU
+		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x86.ActiveCfg = Release|x86
+		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Release|x86.Build.0 = Release|x86
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Setup (Release)|Any CPU.ActiveCfg = Release|Any CPU
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Setup (Release)|Any CPU.Build.0 = Release|Any CPU
 		{F9701A79-3A01-4566-BCAE-BB78E018DDA6}.Setup (Release)|ARM.ActiveCfg = Release|Any CPU
