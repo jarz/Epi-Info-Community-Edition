@@ -2704,9 +2704,7 @@ namespace EpiDashboard
             }
             #endregion // Input Validation
 
-            IGadgetParameters inputs = new GadgetParameters();
-            ((GadgetParameters)inputs).MainVariableName = string.Empty;
-            ((GadgetParameters)inputs).MainVariableNames = new List<string>();
+            IGadgetParameters inputs = new GadgetParametersBase();
             inputs.ColumnNames = columnNames;
             inputs.CustomFilter = customFilter;
             inputs.CustomSortColumnName = string.Empty;
