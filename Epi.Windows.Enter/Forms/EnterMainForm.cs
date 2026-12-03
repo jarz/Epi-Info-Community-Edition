@@ -67,8 +67,6 @@ namespace Epi.Windows.Enter
         private ProjectPermissions permissions;
         private EnterUIConfig UIConfig { get; set; }
         private bool canInsertRecords = true;
-        private bool canUpdateRecords = true;
-        private bool canSelectRecords = true;
         private bool allowOnlyRecordOnly = false;
        
         private bool AllowOneRecordOnly
@@ -1477,25 +1475,6 @@ namespace Epi.Windows.Enter
                     if (!permissions.TablesWithInsertPermissions.Contains(page.TableName))
                     {
                         canInsertRecords = false;
-                        break;
-                    }
-                }
-            }
-
-            canUpdateRecords = true;
-
-            if (!permissions.TablesWithUpdatePermissions.Contains(view.TableName))
-            {
-                canUpdateRecords = false;
-            }            
-
-            if (canInsertRecords)
-            {
-                foreach (Page page in view.Pages)
-                {
-                    if (!permissions.TablesWithUpdatePermissions.Contains(page.TableName))
-                    {
-                        canUpdateRecords = false;
                         break;
                     }
                 }
