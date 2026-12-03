@@ -14,7 +14,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     {
         string Identifier1 = null;
         string Identifier2 = null;
-        AnalysisRule RecodeList = null;
         private RecodeList _recodeList = null;
         public Rule_Recode(Rule_Context pContext, NonterminalToken pToken)
             : base(pContext)
@@ -35,7 +34,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             this._recodeList = new RecodeList(this.Identifier2, this.Identifier1);
             this.SetRecodeList((NonterminalToken)pToken.Tokens[4]);
             //RecodeRules = this.GetCommandElement(pToken.Tokens, 5).Split(new char[] {'\r','\n' }, StringSplitOptions.RemoveEmptyEntries);
-            //this.RecodeList = new Rule_RecodeList(pContext, (NonterminalToken)pToken.Tokens[4]);
         }
 
 

@@ -18,13 +18,11 @@ namespace Epi.Core.AnalysisInterpreter.Rules
         bool IsExceptionList = false;
         string CommandText = null;
         string ListOption = null;
-        bool isHTMLOption = false;
         Configuration config = null;
         string repOfYes;
         string repOfNo;
         string repOfMissing;
         bool isEpi7Project = false;
-        bool isEpi7View = false;
         View CurrentView = null;
 
 
@@ -155,7 +153,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
                 case "<ListHTMLOptNowrap>":
                 case "<ListHTMLOptLine>":
                     this.ListOption = this.GetCommandElement(pT.Tokens, 0).Trim();
-                    this.isHTMLOption = true;
                     break;
             }
         }

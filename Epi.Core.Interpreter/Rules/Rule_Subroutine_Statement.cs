@@ -12,7 +12,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
         private AnalysisRule Statements = null;
         private string Identifier = null;
 
-        private string TextField = null;
 
         public Rule_Subroutine_Statement(Rule_Context pContext, NonterminalToken pToken)
             : base(pContext)

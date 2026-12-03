@@ -15,12 +15,10 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 {
     public partial class Rule_PythonCode : AnalysisRule
     {
-        bool HasRun = false;
         List<string> IdentifierList = null;
 
         ProcessStartInfo processStartInfo = new ProcessStartInfo();
 
-        bool isExceptionList = false;
         string commandText = string.Empty;
         string pythonPath = null;
         string pythonScript = null;

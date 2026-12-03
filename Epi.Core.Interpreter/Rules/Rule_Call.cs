@@ -11,10 +11,7 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
         bool HasRun = false;
 
-        private AnalysisRule Statements = null;
         private string Identifier = null;
-
-        private string TextField = null;
 
         public Rule_Call(Rule_Context pContext, NonterminalToken pToken)
             : base(pContext)
