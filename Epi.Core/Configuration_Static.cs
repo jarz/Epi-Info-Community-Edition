@@ -1446,6 +1446,9 @@ namespace Epi
         /// <param name="inputFileName">The file to encrypt</param>
         /// <param name="outputFileName">The resulting encrypted file</param>
         /// <param name="password">The password</param>
+        /// <param name="customInitVector">Custom initialization vector</param>
+        /// <param name="customSalt">Custom salt</param>
+        /// <param name="iterations">Key derivation iteration count</param>
         public static void EncryptFile(string inputFileName, string outputFileName, string password, string customInitVector = "", string customSalt = "", int iterations = 4)
         {
             Configuration config = Configuration.GetNewInstance();
@@ -1551,6 +1554,9 @@ namespace Epi
         /// <param name="plaintext">The plaintext to encrypt</param>
         /// <param name="outputFileName">The resulting encrypted file</param>
         /// <param name="password">The password</param>
+        /// <param name="customInitVector">Custom initialization vector</param>
+        /// <param name="customSalt">Custom salt</param>
+        /// <param name="iterations">Key derivation iteration count</param>
         public static void EncryptStringToFile(string plaintext, string outputFileName, string password, string customInitVector = "", string customSalt = "", int iterations = 4)
         {
             Configuration config = Configuration.GetNewInstance();
@@ -1655,6 +1661,9 @@ namespace Epi
         /// <param name="inputFileName">The file to decrypt</param>
         /// <param name="outputFileName">The resulting plaintext file</param>
         /// <param name="password">The password</param>
+        /// <param name="customInitVector">Custom initialization vector</param>
+        /// <param name="customSalt">Custom salt</param>
+        /// <param name="iterations">Key derivation iteration count</param>
         public static void DecryptFile(string inputFileName, string outputFileName, string password, string customInitVector = "", string customSalt = "", int iterations = 4)
         {
             Configuration config = Configuration.GetNewInstance();
@@ -1775,8 +1784,10 @@ namespace Epi
         /// File Decryption
         /// </summary>
         /// <param name="inputFileName">The file to decrypt</param>
-        /// <param name="outputFileName">The resulting plaintext file</param>
         /// <param name="password">The password</param>
+        /// <param name="customInitVector">Custom initialization vector</param>
+        /// <param name="customSalt">Custom salt</param>
+        /// <param name="iterations">Key derivation iteration count</param>
         public static string DecryptFileToString(string inputFileName, string password, string customInitVector = "", string customSalt = "", int iterations = 4)
         {
             Configuration config = Configuration.GetNewInstance();
