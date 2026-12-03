@@ -21,8 +21,6 @@ namespace Epi.Fields
 
         private XmlElement viewElement;
         private XmlNode fieldNode;
-        private System.ComponentModel.BackgroundWorker _updater = null;
-        private System.ComponentModel.BackgroundWorker _inserter = null;
 
         #endregion  //Private Data Members
 

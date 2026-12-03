@@ -218,7 +218,6 @@ namespace Epi.Data.Services
         //protected IDbDriver db;
         public IDbDriver db;
         private IDbDriverFactory dbFactory;
-        private bool populatedTablesVerified = false;
         private Project project;
 
         #endregion Fields
