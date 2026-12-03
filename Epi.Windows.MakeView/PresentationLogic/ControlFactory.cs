@@ -20,7 +20,6 @@ namespace Epi.Windows.MakeView.PresentationLogic
 
         private static ControlFactory factory;
         private static Object classLock = typeof(ControlFactory);
-        private DataGridTableStyle tableStyle = null;
         private static BorderStyle borderStyle = BorderStyle.FixedSingle;
         private static FlatStyle flatStyle = FlatStyle.Standard;
         private static int defaultControlWidth = 200;
