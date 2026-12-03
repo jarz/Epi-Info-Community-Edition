@@ -11,7 +11,6 @@ namespace EpiMenu.CommandPlugin
         public string QualifiedId;
         Rule value = null;
 
-        object ReturnResult = null;
 
         public Rule_Assign(Rule_Context pContext, NonterminalToken pTokens) : base(pContext)
         {

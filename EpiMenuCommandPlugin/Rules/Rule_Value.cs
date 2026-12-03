@@ -9,7 +9,6 @@ namespace EpiMenu.CommandPlugin
     {
         string Id = null;
         object value = null;
-        object ReturnResult = null;
 
         public Rule_Value(Rule_Context pContext, Token pToken) : base(pContext)
         {

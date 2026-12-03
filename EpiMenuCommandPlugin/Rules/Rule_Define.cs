@@ -13,7 +13,6 @@ namespace EpiMenu.CommandPlugin
         string Variable_Scope = null;
         string VariableTypeIndicator = null;
         string Define_Prompt = null;
-        Rule Expression = null;
 
 
         /*
