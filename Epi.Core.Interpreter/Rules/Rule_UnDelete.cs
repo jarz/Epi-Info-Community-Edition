@@ -10,7 +10,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
     public class Rule_UnDelete : AnalysisRule
     {
         AnalysisRule CompareExpression;
-        bool isRunSilent = false;
         string CommandText = null;
 
         public Rule_UnDelete(Rule_Context pContext, NonterminalToken pToken)
@@ -33,10 +32,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             }
 
 
-            if (pToken.Tokens.Length > 2)
-            {
-                this.isRunSilent = true;
-            }
         }
 
         /// <summary>

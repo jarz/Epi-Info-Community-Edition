@@ -18,7 +18,6 @@ namespace Epi.Analysis.Statistics
 
         string Exposure = null;
         string Outcome = null;
-        string[] AggregateList = null;
         Dictionary<string, string> AggregateElement = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         string[] StratvarList = null;
         string OutTable = null;
