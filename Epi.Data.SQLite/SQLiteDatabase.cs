@@ -50,8 +50,7 @@ namespace Epi.Data.SQLite
         }
 
         /// <summary>
-        /// Compact the database
-        /// << may only apply to Access databases >>
+        /// Compact the database using the Jet engine.
         /// </summary>
         public override bool CompactDatabase()
         {

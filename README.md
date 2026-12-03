@@ -130,6 +130,10 @@ in the project probe.
 4 enabled. XML documentation mismatches in `SqlDatabase` and `SqlDBFactory`
 were corrected; the only remaining project diagnostic is the missing
 `AllRules.ruleset` (`MSB3884`).
+Isolated `Debug|AnyCPU` rebuilds of the PostgreSQL and SQLite providers also
+pass with level 4 enabled and prebuilt Debug dependencies. PostgreSQL reports
+no warnings in the probe; SQLite reports the missing `AllRules.ruleset` and
+retains its existing `CS1591` documentation-warning exclusion.
 
 The remaining diagnostics are retained for specific reasons: `BC40000` is
 from legacy Visual Basic compatibility layout calls whose output has not been

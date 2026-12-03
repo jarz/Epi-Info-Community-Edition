@@ -758,8 +758,7 @@ namespace Epi.Data.SQLite
         }
 
         /// <summary>
-        /// Compact the database
-        /// << may only apply to Access databases >>
+        /// Compact the database.
         /// </summary>
         public override bool CompactDatabase()
         {
@@ -1269,6 +1268,7 @@ namespace Epi.Data.SQLite
         /// 
         /// </summary>
         /// <param name="tableName"></param>
+        /// <param name="sortColumnName">Column used to sort the results.</param>
         /// <returns></returns>
         public override IDataReader GetTableDataReader(string tableName, string sortColumnName)
         {
@@ -1430,6 +1430,7 @@ namespace Epi.Data.SQLite
         /// Executes a query and returns a stream of rows
         /// </summary>
         /// <param name="selectQuery">The query to be executed against the database</param>
+        /// <param name="commandBehavior">Options for executing the command and returning rows.</param>
         /// <returns>A data reader object</returns>
         public override IDataReader ExecuteReader(Query selectQuery, CommandBehavior commandBehavior)
         {
@@ -1735,12 +1736,7 @@ namespace Epi.Data.SQLite
             return GetTableData(tableName, columnNames, string.Empty);
         }
 
-        /// <summary>
-        /// Returns contents of a table.
-        /// </summary>
-        /// <param name="tableName"></param>
-        /// <param name="columnNames">List of column names to select. Column names should not be bracketed; this method will add brackets.</param>
-        /// <returns>DataTable</returns>
+        // Returns table contents for a list of column names.
         //public override DataTable GetTableData(string tableName, List<string> columnNames)
         //{
         //    WordBuilder wb = new WordBuilder(",");

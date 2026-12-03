@@ -147,6 +147,7 @@ namespace Epi.Data.SQLite
         /// Gets a connection string (builder) using default parameters given a database name
         /// </summary>
         /// <param name="databaseName">Name of the database</param>
+        /// <param name="projectName">Optional project name; defaults to the database name.</param>
         /// <returns>A connection string</returns>
         public DbConnectionStringBuilder RequestDefaultConnection(string databaseName, string projectName = "")
         {
