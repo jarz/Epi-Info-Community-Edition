@@ -123,6 +123,9 @@ reports an unassigned field in an incomplete parser rule (`CS0649`).
 The legacy `Tests` project also passes an isolated `Debug|AnyCPU` rebuild
 with level 4 enabled and prebuilt `EpiDashboard` output, with no compiler
 diagnostics in the project probe.
+`Epi.Analysis.Statistics` also passes an isolated `Debug|AnyCPU` rebuild with
+level 4 enabled and prebuilt Debug dependencies, with no compiler diagnostics
+in the project probe.
 
 The remaining diagnostics are retained for specific reasons: `BC40000` is
 from legacy Visual Basic compatibility layout calls whose output has not been
