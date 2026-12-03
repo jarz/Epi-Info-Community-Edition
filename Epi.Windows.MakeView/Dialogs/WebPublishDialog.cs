@@ -22,8 +22,6 @@ namespace Epi.Windows.MakeView.Dialogs
         private BackgroundWorker publishWorker;
         private static object syncLock = new object();
         private Stopwatch stopwatch;
-        private bool publishFinished = false;
-        private bool boolError = false;
         private Guid UserPublishGuid;
         private View view = null;
         private string OrganizationKey = null;
@@ -1621,7 +1619,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="CustomFaultException"></param>
         private void FinishWithCustomFaultException(FaultException<CustomFaultException> cfe)
         {
-            boolError = true;
             string statusMessage = "Fault Exception<CustomFaultException>";
             AddStatusMessage(statusMessage);
             btnShowLog.Enabled = true;
@@ -1643,7 +1640,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="CustomFaultException"></param>
         private void FinishWithFaultException(FaultException fe)
         {
-            boolError = true;
             string statusMessage = "Fault Exception";
             AddStatusMessage(statusMessage);
             btnShowLog.Enabled = true;
@@ -1665,7 +1661,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="SecurityNegotiationException"></param>
         private void FinishWithSecurityNegotiationException(SecurityNegotiationException sne)
         {
-            boolError = true;
             string statusMessage = "A Security Negotiation error occurred while trying to publish the survey.";
             AddStatusMessage(statusMessage);
             txtStatusSummary.Text = statusMessage;
@@ -1687,7 +1682,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="CommunicationException"></param>
         private void FinishWithCommunicationException(CommunicationException ce)
         {
-            boolError = true;
             string statusMessage = "A Communication error occurred while trying to publish the survey.";
             AddStatusMessage(statusMessage);
             txtStatusSummary.Text = statusMessage;
@@ -1712,7 +1706,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="TimeoutException"></param>
         private void FinishWithTimeoutException(TimeoutException te)
         {
-            boolError = true;
             string statusMessage = "A Timeout error occurred while trying to publish the survey.";
             AddStatusMessage(statusMessage);
             txtStatusSummary.Text = statusMessage;
@@ -1735,7 +1728,6 @@ namespace Epi.Windows.MakeView.Dialogs
         /// <param name="CustomFaultException"></param>
         private void FinishWithException(Exception ex)
         {
-            boolError = true;
             string statusMessage = "An error occurred while trying to publish the survey.";
             AddStatusMessage(statusMessage);
             txtStatusSummary.Text = statusMessage;
@@ -2503,8 +2495,6 @@ namespace Epi.Windows.MakeView.Dialogs
             btnCancel.Enabled = true;
             btnPublishForm.Visible = true;
             progressBar.Visible = false;
-
-            publishFinished = true;
 
             this.Cursor = Cursors.Default;
         }
