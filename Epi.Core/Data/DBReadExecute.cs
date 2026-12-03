@@ -68,7 +68,7 @@ namespace Epi.Data
         /// <summary>
         /// GetDataTable
         /// </summary>
-        /// <param name="IDbDriver">Database object</param>
+        /// <param name="dbDriver">Database object</param>
         /// <param name="pSQL">SQL Statement</param>
         /// <returns>DataTable of results</returns>
         public static DataTable GetDataTable(IDbDriver dbDriver, string pSQL)
@@ -343,6 +343,7 @@ namespace Epi.Data
         /// GetDataDriver
         /// </summary>
         /// <param name="fileString">File string</param>
+        /// <param name="pIsConnectionString">Currently unused</param>
         /// <returns>IDbDriver</returns>
         public static IDbDriver GetDataDriver(string fileString, bool pIsConnectionString = false)
         {
@@ -363,6 +364,8 @@ namespace Epi.Data
         /// GetDataDriver
         /// </summary>
         /// <param name="fileString">File string</param>
+        /// <param name="databaseType">Database type passed to connection string parsing</param>
+        /// <param name="pIsConnectionString">Currently unused</param>
         /// <returns>IDbDriver</returns>
         public static IDbDriver GetDataDriver(string fileString, string databaseType, bool pIsConnectionString = false)
         {
@@ -383,6 +386,7 @@ namespace Epi.Data
         /// Parse Connection String
         /// </summary>
         /// <param name="pConnectionString">Connection String</param>
+        /// <param name="databaseType">Currently unused</param>
         /// <returns>string</returns>
         public static string ParseConnectionString(string pConnectionString, string databaseType = "")
         {
@@ -426,6 +430,7 @@ namespace Epi.Data
         /// </summary>
         /// <param name="pFileString">File String</param>
         /// <param name="pTableName">Table name</param>
+        /// <param name="pIsConnectionString">Currently unused</param>
         /// <returns>bool</returns>
         public static bool CheckDatabaseExistance(string pFileString, string pTableName, bool pIsConnectionString = false)
         {
@@ -453,6 +458,7 @@ namespace Epi.Data
         /// </summary>
         /// <param name="pFileString">File String</param>
         /// <param name="pTableName">Table name</param>
+        /// <param name="pIsConnectionString">Whether the input is a connection string</param>
         /// <returns>bool</returns>
         public static bool CheckDatabaseTableExistance(string pFileString, string pTableName, bool pIsConnectionString = false)
         {
@@ -776,8 +782,9 @@ namespace Epi.Data
         /// Update one row
         /// </summary>
         /// <param name="pFileString">File String</param>
-        /// <param name="pUpdateSQL">Update SQL Statement</param>
-        /// <param name="pCommand">Command</param>
+        /// <param name="pSelectSQL">Select SQL statement</param>
+        /// <param name="pKeyString">Record key</param>
+        /// <param name="pDataReader">Source data reader</param>
         /// <returns>bool</returns>
         public static bool Update_1_Row(string pFileString, string pSelectSQL, string pKeyString, System.Data.Common.DbDataReader pDataReader)
         {
