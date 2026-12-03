@@ -116,6 +116,10 @@ Debug plugin dependency produced one warning (`CS0067` for the public
 warning level 4 was first enabled. This probe does not validate the full
 Debug solution or its dependency graph. Other project configurations still
 have warning level 0 and need separate review.
+Isolated `Debug|AnyCPU` rebuilds of the Enter check-code engine and menu
+command plugin also pass with level 4 enabled and prebuilt dependencies. Both
+report a missing `AllRules.ruleset` (`MSB3884`); the menu plugin additionally
+reports an unassigned field in an incomplete parser rule (`CS0649`).
 
 The remaining diagnostics are retained for specific reasons: `BC40000` is
 from legacy Visual Basic compatibility layout calls whose output has not been
