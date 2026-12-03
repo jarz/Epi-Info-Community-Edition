@@ -22,9 +22,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
         Dictionary<string, string> SetOptions = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
 
-        static private System.Collections.Generic.Dictionary<string, System.Collections.Generic.List<object>> PermutationList;
-        static private System.Collections.Generic.List<string> SelectClauses;
-
         EpiInfo.Plugin.IAnalysisStatistic FrequencyStatistic;
 
         public Rule_Freq(Rule_Context pContext, NonterminalToken pToken) : base(pContext)
@@ -233,16 +230,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
             }
         }
 
-        private struct ConfLimit
-        {
-            public string Value;
-            public double Upper;
-            public double Lower;
-        }
-
-
-
-
         /// <summary>
         /// performs execution of the Freq(uency) command
         /// </summary>
@@ -410,102 +397,6 @@ namespace Epi.Core.AnalysisInterpreter.Rules
 
             return result;
         }
-
-        private void CreatePermutaionList(string[] pStratvarList)
-        {
-            int i = 0;
-
-            Rule_Freq.SelectClauses = new List<string>();
-
-            if (pStratvarList != null)
-            {
-                List<DataRow> Rows = this.Context.GetOutput();
-
-                foreach (string StratVar in pStratvarList)
-                {
-                    Rule_Freq.PermutationList.Add(StratVar, new List<object>());
-                }
-
-                foreach (DataRow R in Rows)
-                {
-                    foreach (string StratVar in pStratvarList)
-                    {
-                        bool isFound = false;
-                        for (i = 0; i < Rule_Freq.PermutationList[StratVar].Count; i++)
-                        {
-                            if (CompareEqual(Rule_Freq.PermutationList[StratVar][i], R[StratVar]))
-                            {
-                                isFound = true;
-                                break;
-                            }
-                        }
-
-                        if (!isFound)
-                        {
-                            Rule_Freq.PermutationList[StratVar].Add(R[StratVar]);
-                        }
-                    }
-                }
-
-                EnumerablePermuter_Freq EP = new EnumerablePermuter_Freq(this.Context.DataSet.Tables["Output"].Columns, EnumerablePermuter_Freq.RunModeEnum.SelectClauses, ref this.StratvarList, ref Rule_Freq.SelectClauses);
-
-                System.Collections.IEnumerable[] PL = new System.Collections.IEnumerable[Rule_Freq.PermutationList.Count];
-                i = 0;
-                foreach (KeyValuePair<string, List<object>> Key in Rule_Freq.PermutationList)
-                {
-                    PL[i++] = Key.Value;
-                }
-                EP.VisitAll(PL);
-
-            }
-
-            if (Rule_Freq.SelectClauses.Count == 0)
-            {
-                Rule_Freq.SelectClauses.Add("");
-            }
-
-        }
-
-        private bool CompareEqual(object A, object B)
-        {
-            if (A == DBNull.Value && B == DBNull.Value)
-            {
-                return true;
-            }
-
-            if (A == DBNull.Value || B == DBNull.Value)
-            {
-                return false;
-            }
-
-            return A.Equals(B);
-        }
-
-        private bool DelegateFunction(System.Data.DataRow pR, string pFilterString)
-        {
-            bool result = true;
-
-            // FilterString name1=0; name2=1
-            string[] FS = pFilterString.Split(';');
-            List<string> Name = new List<string>();
-            List<int> Value = new List<int>();
-
-            for (int i = 0; i < FS.Length; i++)
-            {
-                string[] temp = FS[i].Split('=');
-                Name.Add(temp[0]);
-                Value.Add(int.Parse(temp[1]));
-            }
-
-            for (int i = 0; i < Name.Count; i++)
-            {
-                result = result && pR[Name[i]] == Rule_Freq.PermutationList[Name[i]][Value[i]];
-            }
-
-            return result;
-        }
-
-
 
         private void GetPrintValue(object pValue, Configuration pConfig, StringBuilder pBuilder)
         {
