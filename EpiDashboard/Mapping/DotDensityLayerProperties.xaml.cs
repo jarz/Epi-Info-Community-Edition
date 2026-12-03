@@ -24,7 +24,6 @@ namespace EpiDashboard.Mapping
         private ESRI.ArcGIS.Client.Map myMap;
         private DashboardHelper dashboardHelper;
         public DotDensityLayerProvider provider;
-        private System.Xml.XmlElement currentElement;
         private bool flagrunedit;
         public event EventHandler MapGenerated;
         public event EventHandler FilterRequested;

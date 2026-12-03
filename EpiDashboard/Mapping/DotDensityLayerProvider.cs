@@ -42,7 +42,6 @@ namespace EpiDashboard.Mapping
         public Guid layerId;
         private Color dotColor;
         private int dotValue;
-        private string url;
 
         public DotDensityLayerProvider(Map myMap)
         {

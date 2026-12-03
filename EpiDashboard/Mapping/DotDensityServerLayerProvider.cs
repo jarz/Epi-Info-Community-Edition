@@ -41,7 +41,6 @@ namespace EpiDashboard.Mapping
         public Guid layerId;
         private Color dotColor;
         private int dotValue;
-        private string url;
         private bool flagupdatetoglfailed;
 
         public DotDensityServerLayerProvider(Map myMap)

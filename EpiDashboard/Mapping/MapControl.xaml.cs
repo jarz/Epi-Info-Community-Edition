@@ -59,7 +59,6 @@ namespace EpiDashboard.Mapping
         private DashboardHelper dashboardHelper;
         private DataFilteringControl dataFilteringControl;
         private DataRecodingControl dataRecodingControl;
-        private ClusterLayerProvider clusterLayerProvider;
         private LayerList layerList;
         private LayerAdder layerAdder;
         private string currentTimeVariable;
