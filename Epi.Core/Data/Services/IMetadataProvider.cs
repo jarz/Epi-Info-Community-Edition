@@ -461,7 +461,8 @@ namespace Epi.Data.Services
         /// <summary>
         /// Delete Field
         /// </summary>
-        /// <param name="field"></param>
+        /// <param name="fieldName">Name of the field</param>
+        /// <param name="viewId">ID of the view</param>
         void DeleteField(string fieldName, int viewId);
         /// <summary>
         /// 
@@ -628,7 +629,7 @@ namespace Epi.Data.Services
         /// Gets field metadata needed for synchronizing the view's data tables
         /// [ColumnNames.NAME],[ColumnNames.FIELD_TYPE_ID],[ColumnNames.DATA_TABLE_NAME]
         /// </summary>
-        /// <param name="view">View</param>
+        /// <param name="pageId">Page ID</param>
         /// <returns>A DataTable containing [ColumnNames.NAME],[ColumnNames.FIELD_TYPE_ID],[ColumnNames.DATA_TABLE_NAME]</returns>
         DataTable GetFieldMetadataSync(int pageId);
 
@@ -978,6 +979,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">Id of current page in current Epi.View of Epi.Project.</param>
         /// <param name="viewId">Current Id of view in Epi.Project.</param>
+        /// <param name="includeReadOnly">Optional read-only status filter.</param>
         /// <returns></returns>
         double GetMaxTabIndex(int pageId, int viewId, bool? includeReadOnly = null);
         /// <summary>
@@ -1239,7 +1241,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// 
         /// </summary>
-        /// <param name="fieldId">Id of field</param>
+        /// <param name="uniqueId">Unique ID of the field</param>
         /// <param name="relatedViewId"></param>
         /// <param name="relateCondition"></param>
         /// <param name="shouldReturnToParent"></param>
@@ -1544,7 +1546,7 @@ namespace Epi.Data.Services
         /// Insert Page Background Data
         /// </summary>
         /// <param name="page">Page</param>
-        /// <param name="imagePath">Image File Path</param>
+        /// <param name="imageId">Image ID</param>
         /// <param name="imageLayout">Layout</param>
         /// <param name="color">Color</param>
         void InsertPageBackgroundData(Page page, int imageId, string imageLayout, int color);
@@ -1559,7 +1561,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Update Page Setup Data
         /// </summary>
-        /// <param name="page">Page</param>
+        /// <param name="view">View</param>
         /// <param name="width">Width of the page in pixels.</param>
         /// <param name="height">Height of the page in pixels.</param>
         /// <param name="orientation">Orientation: Protrait/Landscape</param>

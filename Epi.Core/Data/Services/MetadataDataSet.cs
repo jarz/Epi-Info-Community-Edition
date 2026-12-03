@@ -246,7 +246,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Constructor for the class.
         /// </summary>
-        /// <param name="proj">Project the metadata belongs to</param>
+        /// <param name="project">Project the metadata belongs to</param>
         //public MetadataDbProvider(Project proj, bool createDatabase) 
         public MetadataDataSet(Project project) : base(project)
         {
@@ -1110,7 +1110,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Gets field metadata needed for synchronizing the view's data tables
         /// </summary>
-        /// <param name="view">View</param>
+        /// <param name="pageId">Page ID</param>
         /// <returns>A DataTable containing [ColumnNames.NAME],[ColumnNames.FIELD_TYPE_ID],[ColumnNames.DATA_TABLE_NAME]</returns>
         public new DataTable GetFieldMetadataSync(int pageId)
         {
@@ -4047,7 +4047,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Creates a new <see cref="Epi.Fields.GlobalRecordIdColumn"/> in <see cref="Epi.Fields.GridField"/>.
         /// </summary>
-        /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
+        /// <param name="column">Global record ID column</param>
         /// <returns>Id of the newly created column.</returns>
         public new int CreateGridColumn(GlobalRecordIdColumn column)
         {
@@ -4087,9 +4087,9 @@ namespace Epi.Data.Services
         }
 
         /// <summary>
-        /// Creates a new <see cref="Epi.Fields.GlobalRecordIdColumn"/> in <see cref="Epi.Fields.GridField"/>.
+        /// Creates a unique row ID column in a grid field.
         /// </summary>
-        /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
+        /// <param name="column">Unique row ID column</param>
         /// <returns>Id of the newly created column.</returns>
         public new int CreateGridColumn(UniqueRowIdColumn column)
         {
@@ -4129,10 +4129,9 @@ namespace Epi.Data.Services
         }
 
         /// <summary>
-        /// Creates a new <see cref="Epi.Fields.GlobalRecordIdColumn"/> in <see cref="Epi.Fields.GridField"/>.
+        /// Adds grid column metadata.
         /// </summary>
-        /// <param name="column"><see cref="Epi.Fields.GlobalRecordId"/></param>
-        /// <returns>Id of the newly created column.</returns>
+        /// <param name="gridColumnRow">Grid column metadata</param>
         public new void AddGridColumn(DataRow gridColumnRow)
         {
             try
@@ -5771,7 +5770,8 @@ namespace Epi.Data.Services
         /// <summary>
         /// Deletes a field from the database
         /// </summary>
-        /// <param name="field">A field object</param>
+        /// <param name="fieldName">Name of the field</param>
+        /// <param name="viewId">ID of the view</param>
         public new void DeleteField(string fieldName, int viewId)
         {
             try
@@ -6175,7 +6175,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Creates a relationship between a field and a child view
         /// </summary>
-        /// <param name="fieldId">Id of the field</param>
+        /// <param name="uniqueId">Unique ID of the field</param>
         /// <param name="relatedViewId">Id of the view the field is related to</param>
         /// <param name="relateCondition">Conditions to show the related view</param>
         /// <param name="shouldReturnToParent">Whether or not the related view returns to parent</param>
@@ -8211,6 +8211,7 @@ namespace Epi.Data.Services
         /// </summary>
         /// <param name="pageId">The page id</param>
         /// <param name="viewId">The view id</param>
+        /// <param name="includeReadOnly">Read-only status filter</param>
         /// <returns>The maximum tab index</returns>
         public new double GetMaxTabIndex(int pageId, int viewId, bool? includeReadOnly = null)
         {
@@ -9496,7 +9497,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Update Page Setup Data
         /// </summary>
-        /// <param name="page">Page</param>
+        /// <param name="view">View</param>
         /// <param name="width">Width of the page in pixels.</param>
         /// <param name="height">Height of the page in pixels.</param>
         /// <param name="orientation">Orientation: Protrait/Landscape</param>
