@@ -50,8 +50,8 @@ namespace Epi.Windows.Analysis.Forms
 
         private AnalysisWindowsModule module;
         new private Epi.Windows.Analysis.Forms.AnalysisMainForm mainForm;
-        private System.ComponentModel.ComponentResourceManager resources;
-        private System.ComponentModel.ComponentResourceManager commandResources;
+        private System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(CommandExplorer));
+        private System.ComponentModel.ComponentResourceManager commandResources = new System.ComponentModel.ComponentResourceManager(typeof(CommandExplorer));
         
         #endregion
 

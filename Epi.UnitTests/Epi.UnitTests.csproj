@@ -63,6 +63,7 @@
     <Reference Include="System.Core" />
     <Reference Include="System.Data" />
     <Reference Include="System.Device" />
+    <Reference Include="System.Windows.Forms" />
     <Reference Include="System.XML" />
   </ItemGroup>
   <ItemGroup>
@@ -98,6 +99,10 @@
       <Project>{D120296B-493B-46AC-8657-4D32A9604231}</Project>
       <Name>Epi.Windows</Name>
     </ProjectReference>
+    <ProjectReference Include="..\Epi.Windows.Analysis\Epi.Windows.Analysis.csproj">
+      <Project>{25C3FD50-2315-4129-AB2B-E8CD4EE33C22}</Project>
+      <Name>Epi.Windows.Analysis</Name>
+    </ProjectReference>
     <ProjectReference Include="..\Epi.Windows.MakeView\Epi.Windows.MakeView.csproj">
       <Project>{C646CC38-C861-4E7C-8158-B2AAA0D90E01}</Project>
       <Name>Epi.Windows.MakeView</Name>
@@ -118,6 +123,7 @@
   <ItemGroup>
     <Compile Include="AdvancedAnalysisTests.cs" />
     <Compile Include="AnalysisTest.cs" />
+    <Compile Include="CommandBlockTests.cs" />
     <Compile Include="CheckCode\CheckCodeExecutionTests.cs" />
     <Compile Include="CheckCode\CheckCodeGrammarTests.cs" />
     <Compile Include="CheckCode\CheckCodeTestSupport.cs" />
