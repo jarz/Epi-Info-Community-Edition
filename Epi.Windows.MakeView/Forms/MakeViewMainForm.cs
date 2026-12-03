@@ -68,7 +68,6 @@ namespace Epi.Windows.MakeView.Forms
         private string ExitText;
         private string TemplateXML;
         private int SurveyType;
-        private string SurveyId;
         private string WebServiceBindingMode;
         private int WebServiceAuthMode;
         private string WebServiceEndpointAddress;
@@ -4036,7 +4035,7 @@ namespace Epi.Windows.MakeView.Forms
                     Request.Criteria.ClosingDate = this.CloseDate;
                     Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
                     Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-                    Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+                    Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
 
                     SurveyManagerServiceV3.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerServiceV3.SurveyInfoDTO();
 
@@ -4100,7 +4099,7 @@ namespace Epi.Windows.MakeView.Forms
                     Request.Criteria.ClosingDate = this.CloseDate;
                     Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
                     Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-                    Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+                    Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
 
                     SurveyManagerServiceV2.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerServiceV2.SurveyInfoDTO();
 
@@ -4303,7 +4302,6 @@ namespace Epi.Windows.MakeView.Forms
                     //this.OrganizationKey = Result.SurveyInfoList[0].OrganizationKey.ToString();
                     SurveyType = Result.SurveyInfoList[0].SurveyType;
                     this.UserPublishKey = Result.SurveyInfoList[0].UserPublishKey.ToString();
-                    //SurveyId = Result.SurveyInfoList[0].SurveyId;
                     //ChangeModetoolStripDropDownButton
                     SetModetoolStripDropDown(IsDraftMode);
                 }
@@ -4616,7 +4614,7 @@ namespace Epi.Windows.MakeView.Forms
             Request.Criteria.ClosingDate = this.CloseDate;
             Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
             Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-            Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+            Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
             Request.Action = "Update";
 
             SurveyManagerService.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerService.SurveyInfoDTO();
@@ -4658,7 +4656,7 @@ namespace Epi.Windows.MakeView.Forms
             Request.Criteria.ClosingDate = this.CloseDate;
             Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
             Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-            Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+            Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
             Request.Action = "Update";
 
             SurveyManagerServiceV3.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerServiceV3.SurveyInfoDTO();
@@ -4704,7 +4702,7 @@ namespace Epi.Windows.MakeView.Forms
             Request.Criteria.ClosingDate = this.CloseDate;
             Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
             Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-            Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+            Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
             Request.Action = "Update";
 
             SurveyManagerServiceV4.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerServiceV4.SurveyInfoDTO();
@@ -4750,7 +4748,7 @@ namespace Epi.Windows.MakeView.Forms
             Request.Criteria.ClosingDate = this.CloseDate;
             Request.Criteria.OrganizationKey = new Guid(this.OrganizationKey);
             Request.Criteria.UserPublishKey = new Guid(this.UserPublishKey);
-            Request.Criteria.SurveyIdList = new string[] { this.SurveyId };
+            Request.Criteria.SurveyIdList = new string[] { this.CurrentView.WebSurveyId };
             Request.Action = "Update";
 
             SurveyManagerServiceV2.SurveyInfoDTO SurveyInfoDTO = new SurveyManagerServiceV2.SurveyInfoDTO();

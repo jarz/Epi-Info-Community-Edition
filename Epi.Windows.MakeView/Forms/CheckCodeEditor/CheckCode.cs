@@ -819,6 +819,8 @@ namespace Epi.Windows.MakeView.Forms
             {
                 if ((e.X != lastX) || (e.Y != lastY))
                 {
+                    lastX = e.X;
+                    lastY = e.Y;
                     SetThumbnailLocation(this.PointToClient(new Point(e.X, e.Y)));
                 }
             }
