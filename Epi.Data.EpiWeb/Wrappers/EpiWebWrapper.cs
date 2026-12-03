@@ -28,16 +28,6 @@ namespace Epi.Data.EpiWeb.Wrappers
         {
             try
             {
-                //expired = false;
-                //string certFile = config.Substring(9).Split('@')[0];
-                //string key = config.Substring(9).Split('@')[1];
-                //string contents = Epi.Configuration.DecryptFileToString(certFile, key);
-                //certInfo = JsonConvert.DeserializeObject<CertInfo>(contents);
-                //if (certInfo.ExpirationDate < DateTime.Now)
-                //{
-                //    expired = true;
-                //}
-                ////new code 
                 var ConfigInfo = config.Split('@');
                 system = ConfigInfo[0];
                 OrgId = Guid.Parse(ConfigInfo[1].ToString());
@@ -149,27 +139,6 @@ namespace Epi.Data.EpiWeb.Wrappers
             //{
             //    Epi.Windows.MsgBox.ShowError("Your certificate file has expired. Please ask your Epi Info administrator for a new certificate file.");
             //    return names;
-            //}
-
-            //if (certInfo != null)
-            //{
-            //    using (SqlConnection connection = new SqlConnection(certInfo.ConnectionString))
-            //    {
-            //        connection.Open();
-            //        string commandString = "select o.Organization, m.SurveyId, m.SurveyName, m.DateCreated from surveymetadata m inner join organization o on m.OrganizationId = o.OrganizationId where o.OrganizationId = '" + certInfo.OrganizationId + "'";
-            //        using (SqlCommand command = new SqlCommand(commandString, connection))
-            //        {
-            //            using (SqlDataReader reader = command.ExecuteReader())
-            //            {
-
-            //                while (reader.Read())
-            //                {
-            //                    string name = reader.GetFieldValue<string>(2) + " (" + reader.GetFieldValue<DateTime>(3) + ")" + " {{" + reader.GetFieldValue<Guid>(1) + "}}";
-            //                    names.Add(name);
-            //                }
-            //            }
-            //        }
-            //    }
             //}
 
             return names;
@@ -325,9 +294,7 @@ namespace Epi.Data.EpiWeb.Wrappers
 
         private class CertInfo
         {
-            public string OrganizationId;
             public string OrganizationName;
-            public DateTime ExpirationDate;
             public string ConnectionString;
         }
 
