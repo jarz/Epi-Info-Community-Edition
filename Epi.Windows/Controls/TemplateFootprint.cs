@@ -23,7 +23,6 @@ namespace Epi.Windows.Controls
 
 		private System.ComponentModel.Container components = null;
 		private Rectangle[] SmallRect = new Rectangle[8];
-        private Rectangle FenceRect = new Rectangle();
 		private Size Square = new Size(6,6);
 		private Graphics g;
 		#endregion

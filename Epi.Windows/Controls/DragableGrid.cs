@@ -19,7 +19,6 @@ namespace Epi.Windows.Controls
 
 		#region Private Members
 
-		private bool isMouseDown = false;
 		private int x;
 		private int y;
 		private bool hasMoved = false;
@@ -63,8 +62,6 @@ namespace Epi.Windows.Controls
 		private void InitializeComponent()
 		{
 			this.MouseDown += new System.Windows.Forms.MouseEventHandler(this.DragableGrid_MouseDown);
-			this.MouseMove += new System.Windows.Forms.MouseEventHandler(this.DragableGrid_MouseMove);
-			this.MouseLeave += new System.EventHandler(this.DragableGrid_MouseLeave);
 			base.DragOver +=new System.Windows.Forms.DragEventHandler(DragableGrid_DragOver);
 		}
 
@@ -73,44 +70,14 @@ namespace Epi.Windows.Controls
 		#region Event Handlers
 
 		/// <summary>
-		/// Handles the mouse-move event over the grid
-		/// </summary>
-		/// <param name="sender">.NET supplied object</param>
-		/// <param name="e">.NET supplied event parameters</param>
-		private void DragableGrid_MouseMove(object sender, System.Windows.Forms.MouseEventArgs e)
-		{
-            //if (isMouseDown)
-            //{
-            //    if (!this.HitTest(e.Location.X,e.Location.Y).Type.Equals(DataGridViewHitTestType.ColumnHeader))
-            //    {
-            //        DataObject data = new DataObject("DragControl", this);
-            //        this.DoDragDrop(data, DragDropEffects.Move);
-            //        this.hasMoved = true;
-            //    }
-            //    isMouseDown = false;
-            //}
-		}
-
-		/// <summary>
 		/// Handles the mouse-down event of the grid
 		/// </summary>
 		/// <param name="sender">.NET supplied object</param>
 		/// <param name="e">.NET supplied event parameters</param>
 		private void DragableGrid_MouseDown(object sender, System.Windows.Forms.MouseEventArgs e)
 		{
-			isMouseDown = true;
 			x = e.X;
 			y = e.Y;
-		}
-
-		/// <summary>
-		/// Handles the mouse-leave event of the grid
-		/// </summary>
-		/// <param name="sender">.NET supplied object</param>
-		/// <param name="e">.NET supplied event parameters</param>
-		private void DragableGrid_MouseLeave(object sender, System.EventArgs e)
-		{
-			isMouseDown = false;
 		}
 
 		/// <summary>
