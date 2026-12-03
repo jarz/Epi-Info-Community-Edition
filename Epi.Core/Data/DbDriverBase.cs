@@ -207,7 +207,7 @@ namespace Epi.Data
 
         /// <summary>
         /// Compact the database
-        /// << may only apply to Access databases >>
+        /// May only apply to Access databases.
         /// </summary>
         public abstract bool CompactDatabase();
         

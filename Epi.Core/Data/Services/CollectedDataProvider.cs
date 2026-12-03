@@ -2680,6 +2680,7 @@ namespace Epi.Data.Services
             }
         }
 
+        /// <summary>
         /// Synchronizes a view's tables with its fields
         /// [currently only adds columns to the view data table]
         /// </summary>
