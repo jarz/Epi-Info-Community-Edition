@@ -18,7 +18,6 @@ namespace Epi.Windows.MakeView.Dialogs
 {
     public partial class CodesDialog : LegalValuesDialog
     {
-        private double MULTICOLUMN_WIDTH_MULTIPLE = .4;
         private string fieldName = string.Empty;
 
         private DataTable fieldSetupTable;

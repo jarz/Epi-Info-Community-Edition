@@ -20,13 +20,11 @@ namespace Epi.Windows.MakeView.Dialogs
     public partial class LegalValuesDialog : DialogBase
     {
         #region Constants
-        private double COLUMN_WIDTH_MULTIPLE = .87;
         #endregion
 
         #region Private Class Members
         private string fieldName = string.Empty;
         private Page page;
-        private int newCurrentRow = -1;
         private string newTableName = string.Empty;
         private ContextMenu _rightClickColumnMenu = new ContextMenu();
         private MenuItem insertColumnMenuItem = new MenuItem("Insert Column");

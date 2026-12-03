@@ -242,7 +242,6 @@ namespace Epi.Windows.MakeView.Dialogs
         #region Private Members
 
         #region Private Enums and Constants
-        private double MULTICOLUMN_WIDTH_MULTIPLE = .4;
         #endregion Private Enums and Constants
 
         #region Private Properties
