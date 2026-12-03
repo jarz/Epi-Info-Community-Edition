@@ -327,6 +327,7 @@ namespace Epi.Data
         /// TODO: Add method description here.
         /// </summary>
         /// <param name="tableName"></param>
+        /// <param name="sortColumnName">Column used to sort the results</param>
         /// <returns></returns>
         IDataReader GetTableDataReader(string tableName, string sortColumnName);
 
@@ -335,6 +336,7 @@ namespace Epi.Data
         /// TODO: Add method description here
         /// </summary>
         /// <param name="selectQuery"></param>
+        /// <param name="commandBehavior">Reader command behavior</param>
         /// <returns></returns>
         IDataReader ExecuteReader(Query selectQuery, CommandBehavior commandBehavior);
 

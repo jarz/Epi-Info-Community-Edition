@@ -57,7 +57,7 @@ namespace Epi.Data
         /// <summary>
         /// Sets the user name for the dialog to use
         /// </summary>
-        /// <param name="serverName">The username</param>
+        /// <param name="userName">The username</param>
         void SetUserName(string userName);
 
         /// <summary>

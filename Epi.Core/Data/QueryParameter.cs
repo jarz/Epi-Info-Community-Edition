@@ -75,6 +75,7 @@ namespace Epi.Data
         /// <param name="paramName">Name of the parameter prefixed with a '@' symbol.</param>
         /// <param name="paramType">Generic type of the parameter.</param>
         /// <param name="paramValue">Value of the parameter.</param>
+        /// <param name="size">Size of the parameter.</param>
         public QueryParameter(string paramName, DbType paramType, object paramValue, int size)
         {
             this.ParameterName = paramName;

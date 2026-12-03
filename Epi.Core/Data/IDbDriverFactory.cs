@@ -19,7 +19,6 @@ namespace Epi.Data
         /// Creates a database object.
         /// </summary>
         /// <param name="connectionStringBuilder">Connection string builder object.</param>
-        /// <param name="isWebMode"></param>
         /// <returns>Instance of class derived from IDbDriver.</returns>
         IDbDriver CreateDatabaseObject(DbConnectionStringBuilder connectionStringBuilder);
         /// <summary>

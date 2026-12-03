@@ -104,6 +104,7 @@ namespace Epi.Data.Services
 		/// 
 		/// </summary>
 		/// <param name="valueSetCode"></param>
+		/// <param name="fieldName">Name assigned to the code column</param>
 		/// <returns></returns>
         //[Obsolete("Use of DataTable in this context is no different than the use of a multidimensional System.Object array (not recommended).", false)]
 		public DataTable GetConcepts(string valueSetCode, string fieldName)
