@@ -36,7 +36,6 @@ namespace EpiDashboard.Mapping
         private Map myMap;
         private Guid layerId;
         private string url;
-        private int[] visibleLayers;
         private List<GraphicsLayer> graphicsLayers;
 
         public KmlLayerProvider(Map myMap)
@@ -52,7 +51,7 @@ namespace EpiDashboard.Mapping
             if (layer != null)
             {
                 myMap.Layers.Remove(layer);
-                RenderServerImage(this.url, this.visibleLayers);
+                RenderServerImage(this.url, null);
             }
         }
 
