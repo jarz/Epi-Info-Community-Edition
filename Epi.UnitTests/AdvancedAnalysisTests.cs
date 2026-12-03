@@ -39,12 +39,7 @@ namespace Epi.UnitTests
         private struct VariableRow
         {
             public string variableName;
-            public double oddsRatio;
-            public double ninetyFivePercent;
-            public double ci;
             public double coefficient;
-            public double se;
-            public double Z;
             public double P;
             public double Ftest;
             public double stdError;
@@ -54,18 +49,6 @@ namespace Epi.UnitTests
 
         private struct RegressionResults
         {
-            public List<VariableRow> variables;
-            public string convergence;
-            public int iterations;
-            public double finalLikelihood;
-            public int casesIncluded;
-            public double scoreStatistic;
-            public double scoreDF;
-            public double scoreP;
-            public double LRStatistic;
-            public double LRDF;
-            public double LRP;
-            public string errorMessage;
             public StatisticsRepository.LogisticRegression.LogisticRegressionResults regressionResults;
         }
 

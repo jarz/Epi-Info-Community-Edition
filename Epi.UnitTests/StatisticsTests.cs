@@ -47,7 +47,7 @@ namespace Epi.UnitTests
 
             IDbDriver dbDriver = (IDbDriver)selectedDataSource;
             DashboardHelper = new DashboardHelper(filename + "#csv", dbDriver);
-            IGadgetParameters inputs = new GadgetParameters();
+            IGadgetParameters inputs = new GadgetParametersBase();
             DashboardHelper.UserVarsNeedUpdating = true;
             string fs = null;
             if (!String.IsNullOrEmpty(filterstring))
