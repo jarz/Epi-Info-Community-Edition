@@ -1038,7 +1038,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Insert record into table.
         /// </summary>
-        /// <param name="view">View of a table.</param>
+        /// <param name="page">Page containing the table.</param>
         /// <returns>Unique key of the record.</returns>
         public int SaveRecord(Page page)
         {
@@ -1648,7 +1648,7 @@ namespace Epi.Data.Services
         /// Loads a record by it's Id
         /// </summary>
         /// <param name="page">page of a View</param>
-        /// <param name="recordId">Id of the record</param>
+        /// <param name="GlobalRecordId">Global ID of the record</param>
         public void LoadRecordIntoView(Page page, string GlobalRecordId)
         {
             #region Input Validation
@@ -1881,10 +1881,12 @@ namespace Epi.Data.Services
         /// Returns records found for search criteria
         /// </summary>
         /// <param name="view">View of a table.</param>
+        /// <param name="OrFieldCount">Counts for OR search fields</param>
         /// <param name="searchFields">A collection of search fields</param>
         /// <param name="searchFieldItemTypes"> A collection of the corresponding types of the search field items</param>
         /// <param name="searchFieldValues">A collection values for the search fields</param>
         /// <param name="comparisonTypes"></param>
+        /// <param name="currentView">The current view, if available</param>
         /// <returns>Records found meeting search criteria</returns>
         //        public DataTable GetSearchRecords(View view, Collection<string> searchFields, Collection<string> searchFieldValues)        
         public DataTable GetSearchRecords(View view, Dictionary<string, int> OrFieldCount, Collection<string> searchFields, Collection<string> searchFieldItemTypes, Collection<string> comparisonTypes, ArrayList searchFieldValues, View currentView = null)
@@ -2643,7 +2645,6 @@ namespace Epi.Data.Services
         /// Creates a datatable corresponding to a view.
         /// </summary>
         /// <param name="page">page of a view.</param>
-        /// <param name="View_TableName">View table name</param>
         public void CreatePageDataTableForView(Page page)
         {
             #region Input Validation
@@ -2756,7 +2757,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Finds Epi Version and Purpose of the database.
         /// </summary>
-        /// <param name="db">Abstract data type for database.</param>
+        /// <param name="dbDriver">Abstract data type for database.</param>
         /// <returns>Results of test.</returns>
         public static bool IsEpi7CollectedData(IDbDriver dbDriver)
         {
@@ -2965,8 +2966,7 @@ namespace Epi.Data.Services
         /// <summary>
         /// Creates a datatable corresponding to a GridField.
         /// </summary>
-        /// <param name="view">View of a table that references the original table.</param>
-        /// <param name="startingId">Starting Id for new table.</param>
+        /// <param name="page">Page containing the grid.</param>
         /// <param name="field">GridField object.</param>
         private void CreateDataTableForGrid(Page page, GridField field)
         {
@@ -3071,7 +3071,7 @@ namespace Epi.Data.Services
         /// <param name="view">Current View in Project.</param>
         /// <param name="recordID">Id of current Record.</param>
         /// <param name="field">GridField object.</param>
-        /// <param name="dTable">DataTable to save.</param>
+        /// <param name="fieldSourceTable">DataTable to save.</param>
         /// <returns>Number rows affected.</returns>
         public int SaveGridRecord(View view, int recordID, GridField field, System.Data.DataTable fieldSourceTable)
         {
@@ -3259,7 +3259,9 @@ namespace Epi.Data.Services
         /// <summary>
         /// Inserts a grid record if update grid record fails as attempted by SaveGridRecord().
         /// </summary>
-        /// <param name="recordID">Id of current Record.</param>
+        /// <param name="globalRecordId">Global ID of the current record.</param>
+        /// <param name="gridLevelGlobalRecordId">Global ID for the grid record.</param>
+        /// <param name="uniqueRowId">Unique ID of the grid row.</param>
         /// <param name="field">GridField object.</param>
         /// <param name="dRow">DataRow of DataTable to save.</param>
         /// <param name="sTableName">View name plus field name</param>
