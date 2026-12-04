@@ -147,7 +147,7 @@ namespace Epi.Data.MongoDB
         public override string ToString()
         {
             if (string.IsNullOrEmpty(connString))
-                connString = "mongodb://" + ((!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password)) ? userName + ":" + password + "@" : "") + server + ((!string.IsNullOrEmpty(port) ? ":" + port : ":27017")) + "~" + database;
+                connString = "mongodb://" + ((!string.IsNullOrEmpty(userName) && !string.IsNullOrEmpty(password)) ? Uri.EscapeDataString(userName) + ":" + Uri.EscapeDataString(password) + "@" : "") + server + ((!string.IsNullOrEmpty(port) ? ":" + port : ":27017")) + "~" + database;
             return connString;
         }
     }
