@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
 using Epi.Core.EnterInterpreter;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -118,7 +120,7 @@ namespace Epi.UnitTests.CheckCode
         [TestMethod]
         public void UserGuideClearAndGotoExample_ClearsThenMovesCursor()
         {
-            // User Guide 13-8, CLEAR example 3 (dates compared as numbers here to avoid locale-dependent date parsing).
+            // User Guide 13-8, CLEAR example 3.
             const string code = "IF DOB > SurveyDate THEN\r\nCLEAR SurveyDate\r\nGOTO SurveyDate\r\nEND-IF";
 
             RecordingEnterHost invalid = RunAfter("SurveyDate", code, h =>
@@ -134,6 +136,50 @@ namespace Epi.UnitTests.CheckCode
                 h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Number, "20");
             });
             Assert.AreEqual(0, valid.Calls.Count, "Nothing should run when DOB <= SurveyDate.");
+
+            CultureInfo originalCulture = Thread.CurrentThread.CurrentCulture;
+            try
+            {
+                string[] cultures = { "en-US", "en-GB" };
+                DateTime[] expectedLiterals = { new DateTime(2020, 3, 4), new DateTime(2020, 4, 3) };
+                for (int i = 0; i < cultures.Length; i++)
+                {
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo(cultures[i]);
+
+                    RecordingEnterHost literal = RunAfter("SurveyDate", "ASSIGN LiteralDate = 03/04/2020");
+                    Assert.AreEqual(expectedLiterals[i], literal.Assigned["LiteralDate"], cultures[i] + " date literal.");
+
+                    RecordingEnterHost later = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/05/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                    });
+                    CollectionAssert.AreEqual(new[] { "CLEAR SurveyDate", "GOTO SurveyDate" }, later.Calls.ToArray(), cultures[i]);
+
+                    RecordingEnterHost same = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                    });
+                    Assert.AreEqual(0, same.Calls.Count, cultures[i] + " equal dates must not trigger the commands.");
+
+                    RecordingEnterHost earlier = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/05/2020");
+                    });
+                    Assert.AreEqual(0, earlier.Calls.Count, cultures[i] + " earlier dates must not trigger the commands.");
+
+                    RecordingEnterHost literalComparison = RunAfter("SurveyDate",
+                        "IF DOB > 03/04/2020 THEN\r\nCLEAR SurveyDate\r\nGOTO SurveyDate\r\nEND-IF",
+                        h => h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/05/2020"));
+                    CollectionAssert.AreEqual(new[] { "CLEAR SurveyDate", "GOTO SurveyDate" }, literalComparison.Calls.ToArray(), cultures[i]);
+                }
+            }
+            finally
+            {
+                Thread.CurrentThread.CurrentCulture = originalCulture;
+            }
         }
 
         [TestMethod]
@@ -145,7 +191,7 @@ namespace Epi.UnitTests.CheckCode
         }
 
         [TestMethod]
-        public void DefinedStandardVariable_IsStoredInInterpreterScopeNotSentToHost()
+        public void DefinedVariables_StoreStandardAndShareGlobalAcrossForms()
         {
             // User Guide 13-10: DEFINE creates a variable; STANDARD is the default scope and the variable lives in
             // check code (DefineVariables section), not in a form field.
@@ -162,6 +208,42 @@ namespace Epi.UnitTests.CheckCode
             Assert.AreEqual(EpiInfo.Plugin.DataType.Number, variable.DataType);
             Assert.AreEqual(42d, Convert.ToDouble(variable.Expression), 1e-12);
             Assert.IsFalse(host.Assigned.ContainsKey("BodyMassIndex"), "A defined variable must not be written to a form field.");
+
+            parser.Execute("DefineVariables\r\nDEFINE BodyMassIndex NUMERIC\r\nEnd-DefineVariables\r\nField Height\r\nAfter\r\nUNDEFINE BodyMassIndex\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(parser.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(parser, "Height");
+            Assert.IsNull(parser.RuleContext.CurrentScope.Resolve("BodyMassIndex"), "UNDEFINE should remove the standard variable.");
+
+            SymbolTable globalScope = new SymbolTable("global", null);
+            RecordingEnterHost parentHost = new RecordingEnterHost();
+            EpiInterpreterParser parent = new EpiInterpreterParser(parentHost, globalScope);
+            parent.Host = parentHost;
+            parent.RuleContext.CurrentScope.Name = "ParentForm";
+            parent.Execute("DefineVariables\r\nDEFINE PatientID GLOBAL TEXTINPUT\r\nEnd-DefineVariables\r\nField X\r\nAfter\r\nASSIGN PatientID = \"synthetic-id\"\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(parent.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(parent, "X");
+
+            EpiInfo.Plugin.IVariable globalVariable = globalScope.Resolve("PatientID");
+            Assert.IsNotNull(globalVariable, "GLOBAL should be defined in the shared root scope.");
+            Assert.AreEqual(EpiInfo.Plugin.VariableScope.Global, globalVariable.VariableScope);
+            Assert.AreEqual("synthetic-id", globalVariable.Expression);
+            Assert.IsFalse(parentHost.Assigned.ContainsKey("PatientID"), "A global variable must not be written to a form field.");
+
+            RecordingEnterHost childHost = new RecordingEnterHost();
+            EpiInterpreterParser child = new EpiInterpreterParser(childHost, parent.RuleContext.CurrentScope);
+            child.Host = childHost;
+            child.RuleContext.CurrentScope.Name = "ChildForm";
+            child.Execute("Field X\r\nAfter\r\nASSIGN Copy = PatientID\r\nASSIGN PatientID = \"child-id\"\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(child.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(child, "X");
+            Assert.AreEqual("synthetic-id", childHost.Assigned["Copy"]);
+            Assert.AreEqual("child-id", globalScope.Resolve("PatientID").Expression);
+            Assert.IsFalse(childHost.Assigned.ContainsKey("PatientID"), "Updating a global must not write a form field.");
+
+            child.Execute("Field X\r\nAfter\r\nUNDEFINE patientid\r\nUNDEFINE MissingVariable\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(child.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(child, "X");
+            Assert.IsNull(globalScope.Resolve("PatientID"), "UNDEFINE should remove the shared global variable.");
         }
     }
 }

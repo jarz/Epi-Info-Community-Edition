@@ -26,6 +26,11 @@ namespace Epi.Core.EnterInterpreter.Rules
         public override object Execute()
         {
             object results = null;
+            EpiInfo.Plugin.IVariable variable = this.Context.CurrentScope.Resolve(_identifier);
+            if (variable != null && variable.VariableScope == EpiInfo.Plugin.VariableScope.Permanent)
+            {
+                Rule_Context.DeletePermanentVariable(variable.Name);
+            }
             this.Context.CurrentScope.Undefine(_identifier);
             return results;
         }

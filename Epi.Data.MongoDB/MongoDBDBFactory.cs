@@ -87,7 +87,7 @@ namespace Epi.Data.MongoDB
         public IDbDriver CreateDatabaseObject(System.Data.Common.DbConnectionStringBuilder connectionStringBuilder)
         {
             IDbDriver instance = new MongoDBDatabase();
-            instance.ConnectionString = connectionStringBuilder.ConnectionString;
+            instance.ConnectionString = connectionStringBuilder.ToString();
             
             return instance;
         }
