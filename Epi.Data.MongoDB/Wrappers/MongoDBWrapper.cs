@@ -86,16 +86,9 @@ namespace Epi.Data.MongoDB.Wrappers
 
         public List<string> GetTableNames()
         {
-            try
-            {
-                var client = new MongoClient(connectionString);
-                var database = client.GetDatabase(databaseName);
-                return database.ListCollectionNames().ToList();
-            }
-            catch (Exception)
-            {
-                return null;
-            }
+            var client = new MongoClient(connectionString);
+            var database = client.GetDatabase(databaseName);
+            return database.ListCollectionNames().ToList();
         }
 
         public List<string> GetDatabaseNames()
@@ -133,6 +126,10 @@ namespace Epi.Data.MongoDB.Wrappers
         public void DeleteCollection(string collectionName)
         {
             var client = new MongoClient(connectionString);
+            if (!client.Settings.WriteConcern.IsAcknowledged)
+            {
+                throw new InvalidOperationException("MongoDB collection deletion requires acknowledged writes.");
+            }
             var database = client.GetDatabase(databaseName);
             database.DropCollection(collectionName);
         }
