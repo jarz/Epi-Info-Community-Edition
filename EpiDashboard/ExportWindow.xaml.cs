@@ -1111,7 +1111,8 @@ namespace EpiDashboard
             }
             using (DbDataReader reader = data.CreateDataReader())
             {
-                return database.InsertBulkRows(tableName, reader, status, cancellation);
+                // Wrap the name so SQL-shaped collection names are not mistaken for selectors.
+                return database.InsertBulkRows("Select * From [" + tableName + "]", reader, status, cancellation);
             }
         }
 
