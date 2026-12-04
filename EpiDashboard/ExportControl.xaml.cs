@@ -824,25 +824,99 @@ namespace EpiDashboard
                     SetGadgetStatusHandler requestUpdateStatus = new SetGadgetStatusHandler(RequestUpdateStatusMessage);
                     CheckForCancellationHandler checkForCancellation = new CheckForCancellationHandler(IsCancelled);
 
-                    if (db.TableExists(tableName) && !db.ConnectionDescription.ToLowerInvariant().Contains("excel"))
+                    string connectionDescription = db.ConnectionDescription;
+                    bool isMongo = connectionDescription != null &&
+                        connectionDescription.IndexOf("mongodb", StringComparison.OrdinalIgnoreCase) >= 0;
+                    List<Epi.Data.TableColumn> tcList = null;
+                    DataTable mongoData = null;
+                    if (isMongo)
+                    {
+                        if (checkForCancellation())
+                        {
+                            requestUpdateStatus(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"), 0);
+                            return;
+                        }
+
+                        dashboardHelper.PopulateDataSet();
+                        tcList = dashboardHelper.GetFieldsAsListOfEpiTableColumns(useTabOrder);
+                        DataView mongoView = dashboardHelper.DataSet.Tables[0].DefaultView;
+                        List<string> mongoFields = new List<string>();
+                        foreach (string field in exportFields)
+                        {
+                            foreach (Epi.Data.TableColumn column in tcList)
+                            {
+                                if (column.Name.Equals(field) && !mongoFields.Contains(field))
+                                {
+                                    mongoFields.Add(field);
+                                }
+                            }
+                        }
+
+                        if (mongoFields.Count <= 250)
+                        {
+                            mongoData = mongoView.ToTable(false, exportFields.ToArray());
+                            if (useTabOrder)
+                            {
+                                dashboardHelper.OrderColumns(mongoData, true);
+                            }
+                        }
+                        else
+                        {
+                            for (int i = 0; i < mongoFields.Count; i += 250)
+                            {
+                                if (checkForCancellation())
+                                {
+                                    requestUpdateStatus(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"), 0);
+                                    return;
+                                }
+                                List<string> fields = mongoFields.GetRange(i, Math.Min(250, mongoFields.Count - i));
+                                if (mongoFields.Contains("GlobalRecordId") && !fields.Contains("GlobalRecordId"))
+                                {
+                                    fields.Add("GlobalRecordId");
+                                }
+                                using (DataTable prepared = mongoView.ToTable(false, fields.ToArray()))
+                                {
+                                    if (useTabOrder)
+                                    {
+                                        dashboardHelper.OrderColumns(prepared, true);
+                                    }
+                                }
+                            }
+                        }
+
+                        if (checkForCancellation())
+                        {
+                            requestUpdateStatus(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"), 0);
+                            return;
+                        }
+                    }
+
+                    if (!isMongo && db.TableExists(tableName) && !db.ConnectionDescription.ToLowerInvariant().Contains("excel"))
                     {
                         db.DeleteTable(tableName);
                     }
-                    else if (db.TableExists(tableName))
+                    else if (!isMongo && db.TableExists(tableName))
                     {
                         this.Dispatcher.BeginInvoke(new SetStatusDelegate(SetErrorMessage), string.Format(SharedStrings.DASHBOARD_EXPORT_EXCEL_TABLE_OVERWRITE_FAIL, tableName));
                         stopWatch.Stop();
                         return;
                     }
 
-                    dashboardHelper.PopulateDataSet(); // the only reason to call this is to see if any new user-defined vars have been added and apply them.
-                    List<Epi.Data.TableColumn> tcList = dashboardHelper.GetFieldsAsListOfEpiTableColumns(useTabOrder);
+                    if (!isMongo)
+                    {
+                        dashboardHelper.PopulateDataSet(); // the only reason to call this is to see if any new user-defined vars have been added and apply them.
+                        tcList = dashboardHelper.GetFieldsAsListOfEpiTableColumns(useTabOrder);
+                    }
                     allFieldsSelected = false; // TODO: Fix?
 
                     if (allFieldsSelected)
                     {
                         if (tcList.Count <= 250)
                         {
+                            if (isMongo && !PrepareMongoDestination(db, tableName, requestUpdateStatus, checkForCancellation))
+                            {
+                                return;
+                            }
                             db.CreateTable(tableName, tcList);
                             DataView dv = dashboardHelper.DataSet.Tables[0].DefaultView;
                             DataTable table = dv.ToTable(false);
@@ -888,6 +962,10 @@ namespace EpiDashboard
                                 }
                             }
 
+                            if (isMongo && !PrepareMongoDestination(db, tableName, requestUpdateStatus, checkForCancellation))
+                            {
+                                return;
+                            }
                             foreach (KeyValuePair<string, List<Epi.Data.TableColumn>> kvp in fieldTableDictionary)
                             {
                                 db.CreateTable(kvp.Key, kvp.Value);
@@ -929,10 +1007,14 @@ namespace EpiDashboard
 
                         if (tcFilteredList.Count <= 250)
                         {
+                            if (isMongo && !PrepareMongoDestination(db, tableName, requestUpdateStatus, checkForCancellation))
+                            {
+                                return;
+                            }
                             db.CreateTable(tableName, tcFilteredList);
                             DataView dv = dashboardHelper.DataSet.Tables[0].DefaultView;
-                            DataTable table = dv.ToTable(false, exportFields.ToArray());
-                            if (useTabOrder)
+                            DataTable table = isMongo ? mongoData : dv.ToTable(false, exportFields.ToArray());
+                            if (useTabOrder && !isMongo)
                             {
                                 dashboardHelper.OrderColumns(table, true);
                             }
@@ -996,6 +1078,10 @@ namespace EpiDashboard
                                 }
                             }
 
+                            if (isMongo && !PrepareMongoDestination(db, tableName, requestUpdateStatus, checkForCancellation))
+                            {
+                                return;
+                            }
                             foreach (KeyValuePair<string, List<Epi.Data.TableColumn>> kvp in fieldTableDictionary)
                             {
                                 db.CreateTable(kvp.Key, kvp.Value);
@@ -1031,6 +1117,29 @@ namespace EpiDashboard
                     System.Diagnostics.Debug.Print("Export thread finished in " + stopWatch.Elapsed.ToString());
                 }
             }
+        }
+
+        private static bool PrepareMongoDestination(IDbDriver database, string tableName,
+            SetGadgetStatusHandler status, CheckForCancellationHandler cancellation)
+        {
+            if (cancellation())
+            {
+                status(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"), 0);
+                return false;
+            }
+
+            bool exists = database.TableExists(tableName);
+            if (cancellation())
+            {
+                status(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"), 0);
+                return false;
+            }
+
+            if (exists)
+            {
+                database.DeleteTable(tableName);
+            }
+            return true;
         }
 
         private void Export()
