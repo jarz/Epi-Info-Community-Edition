@@ -1,5 +1,7 @@
 ﻿using System;
+using System.Globalization;
 using System.Linq;
+using System.Threading;
 using Epi.Core.EnterInterpreter;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 
@@ -118,7 +120,7 @@ namespace Epi.UnitTests.CheckCode
         [TestMethod]
         public void UserGuideClearAndGotoExample_ClearsThenMovesCursor()
         {
-            // User Guide 13-8, CLEAR example 3 (dates compared as numbers here to avoid locale-dependent date parsing).
+            // User Guide 13-8, CLEAR example 3.
             const string code = "IF DOB > SurveyDate THEN\r\nCLEAR SurveyDate\r\nGOTO SurveyDate\r\nEND-IF";
 
             RecordingEnterHost invalid = RunAfter("SurveyDate", code, h =>
@@ -134,6 +136,50 @@ namespace Epi.UnitTests.CheckCode
                 h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Number, "20");
             });
             Assert.AreEqual(0, valid.Calls.Count, "Nothing should run when DOB <= SurveyDate.");
+
+            CultureInfo originalCulture = Thread.CurrentThread.CurrentCulture;
+            try
+            {
+                string[] cultures = { "en-US", "en-GB" };
+                DateTime[] expectedLiterals = { new DateTime(2020, 3, 4), new DateTime(2020, 4, 3) };
+                for (int i = 0; i < cultures.Length; i++)
+                {
+                    Thread.CurrentThread.CurrentCulture = CultureInfo.GetCultureInfo(cultures[i]);
+
+                    RecordingEnterHost literal = RunAfter("SurveyDate", "ASSIGN LiteralDate = 03/04/2020");
+                    Assert.AreEqual(expectedLiterals[i], literal.Assigned["LiteralDate"], cultures[i] + " date literal.");
+
+                    RecordingEnterHost later = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/05/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                    });
+                    CollectionAssert.AreEqual(new[] { "CLEAR SurveyDate", "GOTO SurveyDate" }, later.Calls.ToArray(), cultures[i]);
+
+                    RecordingEnterHost same = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                    });
+                    Assert.AreEqual(0, same.Calls.Count, cultures[i] + " equal dates must not trigger the commands.");
+
+                    RecordingEnterHost earlier = RunAfter("SurveyDate", code, h =>
+                    {
+                        h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/04/2020");
+                        h.SetField("SurveyDate", EpiInfo.Plugin.DataType.Date, "03/05/2020");
+                    });
+                    Assert.AreEqual(0, earlier.Calls.Count, cultures[i] + " earlier dates must not trigger the commands.");
+
+                    RecordingEnterHost literalComparison = RunAfter("SurveyDate",
+                        "IF DOB > 03/04/2020 THEN\r\nCLEAR SurveyDate\r\nGOTO SurveyDate\r\nEND-IF",
+                        h => h.SetField("DOB", EpiInfo.Plugin.DataType.Date, "03/05/2020"));
+                    CollectionAssert.AreEqual(new[] { "CLEAR SurveyDate", "GOTO SurveyDate" }, literalComparison.Calls.ToArray(), cultures[i]);
+                }
+            }
+            finally
+            {
+                Thread.CurrentThread.CurrentCulture = originalCulture;
+            }
         }
 
         [TestMethod]
