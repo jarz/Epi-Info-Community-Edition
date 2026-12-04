@@ -15,7 +15,7 @@ namespace Epi.UnitTests
     public class AnalysisTest : StatisticsTests
     {
         [TestMethod]
-        [Ignore("Required result CSV files are not available at the path expected by this test.")]
+        [Ignore("MeansTestData.csv is missing; the test also requires legacy Jet and configuration and uses non-portable result paths.")]
         public void MeansTestTwoValues()
         {
             int iterations = 100;
@@ -203,7 +203,7 @@ namespace Epi.UnitTests
         }
 
         [TestMethod]
-        [Ignore("Required result CSV files are not available at the path expected by this test.")]
+        [Ignore("MeansTestData.csv is missing; the test also requires legacy Jet and configuration and uses non-portable result paths.")]
         public void MeansTestFourValues()
         {
             int iterations = 100;
