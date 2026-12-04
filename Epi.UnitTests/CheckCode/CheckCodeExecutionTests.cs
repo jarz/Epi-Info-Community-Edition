@@ -209,6 +209,11 @@ namespace Epi.UnitTests.CheckCode
             Assert.AreEqual(42d, Convert.ToDouble(variable.Expression), 1e-12);
             Assert.IsFalse(host.Assigned.ContainsKey("BodyMassIndex"), "A defined variable must not be written to a form field.");
 
+            parser.Execute("DefineVariables\r\nDEFINE BodyMassIndex NUMERIC\r\nEnd-DefineVariables\r\nField Height\r\nAfter\r\nUNDEFINE BodyMassIndex\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(parser.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(parser, "Height");
+            Assert.IsNull(parser.RuleContext.CurrentScope.Resolve("BodyMassIndex"), "UNDEFINE should remove the standard variable.");
+
             SymbolTable globalScope = new SymbolTable("global", null);
             RecordingEnterHost parentHost = new RecordingEnterHost();
             EpiInterpreterParser parent = new EpiInterpreterParser(parentHost, globalScope);
@@ -234,6 +239,11 @@ namespace Epi.UnitTests.CheckCode
             Assert.AreEqual("synthetic-id", childHost.Assigned["Copy"]);
             Assert.AreEqual("child-id", globalScope.Resolve("PatientID").Expression);
             Assert.IsFalse(childHost.Assigned.ContainsKey("PatientID"), "Updating a global must not write a form field.");
+
+            child.Execute("Field X\r\nAfter\r\nUNDEFINE patientid\r\nUNDEFINE MissingVariable\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(child.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(child, "X");
+            Assert.IsNull(globalScope.Resolve("PatientID"), "UNDEFINE should remove the shared global variable.");
         }
     }
 }
