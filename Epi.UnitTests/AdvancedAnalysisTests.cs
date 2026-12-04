@@ -356,20 +356,21 @@ namespace Epi.UnitTests
                 Assert.AreEqual(3, results.regressionResults.variables.Count, $"Unexpected result-variable count for logistic iteration {j}.");
                 Assert.AreEqual(coefficients[j * 3], results.regressionResults.variables[2].coefficient, 0.01);
                 Assert.AreEqual(stderrs[j * 3], results.regressionResults.variables[2].se, 0.01);
+                Assert.AreEqual(chisqs[j * 3], Math.Pow(results.regressionResults.variables[2].Z, 2), 0.01, $"Logistic iteration {j}: intercept Wald chi-square.");
                 Assert.AreEqual(ps[j * 3], results.regressionResults.variables[2].P, 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].oddsRatio, oddsratios[j * 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].ninetyFivePercent, lowercls[j * 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].ci, uppercls[j * 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].coefficient, coefficients[j * 3 + 1], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[0].se, stderrs[j * 3 + 1], 0.01);
-//                Assert.AreEqual(results.regressionResults.variables[0].Z, chisqs[j * 3 + 1], 0.01);
+                Assert.AreEqual(chisqs[j * 3 + 1], Math.Pow(results.regressionResults.variables[0].Z, 2), 0.01, $"Logistic iteration {j}: indepvar1 Wald chi-square.");
                 Assert.AreEqual(results.regressionResults.variables[0].P, ps[j * 3 + 1], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[1].oddsRatio, oddsratios[j * 2 + 1], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[1].ninetyFivePercent, lowercls[j * 2 + 1], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[1].ci, uppercls[j * 2 + 1], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[1].coefficient, coefficients[j * 3 + 2], 0.01);
                 Assert.AreEqual(results.regressionResults.variables[1].se, stderrs[j * 3 + 2], 0.01);
-//                Assert.AreEqual(results.regressionResults.variables[1].Z, chisqs[j * 3 + 2], 0.01);
+                Assert.AreEqual(chisqs[j * 3 + 2], Math.Pow(results.regressionResults.variables[1].Z, 2), 0.01, $"Logistic iteration {j}: indepvar2 Wald chi-square.");
                 Assert.AreEqual(results.regressionResults.variables[1].P, ps[j * 3 + 2], 0.01);
             }
         }
