@@ -547,22 +547,12 @@ namespace Epi.UnitTests
         [TestMethod]
         public void CoxRegression_UsesConvergedRiskSetEstimate()
         {
-            var data = new DataTable("synthetic survival");
-            data.Columns.Add("duration", typeof(double));
-            data.Columns.Add("eventstatus", typeof(int));
-            data.Columns.Add("exposure", typeof(double));
-            data.Rows.Add(1, 0, 0);
-            data.Rows.Add(2, 1, 1);
-            data.Rows.Add(3, 0, 1);
-            data.Rows.Add(4, 0, 1);
-            data.Rows.Add(5, 1, 0);
-            data.Rows.Add(6, 0, 1);
-            data.Rows.Add(7, 0, 1);
-
+            var data = CreateSyntheticCoxData();
             var context = new CoxTestContext(data);
             var cox = new EICoxProportionalHazards();
             cox.Construct(context);
             string[] previousPlotVariables = EICoxGlobals.mstraPlotVar;
+            List<string> previousPlotList = EICoxGlobals.mlstPlotVar;
             try
             {
                 // PlotGraphs can display a modal dialog; this test exercises only the numerical model.
@@ -572,6 +562,7 @@ namespace Epi.UnitTests
             finally
             {
                 EICoxGlobals.mstraPlotVar = previousPlotVariables;
+                EICoxGlobals.mlstPlotVar = previousPlotList;
             }
 
             Assert.IsNotNull(context.Html);
@@ -601,6 +592,77 @@ namespace Epi.UnitTests
             double deviance = -2 * Math.Log(hazardRatio / ((5 * hazardRatio + 1) * (2 * hazardRatio + 1)));
             Assert.AreEqual(deviance, double.Parse(likelihood.Groups[1].Value, CultureInfo.CurrentCulture), 0.00005,
                 "-2 log partial likelihood");
+        }
+
+        [TestMethod]
+        public void CoxRegression_EmptyGraphListClearsPlotState()
+        {
+            var data = CreateSyntheticCoxData();
+            var context = new CoxTestContext(data);
+            var initialize = typeof(EICoxProportionalHazards).GetMethod("CreateSettingsFromContext",
+                BindingFlags.Instance | BindingFlags.NonPublic);
+            Assert.IsNotNull(initialize);
+            string[] previousPlotVariables = EICoxGlobals.mstraPlotVar;
+            List<string> previousPlotList = EICoxGlobals.mlstPlotVar;
+            try
+            {
+                foreach (bool useContext in new[] { true, false })
+                {
+                    var cox = new EICoxProportionalHazards();
+                    if (useContext)
+                        cox.Construct(context);
+                    else
+                    {
+                        cox.contextInputVariableList = context.InputVariableList;
+                        cox.contextSetProperties = context.SetProperties;
+                        cox.contextColumns = data.Columns;
+                        cox.contextDataTable = data;
+                    }
+
+                    context.InputVariableList["GraphVariableList"] = "exposure,another";
+                    initialize.Invoke(cox, null);
+                    CollectionAssert.AreEqual(new[] { "exposure", "another" }, EICoxGlobals.mstraPlotVar);
+                    CollectionAssert.AreEqual(new[] { "exposure", "another" }, EICoxGlobals.mlstPlotVar);
+                    foreach (string graphList in new[] { "", null, "  " })
+                    {
+                        EICoxGlobals.mstraPlotVar = new[] { "exposure" };
+                        EICoxGlobals.mlstPlotVar = new List<string> { "exposure" };
+                        context.InputVariableList["GraphVariableList"] = graphList;
+                        initialize.Invoke(cox, null);
+                        Assert.AreEqual(0, EICoxGlobals.mstraPlotVar.Length, "No graph should be requested.");
+                        Assert.AreEqual(0, EICoxGlobals.mlstPlotVar.Count, "Prior graph state should be cleared.");
+                    }
+
+                    // Fail above before Execute can enter the legacy interactive graph path.
+                    context.InputVariableList["GraphVariableList"] = "";
+                    cox.Execute();
+                    var results = (object[,])cox.ResultArray;
+                    StringAssert.Contains(results[0, 0].ToString(), "Cox Proportional Hazards");
+                    if (useContext)
+                        StringAssert.Contains(context.Html, "<TLT>Converged</TLT>");
+                }
+            }
+            finally
+            {
+                EICoxGlobals.mstraPlotVar = previousPlotVariables;
+                EICoxGlobals.mlstPlotVar = previousPlotList;
+            }
+        }
+
+        private static DataTable CreateSyntheticCoxData()
+        {
+            var data = new DataTable("synthetic survival");
+            data.Columns.Add("duration", typeof(double));
+            data.Columns.Add("eventstatus", typeof(int));
+            data.Columns.Add("exposure", typeof(double));
+            data.Rows.Add(1, 0, 0);
+            data.Rows.Add(2, 1, 1);
+            data.Rows.Add(3, 0, 1);
+            data.Rows.Add(4, 0, 1);
+            data.Rows.Add(5, 1, 0);
+            data.Rows.Add(6, 0, 1);
+            data.Rows.Add(7, 0, 1);
+            return data;
         }
 
         private sealed class CoxTestContext : IAnalysisStatisticContext

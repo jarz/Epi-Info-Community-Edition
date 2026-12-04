@@ -299,6 +299,7 @@ errorLikeLihood:
         Dim terms As Integer
         Dim discrete As Integer
         Dim covariate As Integer
+        Dim graphVariableList As String = String.Empty
 
         terms = 0
         discrete = 0
@@ -333,8 +334,7 @@ errorLikeLihood:
 				mstrWeightVar = String.Empty
 			End If
 			If Not context.InputVariableList("GraphVariableList") Is Nothing Then
-				mstraPlotVar = context.InputVariableList("GraphVariableList").ToString().Split(",")
-				mlstPlotVar = mstraPlotVar.ToList()
+				graphVariableList = context.InputVariableList("GraphVariableList").ToString()
 			End If
 		Else
 			mstraCovariates = contextInputVariableList("CovariateList").ToString().Split(";")
@@ -359,10 +359,15 @@ errorLikeLihood:
 				mstrWeightVar = String.Empty
 			End If
 			If Not contextInputVariableList("GraphVariableList") Is Nothing Then
-				mstraPlotVar = contextInputVariableList("GraphVariableList").ToString().Split(",")
-				mlstPlotVar = mstraPlotVar.ToList()
+				graphVariableList = contextInputVariableList("GraphVariableList").ToString()
 			End If
 		End If
+        If String.IsNullOrWhiteSpace(graphVariableList) Then
+            mstraPlotVar = New String() {}
+        Else
+            mstraPlotVar = graphVariableList.Split(","c)
+        End If
+        mlstPlotVar = mstraPlotVar.ToList()
 	End Sub
 
     Public Function GetRawData() As Boolean
