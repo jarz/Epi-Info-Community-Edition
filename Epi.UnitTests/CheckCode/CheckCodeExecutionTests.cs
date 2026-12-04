@@ -191,7 +191,7 @@ namespace Epi.UnitTests.CheckCode
         }
 
         [TestMethod]
-        public void DefinedStandardVariable_IsStoredInInterpreterScopeNotSentToHost()
+        public void DefinedVariables_StoreStandardAndShareGlobalAcrossForms()
         {
             // User Guide 13-10: DEFINE creates a variable; STANDARD is the default scope and the variable lives in
             // check code (DefineVariables section), not in a form field.
@@ -208,6 +208,32 @@ namespace Epi.UnitTests.CheckCode
             Assert.AreEqual(EpiInfo.Plugin.DataType.Number, variable.DataType);
             Assert.AreEqual(42d, Convert.ToDouble(variable.Expression), 1e-12);
             Assert.IsFalse(host.Assigned.ContainsKey("BodyMassIndex"), "A defined variable must not be written to a form field.");
+
+            SymbolTable globalScope = new SymbolTable("global", null);
+            RecordingEnterHost parentHost = new RecordingEnterHost();
+            EpiInterpreterParser parent = new EpiInterpreterParser(parentHost, globalScope);
+            parent.Host = parentHost;
+            parent.RuleContext.CurrentScope.Name = "ParentForm";
+            parent.Execute("DefineVariables\r\nDEFINE PatientID GLOBAL TEXTINPUT\r\nEnd-DefineVariables\r\nField X\r\nAfter\r\nASSIGN PatientID = \"synthetic-id\"\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(parent.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(parent, "X");
+
+            EpiInfo.Plugin.IVariable globalVariable = globalScope.Resolve("PatientID");
+            Assert.IsNotNull(globalVariable, "GLOBAL should be defined in the shared root scope.");
+            Assert.AreEqual(EpiInfo.Plugin.VariableScope.Global, globalVariable.VariableScope);
+            Assert.AreEqual("synthetic-id", globalVariable.Expression);
+            Assert.IsFalse(parentHost.Assigned.ContainsKey("PatientID"), "A global variable must not be written to a form field.");
+
+            RecordingEnterHost childHost = new RecordingEnterHost();
+            EpiInterpreterParser child = new EpiInterpreterParser(childHost, parent.RuleContext.CurrentScope);
+            child.Host = childHost;
+            child.RuleContext.CurrentScope.Name = "ChildForm";
+            child.Execute("Field X\r\nAfter\r\nASSIGN Copy = PatientID\r\nASSIGN PatientID = \"child-id\"\r\nEnd-After\r\nEnd-Field\r\n");
+            Assert.IsFalse(child.IsExecuteError);
+            CheckCodeTestSupport.RunFieldAfter(child, "X");
+            Assert.AreEqual("synthetic-id", childHost.Assigned["Copy"]);
+            Assert.AreEqual("child-id", globalScope.Resolve("PatientID").Expression);
+            Assert.IsFalse(childHost.Assigned.ContainsKey("PatientID"), "Updating a global must not write a form field.");
         }
     }
 }
