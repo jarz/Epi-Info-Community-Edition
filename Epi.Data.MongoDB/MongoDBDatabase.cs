@@ -822,9 +822,8 @@ namespace Epi.Data.MongoDB
         /// <returns>Boolean</returns>
         public override bool DeleteTable(string tableName)
         {
-            Query query = this.CreateQuery("Drop Table @Name");
-            query.Parameters.Add(new QueryParameter("@Name", DbType.String, tableName));
-            return (ExecuteNonQuery(query) > 0);
+            new MongoDBWrapper(connectionString).DeleteCollection(tableName);
+            return true;
         }
 
         /// <summary>
@@ -1548,80 +1547,69 @@ namespace Epi.Data.MongoDB
 
         public override bool InsertBulkRows(string tableName, System.Data.Common.DbDataReader reader, SetGadgetStatusHandler pStatusDelegate = null, CheckForCancellationHandler pCancellationDelegate = null)
         {
-
-            bool result = false;
-            MongoDBWrapper wrapper = new MongoDBWrapper(connectionString);
-            DataSet dataSet = new DataSet();
-            DataTable Temp = new DataTable();
-
-            try
+            if (string.IsNullOrWhiteSpace(tableName))
             {
-                int rowCount = 0;
-                int skippedRows = 0;
-                int totalRows = 0;
+                throw new ArgumentException("A MongoDB collection name is required.", nameof(tableName));
+            }
+            if (reader == null)
+            {
+                throw new ArgumentNullException(nameof(reader));
+            }
 
-                if (pStatusDelegate != null && dataSet.Tables.Count > 0)
+            Match selectTable = Regex.Match(tableName, @"^\s*select\s+\*\s+from\s+\[(.+)\]\s*;?\s*$",
+                RegexOptions.IgnoreCase | RegexOptions.CultureInvariant | RegexOptions.Singleline);
+            if (selectTable.Success)
+            {
+                tableName = selectTable.Groups[1].Value;
+            }
+            MongoDBWrapper wrapper = new MongoDBWrapper(connectionString);
+            int rowCount = 0;
+            int totalRows = 0;
+
+            while (reader.Read())
+            {
+                BsonDocument document = new BsonDocument();
+
+                for (int y=0; y<reader.FieldCount; y++)
                 {
-                    totalRows = dataSet.Tables[0].Rows.Count;
-                }
-
-                while (reader.Read())
-                {
-                    BsonDocument document = new BsonDocument();
-                    
-                    for (int y=0; y<reader.FieldCount; y++)
+                    if (!reader.IsDBNull(y))
                     {
-                        if (!reader.IsDBNull(y))
-                        {
-                            if (reader.GetFieldType(y) == typeof(double) || reader.GetFieldType(y) == typeof(Single) || reader.GetFieldType(y) == typeof(decimal))
-                                document.Add(reader.GetName(y), new BsonDouble(double.Parse(reader[y].ToString())));
-                            else if (reader.GetFieldType(y) == typeof(int))
-                                document.Add(reader.GetName(y), new BsonInt32((int)reader[y]));
-                            else if (reader.GetFieldType(y) == typeof(bool))
-                                document.Add(reader.GetName(y), new BsonBoolean((bool)reader[y]));
-                            else if (reader.GetFieldType(y) == typeof(DateTime))
-                                document.Add(reader.GetName(y), new BsonDateTime((DateTime)reader[y]));
-                            else
-                                document.Add(reader.GetName(y), new BsonString(reader[y].ToString()));
-                        }
-                    }
-
-                    try
-                    {
-                        wrapper.Insert(document, tableName);
-                        rowCount++;
-                    }
-                    catch (Exception)
-                    {
-                        skippedRows++;
-                        continue;
-                    }
-
-                    if (pStatusDelegate != null)
-                    {
-                        pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_PROGRESS, rowCount.ToString(), totalRows.ToString()), (double)rowCount);
-                    }
-
-                    if (pCancellationDelegate != null && pCancellationDelegate.Invoke())
-                    {
-                        pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, rowCount.ToString()));
-                        break;
+                        if (reader.GetFieldType(y) == typeof(double) || reader.GetFieldType(y) == typeof(Single) || reader.GetFieldType(y) == typeof(decimal))
+                            document.Add(reader.GetName(y), new BsonDouble(double.Parse(reader[y].ToString())));
+                        else if (reader.GetFieldType(y) == typeof(int))
+                            document.Add(reader.GetName(y), new BsonInt32((int)reader[y]));
+                        else if (reader.GetFieldType(y) == typeof(bool))
+                            document.Add(reader.GetName(y), new BsonBoolean((bool)reader[y]));
+                        else if (reader.GetFieldType(y) == typeof(DateTime))
+                            document.Add(reader.GetName(y), new BsonDateTime((DateTime)reader[y]));
+                        else
+                            document.Add(reader.GetName(y), new BsonString(reader[y].ToString()));
                     }
                 }
 
+                wrapper.Insert(document, tableName);
+                rowCount++;
 
                 if (pStatusDelegate != null)
                 {
-                    pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_SUCCESS, rowCount.ToString()));
+                    pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_PROGRESS, rowCount.ToString(), totalRows.ToString()), (double)rowCount);
+                }
+
+                if (pCancellationDelegate != null && pCancellationDelegate.Invoke())
+                {
+                    if (pStatusDelegate != null)
+                    {
+                        pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, rowCount.ToString()));
+                    }
+                    return false;
                 }
             }
-            catch (System.Exception ex)
-            {
-                Logger.Log(DateTime.Now + ":  " + ex.Message);
-            }
 
-            result = true;
-            return result;
+            if (pStatusDelegate != null)
+            {
+                pStatusDelegate.Invoke(string.Format(SharedStrings.DASHBOARD_EXPORT_SUCCESS, rowCount.ToString()));
+            }
+            return true;
         }
 
 
