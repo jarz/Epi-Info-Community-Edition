@@ -18,6 +18,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Reflection;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Windows;
 using System.Windows.Input;
 using EpiDashboard.NutStat;
@@ -373,6 +374,253 @@ namespace Epi.UnitTests
                 Assert.AreEqual(chisqs[j * 3 + 2], Math.Pow(results.regressionResults.variables[1].Z, 2), 0.01, $"Logistic iteration {j}: indepvar2 Wald chi-square.");
                 Assert.AreEqual(results.regressionResults.variables[1].P, ps[j * 3 + 2], 0.01);
             }
+        }
+
+        [TestMethod]
+        public void LogisticRegression_BinaryTableMatchesClosedForm()
+        {
+            var data = new DataTable("synthetic binary table");
+            data.Columns.Add("case", typeof(double));
+            data.Columns.Add("exposure", typeof(double));
+            for (int i = 0; i < 10; i++)
+            {
+                data.Rows.Add(i < 8 ? 1.0 : 0.0, 1.0);
+                data.Rows.Add(i < 2 ? 1.0 : 0.0, 0.0);
+            }
+            var settings = new Dictionary<string, string>
+            {
+                { "case", "dependvar" }, { "exposure", "unsorted" }, { "intercept", "true" }
+            };
+            var result = new StatisticsRepository.LogisticRegression().LogisticRegression(settings, data);
+            Assert.IsTrue(string.IsNullOrEmpty(result.errorMessage), result.errorMessage);
+            Assert.AreEqual(2, result.variables.Count);
+
+            var exposure = result.variables[0];
+            var intercept = result.variables[1];
+            Assert.AreEqual(Math.Log(16), exposure.coefficient, 0.00001);
+            Assert.AreEqual(Math.Sqrt(1.25), exposure.se, 0.00001);
+            Assert.AreEqual(16.0, exposure.oddsRatio, 0.0001);
+            Assert.AreEqual(-Math.Log(4), intercept.coefficient, 0.00001);
+            Assert.AreEqual(Math.Sqrt(0.625), intercept.se, 0.00001);
+            double exposedProbability = 1 / (1 + Math.Exp(-intercept.coefficient - exposure.coefficient));
+            double unexposedProbability = 1 / (1 + Math.Exp(-intercept.coefficient));
+            double deviance = -2 * (8 * Math.Log(exposedProbability) + 2 * Math.Log(1 - exposedProbability) +
+                2 * Math.Log(unexposedProbability) + 8 * Math.Log(1 - unexposedProbability));
+            Assert.AreEqual(deviance, result.finalLikelihood, 0.00000001,
+                "The reported likelihood must use the reported coefficients.");
+        }
+
+        [TestMethod]
+        public void MatchedLogisticRegression_PairsMatchClosedForm()
+        {
+            AssertMatchedLogisticRegression(1, 8, 2, 0.0795095183, 0.0577795711, 0.0496010272);
+        }
+
+        [TestMethod]
+        public void MatchedLogisticRegression_TwoControlsMatchClosedForm()
+        {
+            AssertMatchedLogisticRegression(2, 6, 4, 0.0887623346, 0.0736382701, 0.0849879810);
+        }
+
+        private static void AssertMatchedLogisticRegression(int controls, int exposedCases, int unexposedCases,
+            double expectedWaldP, double expectedScoreP, double expectedLikelihoodRatioP)
+        {
+            int strata = exposedCases + unexposedCases;
+            var data = new DataTable("synthetic matched strata");
+            data.Columns.Add("case", typeof(double));
+            data.Columns.Add("groupid", typeof(int));
+            data.Columns.Add("exposure", typeof(double));
+            for (int group = strata; group >= 1; group--)
+            {
+                double caseExposure = group <= exposedCases ? 1 : 0;
+                data.Rows.Add(0.0, group, 1.0 - caseExposure);
+                data.Rows.Add(1.0, group, caseExposure);
+                for (int control = 1; control < controls; control++)
+                    data.Rows.Add(0.0, group, 0.0);
+            }
+
+            var settings = new Dictionary<string, string>
+            {
+                { "case", "dependvar" },
+                { "groupid", "matchvar" },
+                { "exposure", "unsorted" },
+                { "intercept", "true" }
+            };
+            var result = new StatisticsRepository.LogisticRegression().LogisticRegression(settings, data);
+            Assert.IsTrue(string.IsNullOrEmpty(result.errorMessage), result.errorMessage);
+            Assert.AreEqual(1, result.variables.Count);
+
+            // Each stratum contains exactly one exposed subject, so its conditional likelihood
+            // has denominator exp(beta) + controls.
+            double oddsRatio = (double)controls * exposedCases / unexposedCases;
+            double coefficient = Math.Log(oddsRatio);
+            double standardError = Math.Sqrt(1.0 / exposedCases + 1.0 / unexposedCases);
+            double expectedLikelihood = -2 * (
+                exposedCases * Math.Log((double)exposedCases / strata) +
+                unexposedCases * Math.Log((double)unexposedCases / (controls * strata)));
+            double expectedLikelihoodRatio = 2 * (
+                exposedCases * Math.Log((double)(controls + 1) * exposedCases / strata) +
+                unexposedCases * Math.Log((double)(controls + 1) * unexposedCases / (controls * strata)));
+            double score = Math.Pow(exposedCases - (double)strata / (controls + 1), 2) /
+                ((double)strata * controls / Math.Pow(controls + 1, 2));
+            var variable = result.variables[0];
+            Assert.AreEqual(coefficient, variable.coefficient, 0.00001, "Coefficient");
+            Assert.AreEqual(standardError, variable.se, 0.00001, "Standard error");
+            Assert.AreEqual(oddsRatio, variable.oddsRatio, 0.0001, "Odds ratio");
+            const double normal975 = 1.959963984540054;
+            Assert.AreEqual(Math.Exp(coefficient - normal975 * standardError), variable.ninetyFivePercent, 0.0001, "Lower confidence limit");
+            Assert.AreEqual(Math.Exp(coefficient + normal975 * standardError), variable.ci, 0.0001, "Upper confidence limit");
+            Assert.AreEqual(expectedWaldP, variable.P, 0.00001, "Wald p-value");
+            Assert.AreEqual(expectedLikelihood, result.finalLikelihood, 0.00000001, "-2 log likelihood");
+            Assert.AreEqual(2 * (strata * Math.Log(Math.Exp(variable.coefficient) + controls) -
+                exposedCases * variable.coefficient), result.finalLikelihood, 0.00000001,
+                "The reported likelihood must use the reported coefficient.");
+            Assert.AreEqual(score, result.scoreStatistic, 0.00000001, "Score statistic");
+            Assert.AreEqual(expectedScoreP, result.scoreP, 0.00001, "Score p-value");
+            Assert.AreEqual(expectedLikelihoodRatio, result.LRStatistic, 0.00000001, "Likelihood-ratio statistic");
+            Assert.AreEqual(expectedLikelihoodRatioP, result.LRP, 0.00001, "Likelihood-ratio p-value");
+            Assert.AreEqual(1.0, result.scoreDF);
+            Assert.AreEqual(1.0, result.LRDF);
+            Assert.AreEqual(strata * (controls + 1), result.casesIncluded);
+        }
+
+        [TestMethod]
+        public void LikelihoodOptimizer_NonImprovingStepKeepsConsistentFit()
+        {
+            var matrix = RunLikelihoodOptimizer((ref int offset, ref Array data, ref Array coefficients,
+                ref Array jacobian, ref Array gradient, ref int rows, ref double likelihood,
+                ref string error, ref bool startAtZero) =>
+            {
+                double beta = ((double[])coefficients)[0];
+                likelihood = -1 + 0.01 * beta - 0.5 * beta * beta - 100 * beta * beta * beta;
+                ((double[])gradient)[0] = 0.01 - beta - 300 * beta * beta;
+                ((double[,])jacobian)[0, 0] = 1 + 600 * beta;
+                error = string.Empty;
+            });
+
+            string errorMessage = string.Empty;
+            Assert.IsFalse(matrix.getError(ref errorMessage), errorMessage);
+            Assert.AreEqual(0.0, matrix.GetCoefficients()[0], 0.000000000001);
+            Assert.AreEqual(1.0, matrix.GetInverseMatrix()[0, 0], 0.000000000001);
+            Assert.AreEqual(-1.0, matrix.getLastLikelihood(), 0.000000000001);
+        }
+
+        [TestMethod]
+        public void LikelihoodOptimizer_RejectsSingularFinalInformation()
+        {
+            var matrix = RunLikelihoodOptimizer((ref int offset, ref Array data, ref Array coefficients,
+                ref Array jacobian, ref Array gradient, ref int rows, ref double likelihood,
+                ref string error, ref bool startAtZero) =>
+            {
+                const double target = 0.01;
+                const double smallInformation = 0.0000000001;
+                double beta = ((double[])coefficients)[0];
+                likelihood = -1 + target * beta - beta * beta / 2 - Math.Pow(beta, 3) / (3 * target) +
+                    Math.Pow(beta, 4) / (4 * target * target) + smallInformation * (target * beta - beta * beta / 2);
+                ((double[])gradient)[0] = target - beta - beta * beta / target +
+                    Math.Pow(beta, 3) / (target * target) + smallInformation * (target - beta);
+                ((double[,])jacobian)[0, 0] = 1 + 2 * beta / target -
+                    3 * beta * beta / (target * target) + smallInformation;
+                error = string.Empty;
+            });
+
+            string errorMessage = string.Empty;
+            Assert.IsTrue(matrix.getError(ref errorMessage), "Expected an error for singular final information.");
+            StringAssert.Contains(errorMessage, "Matrix Tolerance Exceeded");
+            Assert.IsFalse(matrix.GetConvergence());
+        }
+
+        private static EIMatrix RunLikelihoodOptimizer(EIMatrix.CalcLikelihoodEventHandler likelihood)
+        {
+            var matrix = new EIMatrix();
+            matrix.CalcLikelihood += likelihood;
+            int rowCount = 1, columnCount = 1, offsetValue = 0, size = 1, iterations = 10;
+            double tolerance = 0.000001;
+            object convergence = 0.0001;
+            bool startAtZeroValue = false;
+            var dataArray = new double[1, 1];
+            matrix.MaximizeLikelihood(ref rowCount, ref columnCount, ref dataArray, ref offsetValue,
+                ref size, ref iterations, ref tolerance, ref convergence, ref startAtZeroValue);
+            return matrix;
+        }
+
+        [TestMethod]
+        public void CoxRegression_UsesConvergedRiskSetEstimate()
+        {
+            var data = new DataTable("synthetic survival");
+            data.Columns.Add("duration", typeof(double));
+            data.Columns.Add("eventstatus", typeof(int));
+            data.Columns.Add("exposure", typeof(double));
+            data.Rows.Add(1, 0, 0);
+            data.Rows.Add(2, 1, 1);
+            data.Rows.Add(3, 0, 1);
+            data.Rows.Add(4, 0, 1);
+            data.Rows.Add(5, 1, 0);
+            data.Rows.Add(6, 0, 1);
+            data.Rows.Add(7, 0, 1);
+
+            var context = new CoxTestContext(data);
+            var cox = new EICoxProportionalHazards();
+            cox.Construct(context);
+            string[] previousPlotVariables = EICoxGlobals.mstraPlotVar;
+            try
+            {
+                // PlotGraphs can display a modal dialog; this test exercises only the numerical model.
+                EICoxGlobals.mstraPlotVar = new string[0];
+                cox.Execute();
+            }
+            finally
+            {
+                EICoxGlobals.mstraPlotVar = previousPlotVariables;
+            }
+
+            Assert.IsNotNull(context.Html);
+            StringAssert.Contains(context.Html, "<TLT>Converged</TLT>");
+            var row = Regex.Match(context.Html,
+                @"<TR><TD class=""stats"" ALIGN=LEFT><B>exposure</B></TD>(.*?)</TR>",
+                RegexOptions.IgnoreCase | RegexOptions.Singleline);
+            Assert.IsTrue(row.Success, context.Html);
+            var cells = Regex.Matches(row.Groups[1].Value,
+                @"<TD class=""stats"" ALIGN=RIGHT>(?:<U>)?([^<]+)(?:</U>)?</TD>",
+                RegexOptions.IgnoreCase).Cast<Match>().Select(m => double.Parse(m.Groups[1].Value, CultureInfo.CurrentCulture)).ToArray();
+            Assert.AreEqual(7, cells.Length);
+
+            // The two event risk sets yield partial likelihood exp(beta) / ((5 exp(beta) + 1)(2 exp(beta) + 1)).
+            double hazardRatio = 1.0 / Math.Sqrt(10);
+            double coefficient = Math.Log(hazardRatio);
+            double information = 5 * hazardRatio / Math.Pow(5 * hazardRatio + 1, 2) +
+                2 * hazardRatio / Math.Pow(2 * hazardRatio + 1, 2);
+            double standardError = 1 / Math.Sqrt(information);
+            Assert.AreEqual(hazardRatio, cells[0], 0.00005, "Hazard ratio");
+            Assert.AreEqual(coefficient, cells[3], 0.00005, "Coefficient");
+            Assert.AreEqual(standardError, cells[4], 0.00005, "Standard error");
+            var likelihood = Regex.Match(context.Html,
+                @"-2 \* Log-Likelihood:</TLT>.*?<TD class=""stats"" ALIGN=RIGHT>([^<]+)</TD>",
+                RegexOptions.IgnoreCase | RegexOptions.Singleline);
+            Assert.IsTrue(likelihood.Success, context.Html);
+            double deviance = -2 * Math.Log(hazardRatio / ((5 * hazardRatio + 1) * (2 * hazardRatio + 1)));
+            Assert.AreEqual(deviance, double.Parse(likelihood.Groups[1].Value, CultureInfo.CurrentCulture), 0.00005,
+                "-2 log partial likelihood");
+        }
+
+        private sealed class CoxTestContext : IAnalysisStatisticContext
+        {
+            private readonly DataTable data;
+
+            public CoxTestContext(DataTable data) { this.data = data; }
+            public Dictionary<string, string> SetProperties { get; } = new Dictionary<string, string> { { "CommandText", "synthetic" } };
+            public Dictionary<string, string> InputVariableList { get; } = new Dictionary<string, string>
+            {
+                { "CovariateList", "exposure" }, { "DiscreteList", "" }, { "StrataVarList", "" },
+                { "time_variable", "duration" }, { "censor_variable", "eventstatus" }, { "censor_value", "(+)" },
+                { "weightvar", null }, { "GraphVariableList", null }
+            };
+            public DataColumnCollection Columns { get { return data.Columns; } }
+            public Dictionary<string, EpiInfo.Plugin.IVariable> EpiViewVariableList { get; } = new Dictionary<string, EpiInfo.Plugin.IVariable>();
+            public string Html { get; private set; }
+            public List<DataRow> GetDataRows(List<string> variables) { return data.Rows.Cast<DataRow>().ToList(); }
+            public void Display(Dictionary<string, string> arguments) { Html = arguments["HTMLRESULTS"]; }
+            public bool OutTable(DataTable table) { throw new NotSupportedException(); }
         }
 
         [TestMethod]

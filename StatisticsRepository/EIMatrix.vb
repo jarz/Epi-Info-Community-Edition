@@ -646,9 +646,22 @@ ERROR_Renamed:
 				Err.Raise(vbObjectError, , "<tlt>Regression not converging</tlt>")
 				'UPGRADE_WARNING: Couldn't resolve default property of object ldblConv. Click for more: 'ms-help://MS.VSCC.v90/dv_commoner/local/redirect.htm?keyword="6A50421D-15FE-4896-8A1B-2EC21E9037B2"'
 			ElseIf ldbll - ldbloldll < ldblConv Then
-				mdblaB = oldmdblaB
-				'                mdblaInv = oldmdblaInv
-				mintIterations = mintIterations - 1
+				' Keep the better evaluated iterate and its matching information matrix.
+				If ldbll < ldbloldll Then
+					mdblaB = oldmdblaB
+					mdblaJacobian = oldmdblaJacobian
+					ldbll = ldbloldll
+					mintIterations = mintIterations - 1
+				End If
+				inv(mdblaJacobian, mdblaInv)
+				ldblDet = 1
+				For i = 0 To UBound(mdblaB)
+					ldblDet = ldblDet * mdblaJacobian(i, i)
+				Next i
+				If System.Math.Abs(ldblDet) < ldblToler Then
+					mboolConverge = False
+					Err.Raise(vbObjectError, , "<tlt>Matrix Tolerance Exceeded</tlt>")
+				End If
 				GoTo EndProc
 			End If
 
