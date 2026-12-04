@@ -758,7 +758,7 @@ namespace EpiDashboard
                     if (db.ConnectionDescription.ToLower().Contains("mongodb"))
                     {
                         dashboardHelper.PopulateDataSet();
-                        db.InsertBulkRows(tableName, dashboardHelper.DataSet.Tables[0].DefaultView.ToTable(false).Copy().CreateDataReader(), requestUpdateStatus, checkForCancellation);
+                        ExportMongoData(db, tableName, dashboardHelper.DataSet.Tables[0].DefaultView.ToTable(false), IsReplace, requestUpdateStatus, checkForCancellation);
                         return; //the rest of this doesn't apply to NoSQL databases
                     }
 
@@ -1094,6 +1094,27 @@ namespace EpiDashboard
             }
         }
 
+        internal static bool ExportMongoData(IDbDriver database, string tableName, DataTable data, bool replace,
+            SetGadgetStatusHandler status, CheckForCancellationHandler cancellation)
+        {
+            if (cancellation != null && cancellation())
+            {
+                if (status != null)
+                {
+                    status(string.Format(SharedStrings.DASHBOARD_EXPORT_CANCELLED, "0"));
+                }
+                return false;
+            }
+            if (replace && database.TableExists(tableName))
+            {
+                database.DeleteTable(tableName);
+            }
+            using (DbDataReader reader = data.CreateDataReader())
+            {
+                return database.InsertBulkRows(tableName, reader, status, cancellation);
+            }
+        }
+
         private GenericDbColumnType ConvertToGenericType(Epi.Data.TableColumn dataType)
         {
             //dataType.GetType();
@@ -1209,9 +1230,12 @@ namespace EpiDashboard
             {
                 return;
             }
-            if (radReplace.IsChecked == true)
+            IsReplace = radReplace.IsChecked == true;
+            if (IsReplace && db.ConnectionDescription.IndexOf("mongodb", StringComparison.OrdinalIgnoreCase) >= 0 &&
+                MessageBox.Show(this, string.Format(SharedStrings.DASHBOARD_EXPORT_WARNING, tableName), SharedStrings.QUESTION,
+                    MessageBoxButton.YesNo, MessageBoxImage.Warning, MessageBoxResult.No) != MessageBoxResult.Yes)
             {
-                IsReplace = true;
+                return;
             }
 
             if (
