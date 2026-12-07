@@ -1,0 +1,121 @@
+{
+  "version": 2,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "MSTest.TestAdapter": {
+        "type": "Direct",
+        "requested": "[1.1.18, )",
+        "resolved": "1.1.18",
+        "contentHash": "vtbZr0cOcv9nin0WP7ROlE6sPkWoNBiOH6SVB/4X9qkjDKfniT9+ygpXFpI10NqRmk5xK60a/dK+I7tkS16CEw=="
+      },
+      "MSTest.TestFramework": {
+        "type": "Direct",
+        "requested": "[1.1.18, )",
+        "resolved": "1.1.18",
+        "contentHash": "EwG96XXPvZnqGkWVhQnh1H/KU0orFbRCUxWYa5FQA9/DsnV4qZEQWf6CeeQvmLBjZ7Ly36Gsi4jbqpRI84KA/w=="
+      },
+      "anthstat": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epi.analysis.statistics": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Statistics": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )",
+          "StatisticsRepository": "[1.0.0, )"
+        }
+      },
+      "epi.core": {
+        "type": "Project",
+        "dependencies": {
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.core.analysisinterpreter": {
+        "type": "Project",
+        "dependencies": {
+          "AnthStat": "[1.0.0, )",
+          "Epi.Analysis.Statistics": "[1.0.0, )",
+          "Epi.Core": "[1.0.0, )",
+          "Epi.ImportExport": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )",
+          "Newtonsoft.Json": "[13.0.4, )"
+        }
+      },
+      "epi.core.enterinterpreter": {
+        "type": "Project",
+        "dependencies": {
+          "AnthStat": "[1.0.0, )",
+          "Epi.Core": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.importexport": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.statistics": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epi.windows": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Core.AnalysisInterpreter": "[1.0.0, )",
+          "Epi.Core.EnterInterpreter": "[1.0.0, )",
+          "Epi.ImportExport": "[1.0.0, )",
+          "Epi.Windows.Globalization": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.windows.globalization": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epidashboard": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.ImportExport": "[1.0.0, )",
+          "Epi.Statistics": "[1.0.0, )",
+          "Epi.Windows": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )",
+          "StatisticsRepository": "[1.0.0, )"
+        }
+      },
+      "epiinfo.plugin": {
+        "type": "Project"
+      },
+      "statisticsrepository": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Statistics": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "Newtonsoft.Json": {
+        "type": "CentralTransitive",
+        "requested": "[13.0.4, )",
+        "resolved": "13.0.4",
+        "contentHash": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A=="
+      }
+    },
+    ".NETFramework,Version=v4.8/win": {},
+    ".NETFramework,Version=v4.8/win-arm64": {},
+    ".NETFramework,Version=v4.8/win-x64": {},
+    ".NETFramework,Version=v4.8/win-x86": {}
+  }
+}

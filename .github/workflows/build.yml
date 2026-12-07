@@ -37,8 +37,8 @@ jobs:
       - name: Restore NuGet packages
         run: |
           nuget restore "${{ env.SOLUTION }}" -NonInteractive
-          # Epi.UnitTests is not part of the solution; restore it into the shared packages folder.
-          nuget restore Epi.UnitTests/packages.config -PackagesDirectory packages -NonInteractive
+          # Epi.UnitTests is not part of the solution and has its own lock file.
+          nuget restore Epi.UnitTests\Epi.UnitTests.csproj -NonInteractive
 
       - name: Build solution
         run: msbuild "${{ env.SOLUTION }}" /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=${{ env.CONFIGURATION }} /p:Platform=${{ env.PLATFORM }}
@@ -52,7 +52,9 @@ jobs:
           $vstest = & "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe" -latest -products * -find "**\TestPlatform\vstest.console.exe" | Select-Object -First 1
           if (-not $vstest) { throw "vstest.console.exe not found" }
           $dll = "Epi.UnitTests\bin\${env:PLATFORM}\${env:CONFIGURATION}\Epi.UnitTests.dll"
-          & $vstest $dll /Platform:x86 /TestAdapterPath:packages\MSTest.TestAdapter.2.2.10\build\_common /Logger:trx /ResultsDirectory:TestResults -- RunConfiguration.TreatNoTestsAsError=true
+          $adapter = Split-Path $dll -Parent
+          if (-not (Test-Path -LiteralPath (Join-Path $adapter 'Microsoft.VisualStudio.TestPlatform.MSTest.TestAdapter.dll'))) { throw 'MSTest adapter missing from test output.' }
+          & $vstest $dll /Platform:x86 "/TestAdapterPath:$adapter" /Logger:trx /ResultsDirectory:TestResults -- RunConfiguration.TreatNoTestsAsError=true
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
 
       - name: Upload test results

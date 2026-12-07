@@ -1,0 +1,224 @@
+{
+  "version": 2,
+  "dependencies": {
+    ".NETFramework,Version=v4.8": {
+      "EntityFramework": {
+        "type": "Direct",
+        "requested": "[6.5.2, )",
+        "resolved": "6.5.2",
+        "contentHash": "8iOcnaKcgkWh35s8EhknnENNwwqvrBJ7jeNbQITbGo1mIeIOhGPfVdNOXZ3Y496T6e6wfXvz0WeXlgMdcgVYSA=="
+      },
+      "Microsoft.Bcl.AsyncInterfaces": {
+        "type": "Direct",
+        "requested": "[8.0.0, )",
+        "resolved": "8.0.0",
+        "contentHash": "3WA9q9yVqJp222P3x1wYIGDAkpjAku0TMUaaQV22g6L67AI0LdOIrVS7Ht2vJfLHGSPVuqN94vIr15qn+HEkHw==",
+        "dependencies": {
+          "System.Threading.Tasks.Extensions": "4.5.4"
+        }
+      },
+      "Newtonsoft.Json": {
+        "type": "Direct",
+        "requested": "[13.0.4, )",
+        "resolved": "13.0.4",
+        "contentHash": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A=="
+      },
+      "Stub.System.Data.SQLite.Core.NetFramework": {
+        "type": "Direct",
+        "requested": "[1.0.118, )",
+        "resolved": "1.0.118",
+        "contentHash": "oKvqJyhos18gUWQ7DphJwke15HsmXjcfaYm/qymJDkXHraqwDy0BqYMbbwDSJ/bmcbhug3jQEZ1N1FjynGFFyg=="
+      },
+      "System.Buffers": {
+        "type": "Direct",
+        "requested": "[4.6.1, )",
+        "resolved": "4.6.1",
+        "contentHash": "N8GXpmiLMtljq7gwvyS+1QvKT/W2J8sNAvx+HVg4NGmsG/H+2k/y9QI23auLJRterrzCiDH+IWAw4V/GPwsMlw=="
+      },
+      "System.Data.SQLite": {
+        "type": "Direct",
+        "requested": "[1.0.118, )",
+        "resolved": "1.0.118",
+        "contentHash": "lm+Qc7SxuMNl/HpyAbJhQng+snqUs38jaC+GvKoYm5/w+RCTspvM6aFvdWXn6+yhntJR8FnbPWZ7oi2K4UL2vQ==",
+        "dependencies": {
+          "System.Data.SQLite.Core": "[1.0.118]",
+          "System.Data.SQLite.EF6": "[1.0.118]",
+          "System.Data.SQLite.Linq": "[1.0.118]"
+        }
+      },
+      "System.Data.SQLite.Core": {
+        "type": "Direct",
+        "requested": "[1.0.118, )",
+        "resolved": "1.0.118",
+        "contentHash": "2V1PsfBeqWlZxF/VtB8lQKPfDBayCU8zD5Xc3Mq7cILOa2ZqpPDSwMP0fTfk1gtGSStSk//DxKiGy6zwCQs7Uw==",
+        "dependencies": {
+          "Stub.System.Data.SQLite.Core.NetFramework": "[1.0.118]"
+        }
+      },
+      "System.Data.SQLite.EF6": {
+        "type": "Direct",
+        "requested": "[1.0.118, )",
+        "resolved": "1.0.118",
+        "contentHash": "6OqO3OA8tej0BidxjYxutfR2HlodiYAA3qU4BtYe/wQdXJ75rumiAr9inYJaxFkwgGb8jW1qyFy953ZFyCOe8A==",
+        "dependencies": {
+          "EntityFramework": "6.4.4"
+        }
+      },
+      "System.Data.SQLite.Linq": {
+        "type": "Direct",
+        "requested": "[1.0.118, )",
+        "resolved": "1.0.118",
+        "contentHash": "8cPMubj5tEvoa5Mu/wQaisUnrG9NcoMGFh6B9zDUxnTXuGACi+vwEqIIX+njdFJYPIJrnmGEiHV1T+Lr3YH7jg=="
+      },
+      "System.Memory": {
+        "type": "Direct",
+        "requested": "[4.6.3, )",
+        "resolved": "4.6.3",
+        "contentHash": "qdcDOgnFZY40+Q9876JUHnlHu7bosOHX8XISRoH94fwk6hgaeQGSgfZd8srWRZNt5bV9ZW2TljcegDNxsf+96A==",
+        "dependencies": {
+          "System.Buffers": "4.6.1",
+          "System.Numerics.Vectors": "4.6.1",
+          "System.Runtime.CompilerServices.Unsafe": "6.1.2"
+        }
+      },
+      "System.Numerics.Vectors": {
+        "type": "Direct",
+        "requested": "[4.6.1, )",
+        "resolved": "4.6.1",
+        "contentHash": "sQxefTnhagrhoq2ReR0D/6K0zJcr9Hrd6kikeXsA1I8kOCboTavcUC4r7TSfpKFeE163uMuxZcyfO1mGO3EN8Q=="
+      },
+      "System.Runtime.CompilerServices.Unsafe": {
+        "type": "Direct",
+        "requested": "[6.1.2, )",
+        "resolved": "6.1.2",
+        "contentHash": "2hBr6zdbIBTDE3EhK7NSVNdX58uTK6iHW/P/Axmm9sl1xoGSLqDvMtpecn226TNwHByFokYwJmt/aQQNlO5CRw=="
+      },
+      "System.Text.Encodings.Web": {
+        "type": "Direct",
+        "requested": "[8.0.0, )",
+        "resolved": "8.0.0",
+        "contentHash": "yev/k9GHAEGx2Rg3/tU6MQh4HGBXJs70y7j1LaM1i/ER9po+6nnQ6RRqTJn1E7Xu0fbIFK80Nh5EoODxrbxwBQ==",
+        "dependencies": {
+          "System.Buffers": "4.5.1",
+          "System.Memory": "4.5.5",
+          "System.Runtime.CompilerServices.Unsafe": "6.0.0"
+        }
+      },
+      "System.Text.Json": {
+        "type": "Direct",
+        "requested": "[8.0.5, )",
+        "resolved": "8.0.5",
+        "contentHash": "0f1B50Ss7rqxXiaBJyzUu9bWFOO2/zSlifZ/UNMdiIpDYe4cY4LQQicP4nirK1OS31I43rn062UIJ1Q9bpmHpg==",
+        "dependencies": {
+          "Microsoft.Bcl.AsyncInterfaces": "8.0.0",
+          "System.Buffers": "4.5.1",
+          "System.Memory": "4.5.5",
+          "System.Runtime.CompilerServices.Unsafe": "6.0.0",
+          "System.Text.Encodings.Web": "8.0.0",
+          "System.Threading.Tasks.Extensions": "4.5.4",
+          "System.ValueTuple": "4.5.0"
+        }
+      },
+      "System.Threading.Tasks.Extensions": {
+        "type": "Direct",
+        "requested": "[4.5.4, )",
+        "resolved": "4.5.4",
+        "contentHash": "zteT+G8xuGu6mS+mzDzYXbzS7rd3K6Fjb9RiZlYlJPam2/hU7JCBZBVEcywNuR+oZ1ncTvc/cq0faRr3P01OVg==",
+        "dependencies": {
+          "System.Runtime.CompilerServices.Unsafe": "4.5.3"
+        }
+      },
+      "System.ValueTuple": {
+        "type": "Direct",
+        "requested": "[4.5.0, )",
+        "resolved": "4.5.0",
+        "contentHash": "okurQJO6NRE/apDIP23ajJ0hpiNmJ+f0BwOlB/cSqTLQlw5upkf+5+96+iG2Jw40G1fCVCyPz/FhIABUjMR+RQ=="
+      },
+      "anthstat": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epi.analysis.statistics": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Statistics": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )",
+          "StatisticsRepository": "[1.0.0, )"
+        }
+      },
+      "epi.core": {
+        "type": "Project",
+        "dependencies": {
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.core.analysisinterpreter": {
+        "type": "Project",
+        "dependencies": {
+          "AnthStat": "[1.0.0, )",
+          "Epi.Analysis.Statistics": "[1.0.0, )",
+          "Epi.Core": "[1.0.0, )",
+          "Epi.ImportExport": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )",
+          "Newtonsoft.Json": "[13.0.4, )"
+        }
+      },
+      "epi.core.enterinterpreter": {
+        "type": "Project",
+        "dependencies": {
+          "AnthStat": "[1.0.0, )",
+          "Epi.Core": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.importexport": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.statistics": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epi.windows": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Core.AnalysisInterpreter": "[1.0.0, )",
+          "Epi.Core.EnterInterpreter": "[1.0.0, )",
+          "Epi.ImportExport": "[1.0.0, )",
+          "Epi.Windows.Globalization": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      },
+      "epi.windows.globalization": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )"
+        }
+      },
+      "epiinfo.plugin": {
+        "type": "Project"
+      },
+      "statisticsrepository": {
+        "type": "Project",
+        "dependencies": {
+          "Epi.Core": "[1.0.0, )",
+          "Epi.Statistics": "[1.0.0, )",
+          "EpiInfo.Plugin": "[1.0.0, )"
+        }
+      }
+    },
+    ".NETFramework,Version=v4.8/win": {},
+    ".NETFramework,Version=v4.8/win-arm64": {},
+    ".NETFramework,Version=v4.8/win-x64": {},
+    ".NETFramework,Version=v4.8/win-x86": {}
+  }
+}

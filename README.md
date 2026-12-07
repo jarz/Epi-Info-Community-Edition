@@ -24,6 +24,32 @@ There are two analytical modules in Epi Info™, Classic Analysis and the Visual
 
 The Map module complements the data collection and analytical modules by allowing the user to plot location data on geographic information system (GIS) base maps or shape files. The locations of individuals can be colored or filtered based on other data such as clinical presentation or risk factors.  Maps can be zoomed in and out and overlaid with demographic data and other reference content. The ability to rapidly create views on the distribution of cases in relation to other factors allows an intuitive exploration of data that can then be used to propose testable hypotheses, shaving weeks or months off the hunt for the source of the outbreak.  This savings of time and effort can not only reduce the financial cost of mitigation efforts, but it can also reduce morbidity and mortality. 
 
+## Package management
+
+The analysis interpreter, REDCap, Office, SQLite and MongoDB data adapters,
+and both standalone test projects use PackageReference, managed by
+[Directory.Packages.props](Directory.Packages.props), and track their
+[interpreter](Epi.Core.Interpreter/packages.lock.json) and
+[REDCap](Epi.Data.REDCap/packages.lock.json),
+[Office](Epi.Data.Office/packages.lock.json) and
+[SQLite](Epi.Data.SQLite/packages.lock.json) and
+[MongoDB](Epi.Data.MongoDB/packages.lock.json) and
+[test project](Epi.UnitTests/packages.lock.json) and
+[standalone map test](Tests/packages.lock.json) restore locks. They still target
+.NET Framework 4.8. CI uses locked restore; update central versions and lock
+files together when intentionally upgrading a dependency. The standalone map
+test overrides the central MSTest version to retain its existing 1.1.18
+dependencies; `Epi.UnitTests` uses 2.2.10. Their adapters are copied into
+test output rather than loaded from the old packages directory. REDCap's former
+`RedcapAPI` 1.1.0 package contained only a netstandard2.1 library that the
+net48 project did not reference; the adapter already compiles its own REDCap
+source. The migration omits that incompatible, unused package, retaining its
+actually referenced dependency versions. Classic web projects in other
+repositories remain on `packages.config` pending compatibility checks.
+The [NuGet configuration](NuGet.Config) keeps any legacy `packages.config`
+restores in the repository's ignored `packages` directory. PackageReference
+uses NuGet's global package cache, or `NUGET_PACKAGES` when explicitly set.
+
 ## Replacing the form-import workbook provider
 
 Excel form import uses `IFormTemplateWorkbookReader` and `IFormTemplateWorkbook`
@@ -68,7 +94,7 @@ the solution and unit-test project with the same warning check used by CI:
 
 ```powershell
 nuget restore "Epi Info 7.sln" -NonInteractive
-nuget restore Epi.UnitTests/packages.config -PackagesDirectory packages -NonInteractive
+nuget restore Epi.UnitTests\Epi.UnitTests.csproj -NonInteractive
 msbuild "Epi Info 7.sln" /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=Release /p:Platform=x86
 msbuild Epi.UnitTests/Epi.UnitTests.csproj /m /nologo /v:minimal /warnaserror:CS0168,CS0162,CS0252,CS0472,CS0109,CS0108,CS0114,CS0219,BC42104,BC42105,BC42107,BC42109,BC42353,BC42020,BC42099 /p:Configuration=Release /p:Platform=x86
 ```
@@ -100,7 +126,7 @@ review. Stale, unassigned logistic-regression result fields were removed from
 the Kaplan-Meier and Cox proportional-hazards paths; those controls use their
 survival-analysis result arrays. The unused `GuiMediator` dirty flag,
 unread record-permission flags, and dead test-result fields were also removed.
-`Epi.UnitTests` builds for x86 and reports 60 passed, 3 skipped, with no
+`Epi.UnitTests` builds for x86 and reports 67 passed, 3 skipped, with no
 test-project compiler warnings; rebuilding its dependencies still reports the
 missing legacy ruleset warning.
 Subsequent isolated dashboard and REDCap Release builds removed six obsolete
@@ -111,7 +137,8 @@ solution rebuild has not yet verified the new aggregate warning count.
 `Tests` compiles with no warnings when its project references are prebuilt;
 rebuilding its dependency graph as `Release|AnyCPU` reports 3,128 warning-log
 lines, mostly XML-documentation warnings in referenced projects. That legacy
-map test has a developer-specific path and no assertions. The wider solution
+map test remains ignored because a failed map load can open a modal dialog and
+the test has no success assertion. The wider solution
 matrix remains unvalidated; the Silverlight 5 client cannot build without its
 missing targets, and the installer project requires unavailable Visual Studio
 installer tooling.
