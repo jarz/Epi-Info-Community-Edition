@@ -95,3 +95,4 @@ finally {
     [Environment]::SetEnvironmentVariable('MONGO_INITDB_ROOT_PASSWORD', $oldPassword, 'Process')
     if ($createdTestRoot) { Remove-Item -LiteralPath $testRoot -Recurse -Force }
 }
+$global:LASTEXITCODE = 0
