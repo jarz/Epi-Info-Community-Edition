@@ -53,9 +53,10 @@ uses NuGet's global package cache, or `NUGET_PACKAGES` when explicitly set.
 ## Validation
 
 CI builds the solution and runs the unit tests, the statistical fixture
-verifiers and the MongoDB cleanup test. The local numerical and unit baselines,
-the PERMANENT-variable probe and the opt-in MongoDB round trip live in
-[eng](eng); see [Desktop validation](docs/Validation.md).
+verifiers, the executable binding-redirect and SQLite x86 smoke checks, the
+REDCap loopback adapter test, and the MongoDB cleanup test. The local numerical
+and unit baselines, the PERMANENT-variable probe and the opt-in MongoDB
+round trip live in [eng](eng); see [Desktop validation](docs/Validation.md).
 
 ## Replacing the form-import workbook provider
 

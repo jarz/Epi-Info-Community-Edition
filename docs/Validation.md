@@ -2,10 +2,12 @@
 
 Hosted CI ([build.yml](../.github/workflows/build.yml)) builds the solution, runs
 the full `Epi.UnitTests` project, runs the Python fixture-verifier regressions
-and all four independent fixture verifiers, and runs the mocked disposable
-MongoDB cleanup test. The MSBuild/VSTest baselines, PERMANENT-variable probe
-and MongoDB round trip below are local checks; the MongoDB round trip needs an
-authorized, disposable server and is never run by CI.
+and all four independent fixture verifiers, verifies binding redirects for all
+14 desktop executables, runs SQLite x86 native interop and REDCap loopback
+record/metadata tests, and runs the mocked disposable MongoDB cleanup test.
+The MSBuild/VSTest baselines, PERMANENT-variable probe and live MongoDB round
+trip below are local checks; the MongoDB round trip needs an authorized,
+disposable server and is intentionally not run by CI.
 
 All commands run from the repository root. Generated tools, logs and binaries
 go to the ignored `artifacts\` directory.
@@ -177,6 +179,25 @@ the active configuration path before and after the operations and removes the
 staged files on success or failure. It does not use or change an existing
 application configuration, and it is not an interactive UI or production-data
 test.
+
+## Provider and binding smoke checks
+
+After building the desktop solution in `Release|x86`, these checks use the
+actual `build\Release` assemblies and executable configs:
+
+```powershell
+.\eng\tests\Test-DesktopBindingRedirects.ps1
+.\eng\tests\Test-RedcapProvider.ps1
+```
+
+The binding check runs the .NET Framework assembly binder with each executable's
+config and verifies that every configured redirect resolves to its target
+version. It also opens an in-memory SQLite database through the shipped x86
+native interop. The REDCap check uses a loopback HTTP mock to exercise the
+adapter's record and metadata requests and its integer, date, number and
+checkbox conversions. Neither test contacts an external service. The live
+MongoDB round trip remains a separate opt-in check because it needs a real,
+disposable server.
 
 ## MongoDB round trip
 
